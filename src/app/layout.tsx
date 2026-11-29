@@ -122,6 +122,11 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  verification: {
+    other: {
+      "yandex-verification": "67a856f80c646bf3",
+    },
+  },
   other: {
     "geo.region": "SA",
     "geo.placename": "Saudi Arabia",
