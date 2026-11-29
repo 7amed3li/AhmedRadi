@@ -122,6 +122,11 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  verification: {
+    other: {
+      "naver-site-verification": "4df0c82416573e7e41f9cff27e67e41ca8510fcc",
+    },
+  },
   other: {
     "geo.region": "SA",
     "geo.placename": "Saudi Arabia",
