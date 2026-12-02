@@ -154,7 +154,7 @@ export function Counter({
   }, [inView, reduce, value]);
 
   return (
-    <span ref={ref} className={className}>
+    <span ref={ref} dir="ltr" className={className}>
       {value}
     </span>
   );
