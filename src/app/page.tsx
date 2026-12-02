@@ -9,8 +9,17 @@ import FaqAccordion from "@/components/FaqAccordion";
 import InquiryForm from "@/components/InquiryForm";
 import CategoryShowcase from "@/components/CategoryShowcase";
 import { NajdiBand } from "@/components/Pattern";
-import { Reveal, Entrance, Stagger, Item, Counter } from "@/components/anim";
-import { ParallaxLayer } from "@/components/Parallax";
+import { Reveal, Entrance, Stagger, Item, Counter, WordReveal } from "@/components/anim";
+import { ParallaxLayer, ParallaxImg } from "@/components/Parallax";
+import HeroCurtain from "@/components/HeroCurtain";
+import HeroVideo from "@/components/HeroVideo";
+import OfficeSeal from "@/components/OfficeSeal";
+import AvailabilityStatus from "@/components/AvailabilityStatus";
+import DropCapText from "@/components/DropCap";
+import { PullQuote } from "@/components/MarginNote";
+import ChecklistGenerator from "@/components/ChecklistGenerator";
+import HorizontalGallery from "@/components/HorizontalGallery";
+import { serviceCategories } from "@/data/servicesData";
 import { photos } from "@/data/photos";
 import { getServiceBySlug } from "@/data/servicesData";
 import { generalFaqs } from "@/data/siteContent";
@@ -45,15 +54,20 @@ const galleryLarge = [
   { slug: "cadastral-report", photo: photos.compoundAerial },
 ];
 
-/** Masonry wall: the rest of the graded set, varied heights. */
+/** Masonry wall (mobile) and horizontal gallery (desktop): the rest of
+ *  the graded set. Labels are the categories the photos belong to,
+ *  never descriptions of what is inside a picture. */
 const masonryWall = [
-  photos.villaDay,
-  photos.excavatorDesert,
-  photos.towersAmber,
-  photos.engineersPlans,
-  photos.siteRebar,
-  photos.villaPool,
+  { photo: photos.villaDay, category: "building_licenses" },
+  { photo: photos.excavatorDesert, category: "surveying" },
+  { photo: photos.towersAmber, category: "modifications" },
+  { photo: photos.engineersPlans, category: "civil_defense" },
+  { photo: photos.siteRebar, category: "building_licenses" },
+  { photo: photos.villaPool, category: "occupancy" },
 ];
+
+const categoryTitle = (id: string) =>
+  serviceCategories.find((c) => c.id === id)?.title ?? "";
 
 const documentSpecimens = [
   "building-license",
@@ -109,12 +123,14 @@ function SectionHead({
   title,
   intro,
   dark = false,
+  dropCap = false,
 }: {
   number: string;
   kicker: string;
   title: string;
   intro?: string;
   dark?: boolean;
+  dropCap?: boolean;
 }) {
   return (
     <div className={`max-w-3xl mb-12 text-right ${dark ? "on-dark" : ""}`}>
@@ -127,13 +143,19 @@ function SectionHead({
           dark ? "text-white" : "text-ink-900"
         }`}
       >
-        {title}
+        <WordReveal text={title} />
       </h2>
-      {intro && (
-        <p className={`text-base leading-[1.95] mt-4 ${dark ? "text-slate-300" : "text-slate-600"}`}>
-          {intro}
-        </p>
-      )}
+      {intro &&
+        (dropCap ? (
+          <DropCapText
+            text={intro}
+            className={`text-base leading-[1.95] mt-4 ${dark ? "text-slate-300" : "text-slate-600"}`}
+          />
+        ) : (
+          <p className={`text-base leading-[1.95] mt-4 ${dark ? "text-slate-300" : "text-slate-600"}`}>
+            {intro}
+          </p>
+        ))}
     </div>
   );
 }
@@ -153,7 +175,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="bg-paper min-h-screen">
+    <div className="bg-paper paper-grain min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqJsonLd) }}
@@ -170,8 +192,12 @@ export default function HomePage() {
             sizes="100vw"
             className="object-cover kenburns"
           />
-          <div className="absolute inset-0 bg-ink-950/70" />
         </div>
+        {/* The hero film (desktop only, graded like the photographs);
+            the Riyadh photograph above stays as poster and fallback. */}
+        <HeroVideo poster={photos.heroRiyadh.src} />
+        <div className="absolute inset-0 bg-ink-950/70" />
+        <HeroCurtain />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col min-h-[calc(100svh-4.7rem)]">
           {/* Document register line */}
@@ -181,7 +207,7 @@ export default function HomePage() {
           </div>
 
           <div className="flex-1 flex flex-col justify-end pb-12 pt-16 max-w-4xl">
-            <Entrance delay={0.05}>
+            <Entrance delay={0.3}>
               <p className="flex items-center gap-2.5 text-[13px] font-bold text-white">
                 <span className="w-2 h-2 bg-emerald-500 shrink-0" />
                 مكتب هندسي معتمد في جميع أنحاء المملكة العربية السعودية
@@ -189,21 +215,21 @@ export default function HomePage() {
             </Entrance>
 
             <h1 className="text-[2.6rem] sm:text-6xl lg:text-[5.2rem] font-black text-white leading-[1.22] mt-6">
-              <Entrance delay={0.15} className="block">
+              <Entrance delay={0.45} className="block">
                 <span className="block">من صك العقار إلى المخططات والرخصة،</span>
               </Entrance>
-              <Entrance delay={0.3} className="block">
+              <Entrance delay={0.6} className="block">
                 <span className="block text-brass-300">بخطوات هندسية واضحة وموثوقة</span>
               </Entrance>
             </h1>
 
-            <Entrance delay={0.45}>
+            <Entrance delay={0.75}>
               <p className="text-base sm:text-lg text-slate-200 leading-[1.95] max-w-2xl mt-6">
                 بإشراف المهندس الاستشاري <strong className="font-bold text-white">{officeConfig.engineerName}</strong>. إعداد وتدقيق المخططات الإنشائية والمعمارية، رخص الإنشاء والتسوير، الرفع المساحي والتقارير المعتمدة، وتصحيح أوضاع المباني وفق كود البناء السعودي ومنصة بلدي.
               </p>
             </Entrance>
 
-            <Entrance delay={0.58}>
+            <Entrance delay={0.88}>
               <div className="pt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <a
                   href="#property-finder"
@@ -235,11 +261,14 @@ export default function HomePage() {
                   )}
                 </span>
               </div>
+              <div className="pt-5">
+                <AvailabilityStatus dark />
+              </div>
             </Entrance>
           </div>
 
           {/* Caption bar: the data sheet, as one ruled strip over the photo */}
-          <Entrance delay={0.7}>
+          <Entrance delay={1.0}>
             <dl className="grid grid-cols-1 sm:grid-cols-3 border-t border-white/25 text-sm">
               <div className="flex items-baseline justify-between sm:justify-start gap-3 py-4 sm:pl-6 border-b sm:border-b-0 border-white/15">
                 <dt className="text-slate-400 shrink-0">المهندس المشرف</dt>
@@ -260,16 +289,14 @@ export default function HomePage() {
 
       {/* ============ 2. STAT BAND: manifesto + scale ============ */}
       <section className="relative overflow-hidden bg-ink-950 text-white">
-        <div className="absolute inset-0">
-          <Image
-            src={photos.towersDark.src}
-            alt={photos.towersDark.alt}
-            fill
-            sizes="100vw"
-            className="object-cover opacity-25"
-          />
-          <div className="absolute inset-0 bg-ink-950/60" />
-        </div>
+        <ParallaxImg
+          src={photos.towersDark.src}
+          alt={photos.towersDark.alt}
+          sizes="100vw"
+          className="absolute inset-0"
+          imgClassName="opacity-25"
+        />
+        <div className="absolute inset-0 bg-ink-950/60" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
           <Reveal>
             <p className="font-display text-2xl sm:text-4xl font-extrabold leading-[1.5] max-w-4xl">
@@ -360,57 +387,65 @@ export default function HomePage() {
                       href={`/services/${slug}`}
                       className="group block relative aspect-[3/2] overflow-hidden border border-ink-900 bg-ink-950 focus:outline-none"
                     >
-                      <Image
+                      <ParallaxImg
                         src={photo.src}
                         alt={photo.alt}
-                        fill
                         sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
+                        className="absolute inset-0"
+                        imgClassName="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
                       />
                       <span className="absolute inset-x-0 bottom-0 bg-ink-950/85 text-white text-[13px] font-bold px-4 py-3 flex items-center justify-between gap-2 translate-y-1 opacity-95 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
                         <span className="leading-snug">{svc.title}</span>
                         <ArrowLeftIcon size={14} className="text-brass-400 shrink-0 transition-transform group-hover:-translate-x-1" />
                       </span>
                     </Link>
-                    <figcaption className="flex items-baseline gap-3 border-b border-line pt-3 pb-2.5 text-[13px] text-slate-500">
-                      <span className="display-num text-brass-700 text-sm">
-                        {(i + 1).toString().padStart(2, "0")}
-                      </span>
-                      <span>{photo.alt}</span>
-                    </figcaption>
                   </figure>
                 </Reveal>
               );
             })}
           </div>
 
-          {/* Masonry wall from the same graded set */}
-          <div className="columns-2 lg:columns-3 gap-4 sm:gap-5 mt-10 [column-fill:balance]">
-            {masonryWall.map((photo, i) => (
-              <Reveal key={photo.src} delay={(i % 3) * 0.06} className="mb-4 sm:mb-5 break-inside-avoid">
-                <figure className="group relative overflow-hidden border border-ink-900 bg-ink-950">
-                  <Image
+          {/* Masonry wall (below lg): the same graded set, uncaptioned.
+              Photographs are never narrated; the alt text stays in the
+              markup only, for accessibility and search. */}
+          <div className="columns-2 gap-4 mt-10 [column-fill:balance] lg:hidden">
+            {masonryWall.map(({ photo }, i) => (
+              <Reveal key={photo.src} delay={(i % 2) * 0.06} className="mb-4 break-inside-avoid">
+                <figure className="relative overflow-hidden border border-ink-900 bg-ink-950">
+                  <ParallaxImg
                     src={photo.src}
                     alt={photo.alt}
-                    width={800}
-                    height={i % 2 === 0 ? 1000 : 620}
-                    sizes="(max-width: 1024px) 50vw, 33vw"
-                    className="object-cover w-full transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
+                    sizes="50vw"
+                    className={`relative w-full ${i % 2 === 0 ? "aspect-[4/5]" : "aspect-[4/3]"}`}
                   />
-                  <figcaption className="absolute inset-x-0 bottom-0 bg-ink-950/80 text-white text-[11px] sm:text-[12px] font-semibold px-3 py-2 leading-snug">
-                    {photo.alt}
-                  </figcaption>
                 </figure>
               </Reveal>
             ))}
           </div>
         </div>
+
+        {/* Horizontal gallery (lg and up): vertical scroll drives the
+            track sideways. Labels are category names only. */}
+        <HorizontalGallery
+          items={masonryWall.map(({ photo, category }, i) => ({
+            photo,
+            label: categoryTitle(category),
+            tall: i % 2 === 1,
+          }))}
+        />
       </section>
 
       {/* ============ 6. PROPERTY FINDER ============ */}
       <section id="property-finder" className="py-14 sm:py-20 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <Reveal>
           <PropertyFinder />
+        </Reveal>
+      </section>
+
+      {/* ============ 6b. DOCUMENT CHECKLIST TOOL ============ */}
+      <section id="checklist" className="pb-14 sm:pb-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-28">
+        <Reveal>
+          <ChecklistGenerator />
         </Reveal>
       </section>
 
@@ -443,7 +478,9 @@ export default function HomePage() {
       </section>
 
       {/* ============ 9. DOCUMENT SPECIMENS: printed matter on ink ============ */}
-      <section className="py-16 sm:py-24 bg-ink-950 border-t border-ink-900 overflow-hidden">
+      <section className="relative py-16 sm:py-24 bg-ink-950 border-t border-ink-900 overflow-visible md:overflow-hidden">
+        {/* The office seal, stamped on the section like on a file cover */}
+        <OfficeSeal className="absolute top-8 left-5 sm:left-10 w-24 h-24 sm:w-32 sm:h-32 text-brass-500/45 -rotate-[10deg] pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="max-w-3xl mb-12 text-right on-dark">
@@ -452,12 +489,12 @@ export default function HomePage() {
                 <span>دليل الخدمات الهندسية والمساحية</span>
               </div>
               <h2 className="text-[clamp(2.4rem,5vw,3.9rem)] font-black mt-4 leading-[1.2] text-white">
-                المستندات الأولية المطلوبة
+                <WordReveal text="المستندات الأولية المطلوبة" />
               </h2>
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:flex md:items-start gap-8 md:gap-0">
+          <div className="flex flex-col md:flex-row md:items-start gap-8 md:gap-0">
             {documentSpecimens.map((slug, i) => {
               const svc = getServiceBySlug(slug);
               if (!svc) return null;
@@ -465,7 +502,8 @@ export default function HomePage() {
                 <Reveal
                   key={slug}
                   delay={i * 0.08}
-                  className={`md:w-1/4 ${i > 0 ? "md:-mr-5" : ""}`}
+                  className={`md:w-1/4 sticky md:static ${i > 0 ? "md:-mr-5" : ""}`}
+                  style={{ top: `calc(5.2rem + ${i * 16}px)` }}
                 >
                   <article
                     className={`bg-paper text-slate-800 aspect-[1/1.414] flex flex-col shadow-[0_35px_60px_-20px_rgba(0,0,0,0.75)] transition-transform duration-500 hover:-translate-y-2.5 hover:rotate-0 ${
@@ -513,8 +551,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ============ 10. PROCESS: photo-backed journey ============ */}
-      <section id="process" className="relative overflow-hidden bg-ink-950 text-white">
+      {/* ============ 10. PROCESS: photo-backed journey, stacking cards ============ */}
+      <section id="process" className="relative bg-ink-950 text-white">
         <ParallaxLayer amount={36}>
           <Image
             src={photos.engineersPlans.src}
@@ -529,6 +567,7 @@ export default function HomePage() {
           <Reveal>
             <SectionHead
               dark
+              dropCap
               number="06"
               kicker="آلية تنفيذ المعاملات"
               title="مسار إنجاز المعاملة من الصك إلى الاعتماد"
@@ -536,17 +575,27 @@ export default function HomePage() {
             />
           </Reveal>
 
-          <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 text-right" gap={0.14}>
-            {phases.map((phase) => (
-              <Item key={phase.n}>
-                <div className="border-t-2 border-brass-500 pt-5">
-                  <span className="display-num text-6xl sm:text-7xl text-brass-400 block">{phase.n}</span>
-                  <h3 className="text-lg font-bold text-white mt-4">{phase.t}</h3>
-                  <p className="text-sm text-slate-300 leading-[1.95] mt-2">{phase.d}</p>
-                </div>
-              </Item>
+          {/* On desktop each phase card sticks and the next slides over
+              it; on mobile they simply stack in order. */}
+          <div className="max-w-4xl">
+            {phases.map((phase, i) => (
+              <div
+                key={phase.n}
+                className="lg:sticky mb-5 last:mb-0"
+                style={{ top: `calc(6.2rem + ${i * 1.35}rem)` }}
+              >
+                <Reveal y={24}>
+                  <div className="bg-ink-900 border-t-2 border-brass-500 shadow-[0_30px_50px_-25px_rgba(0,0,0,0.8)] p-6 sm:p-8 flex flex-col sm:flex-row gap-4 sm:gap-8 items-start text-right">
+                    <span className="display-num text-6xl sm:text-7xl text-brass-400 shrink-0">{phase.n}</span>
+                    <div>
+                      <h3 className="text-lg font-bold text-white">{phase.t}</h3>
+                      <p className="text-sm text-slate-300 leading-[1.95] mt-2">{phase.d}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              </div>
             ))}
-          </Stagger>
+          </div>
         </div>
       </section>
 
@@ -563,16 +612,62 @@ export default function HomePage() {
           </Reveal>
 
           <Stagger className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-12 text-right" gap={0.12}>
-            {standards.map((item) => (
+            {standards.map((item, i) => (
               <Item key={item.n}>
                 <div className="border-t border-white/15 pt-6">
                   <span className="display-num text-6xl text-brass-500/85 block">{item.n}</span>
                   <h3 className="text-xl sm:text-2xl font-extrabold text-white mt-5 leading-snug">{item.t}</h3>
-                  <p className="text-sm text-slate-400 leading-[1.95] mt-3">{item.d}</p>
+                  {i === 0 ? (
+                    <DropCapText
+                      text={item.d}
+                      className="text-sm text-slate-400 leading-[1.95] mt-3"
+                    />
+                  ) : (
+                    <p className="text-sm text-slate-400 leading-[1.95] mt-3">{item.d}</p>
+                  )}
                 </div>
               </Item>
             ))}
           </Stagger>
+
+          {/* One sentence from the office's own FAQ, set as it deserves:
+              the honesty the whole section stands on. */}
+          <Reveal className="mt-20 max-w-4xl">
+            <PullQuote
+              dark
+              text="أما اعتماد المعاملة النهائي ورسومها فمن صلاحيات الجهة البلدية، ولا يستطيع أي مكتب أن يضمن مدة أو قراراً حكومياً."
+            />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ============ 11b. SERVICE AREA: the declared coverage, as a band ============ */}
+      <section className="relative overflow-hidden bg-ink-950 text-white">
+        <ParallaxImg
+          src={photos.compoundAerial.src}
+          alt={photos.compoundAerial.alt}
+          sizes="100vw"
+          className="absolute inset-0"
+          imgClassName="opacity-40"
+        />
+        <div className="absolute inset-0 bg-ink-950/45" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+          <Reveal>
+            <span className="text-[13px] font-bold text-brass-300 block mb-3">نطاق الخدمة</span>
+            <p className="font-display text-3xl sm:text-5xl font-black leading-[1.35] max-w-3xl">
+              {officeConfig.location.city}
+            </p>
+            <div className="flex flex-wrap items-center gap-3 mt-7">
+              {officeConfig.location.serviceRegions.map((region) => (
+                <span
+                  key={region}
+                  className="text-[13px] font-bold text-white border border-white/35 bg-ink-950/50 px-3.5 py-1.5"
+                >
+                  {region}
+                </span>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 

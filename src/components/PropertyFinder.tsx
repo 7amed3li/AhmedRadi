@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { buildWhatsAppLink } from "@/config/officeConfig";
+import { getServiceBySlug } from "@/data/servicesData";
 import { ArrowLeftIcon, WhatsAppIcon, CheckIcon, BuildingIcon, RulerIcon, FileTextIcon, ShieldCheckIcon } from "@/components/Icons";
 
 interface PropertyCase {
@@ -15,8 +16,9 @@ interface PropertyCase {
   icon: React.ComponentType<{ size?: number; className?: string }>;
 }
 
-export default function PropertyFinder() {
-  const cases: PropertyCase[] = [
+/** The wizard's six property states and the service each one maps to.
+ *  Exported so the checklist tool offers the same states. */
+export const propertyCases: PropertyCase[] = [
     {
       id: "vacant-build",
       situation: "أرض فضاء وأرغب في بدء البناء",
@@ -71,9 +73,12 @@ export default function PropertyFinder() {
       firstStep: "معاينة المبنى وفحص السلامة الإنشائية وعدم تعديه على خطوط التنظيم.",
       icon: BuildingIcon,
     },
-  ];
+];
 
+export default function PropertyFinder() {
+  const cases = propertyCases;
   const [selectedCase, setSelectedCase] = useState(cases[0]);
+  const matchedService = getServiceBySlug(selectedCase.slug);
 
   return (
     <div className="relative bg-white border border-line-strong p-5 sm:p-8 lg:p-12 space-y-6 sm:space-y-8">
@@ -146,6 +151,50 @@ export default function PropertyFinder() {
           {selectedCase.summary}
         </p>
 
+        {matchedService && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* The matched service's own first documents */}
+            <div className="border border-line bg-white p-4">
+              <span className="text-[12px] font-bold text-brass-700 block mb-2.5">
+                المستندات الأولية المطلوبة
+              </span>
+              <ul className="space-y-2">
+                {matchedService.preliminaryDocs.slice(0, 3).map((doc, i) => (
+                  <li key={i} className="flex items-start gap-2 text-[13px] text-slate-600 leading-relaxed">
+                    <CheckIcon size={13} className="text-brass-700 shrink-0 mt-1" />
+                    <span>{doc}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-[12px] text-slate-400 mt-3">
+                إجمالي المستندات الأولية: {matchedService.preliminaryDocs.length}
+              </p>
+              <Link
+                href="/#checklist"
+                className="inline-flex items-center gap-1.5 mt-2 text-[12px] font-bold text-ink-900 hover:text-brass-700 transition-colors group"
+              >
+                <span>افتح قائمة التجهيز الكاملة</span>
+                <ArrowLeftIcon size={12} className="text-brass-600 transition-transform group-hover:-translate-x-0.5" />
+              </Link>
+            </div>
+
+            {/* The matched service's own first process step */}
+            {matchedService.processSteps[0] && (
+              <div className="border border-line bg-white p-4">
+                <span className="text-[12px] font-bold text-brass-700 block mb-2.5">
+                  أول خطوة في المعاملة
+                </span>
+                <p className="text-[13.5px] font-bold text-ink-900 leading-relaxed">
+                  {matchedService.processSteps[0].title}
+                </p>
+                <p className="text-[13px] text-slate-600 leading-[1.9] mt-1.5">
+                  {matchedService.processSteps[0].description}
+                </p>
+              </div>
+            )}
+          </div>
+        )}
+
         <div className="p-4 bg-brass-50 border-r-2 border-brass-600 flex items-start gap-2.5 text-[13px] text-slate-700 leading-relaxed">
           <span className="w-6 h-6 bg-brass-500/15 flex items-center justify-center shrink-0">
             <CheckIcon size={13} className="text-brass-700" />
@@ -158,10 +207,10 @@ export default function PropertyFinder() {
 
         <div className="pt-2">
           <a
-            href={buildWhatsAppLink(`السلام عليكم مهندس أحمد، لدي حالة: (${selectedCase.situation}) وأرغب في استشارة عن ${selectedCase.recommendedService}.`)}
+            href={buildWhatsAppLink(matchedService?.whatsappMessage ?? `السلام عليكم مهندس أحمد، لدي حالة: (${selectedCase.situation}) وأرغب في استشارة عن ${selectedCase.recommendedService}.`)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 text-xs sm:text-sm font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors"
+            className="tap inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 text-xs sm:text-sm font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors"
           >
             <WhatsAppIcon size={16} className="text-brass-400" />
             <span>بدء المحادثة عن هذه الحالة عبر واتساب</span>

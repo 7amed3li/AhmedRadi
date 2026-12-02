@@ -70,7 +70,7 @@ export function ParallaxImg({
   const y = useTransform(scrollYProgress, [0, 1], [`-${amount}%`, `${amount}%`]);
 
   return (
-    <div ref={ref} className={`relative overflow-hidden ${className}`}>
+    <div ref={ref} className={`overflow-hidden ${className}`}>
       <motion.div
         className="absolute inset-x-0 -inset-y-[9%]"
         style={{ y: reduce ? "0%" : y }}

@@ -16,16 +16,19 @@ export function Reveal({
   className,
   delay = 0,
   y = 30,
+  style,
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
   y?: number;
+  style?: React.CSSProperties;
 }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
       className={className}
+      style={style}
       initial={reduce ? { opacity: 0 } : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
