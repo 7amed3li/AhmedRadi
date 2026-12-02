@@ -1,9 +1,12 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { serviceCategories, getAllServices } from "@/data/servicesData";
 import { officeConfig, buildWhatsAppLink, SITE_URL } from "@/config/officeConfig";
 import ServiceCard from "@/components/ServiceCard";
+import { Reveal } from "@/components/anim";
+import { categoryPhoto, photos } from "@/data/photos";
 import { WhatsAppIcon } from "@/components/Icons";
 
 const baseUrl = SITE_URL.replace(/\/+$/, "");
@@ -91,23 +94,34 @@ export default function ServicesIndexPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(listJsonLd) }}
       />
 
-      {/* Document header */}
-      <section className="border-b border-line">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12">
-          <nav aria-label="مسار التنقل" className="flex items-center gap-2 text-[13px] text-slate-500 mb-8">
-            <Link href="/" className="hover:text-ink-900 transition-colors">الرئيسية</Link>
+      {/* Photo header */}
+      <section className="relative overflow-hidden bg-ink-950 text-white">
+        <div className="absolute inset-0">
+          <Image
+            src={photos.compoundAerial.src}
+            alt={photos.compoundAerial.alt}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover kenburns"
+          />
+          <div className="absolute inset-0 bg-ink-950/72" />
+        </div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14">
+          <nav aria-label="مسار التنقل" className="flex items-center gap-2 text-[13px] text-slate-300 mb-8">
+            <Link href="/" className="hover:text-white transition-colors">الرئيسية</Link>
             <span>/</span>
-            <span className="text-brass-700 font-semibold">دليل الخدمات</span>
+            <span className="text-brass-300 font-semibold">دليل الخدمات</span>
           </nav>
 
           <div className="max-w-3xl">
-            <span className="text-[13px] font-semibold text-brass-700 block mb-3">
+            <span className="text-[13px] font-semibold text-brass-300 block mb-3">
               الدليل الشامل للخدمات (12 خدمة بلدية ومساحية)
             </span>
-            <h1 className="text-3xl sm:text-[2.6rem] font-black text-ink-900 leading-[1.3]">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.25]">
               الخدمات الهندسية والمساحية في السعودية
             </h1>
-            <p className="text-[15px] text-slate-600 leading-[1.9] mt-4">
+            <p className="text-[15px] sm:text-base text-slate-200 leading-[1.9] mt-4">
               دليل الخدمات الهندسية وفق اشتراطات كود البناء السعودي ومنصة بلدي، مع توضيح نطاق العمل الهندسي والمستندات المطلوبة لكل معاملة.
             </p>
           </div>
@@ -121,8 +135,10 @@ export default function ServicesIndexPage() {
             .map((slug) => allServices.find((s) => s.slug === slug))
             .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
+          const catPhoto = categoryPhoto[cat.id];
           return (
-            <div key={cat.id} id={cat.id} className="mb-14 last:mb-0">
+            <Reveal key={cat.id} className="mb-14 last:mb-0">
+            <div id={cat.id}>
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b-2 border-ink-900 pb-3 mb-7">
                 <div className="flex items-baseline gap-4">
                   <span className="tnum font-display text-2xl font-black text-brass-600">
@@ -137,12 +153,19 @@ export default function ServicesIndexPage() {
                     </p>
                   </div>
                 </div>
-                <span className="text-[13px] font-semibold text-slate-600 border border-line px-3 py-1 shrink-0">
-                  {catServices.length} خدمات
+                <span className="flex items-center gap-3 shrink-0">
+                  {catPhoto && (
+                    <span className="relative hidden sm:block w-28 h-14 overflow-hidden border border-line-strong">
+                      <Image src={catPhoto.src} alt={catPhoto.alt} fill sizes="112px" className="object-cover" />
+                    </span>
+                  )}
+                  <span className="text-[13px] font-semibold text-slate-600 border border-line px-3 py-1">
+                    {catServices.length} خدمات
+                  </span>
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
                 {catServices.map((service) => (
                   <ServiceCard
                     key={service.slug}
@@ -152,6 +175,7 @@ export default function ServicesIndexPage() {
                 ))}
               </div>
             </div>
+            </Reveal>
           );
         })}
       </section>
