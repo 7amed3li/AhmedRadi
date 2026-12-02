@@ -4,11 +4,19 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getAllServices, getServiceBySlug } from "@/data/servicesData";
 import { officeConfig, buildWhatsAppLink, getPhoneLink, SITE_URL } from "@/config/officeConfig";
+import Image from "next/image";
 import InquiryForm from "@/components/InquiryForm";
 import FaqAccordion from "@/components/FaqAccordion";
 import ServiceCard from "@/components/ServiceCard";
-import { getServiceVisual } from "@/components/EngineeringVisuals";
-import { FigurePlate } from "@/components/Pattern";
+import ServiceNav from "@/components/ServiceNav";
+import ProcessTimeline from "@/components/ProcessTimeline";
+import { Reveal, Entrance } from "@/components/anim";
+import {
+  serviceLeadPhoto,
+  categoryGallery,
+  categoryPhoto,
+  type SitePhoto,
+} from "@/data/photos";
 import {
   PhoneIcon,
   WhatsAppIcon,
@@ -217,29 +225,94 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   };
 }
 
-/** A numbered document section: heavy rule, section number, title. */
+/** A numbered document section: heavy rule, section number, title.
+ *  Sections own the only numbering on the page; photos are never numbered. */
 function DocSection({
+  id,
   number,
   title,
   intro,
   children,
 }: {
+  id: string;
   number: string;
   title: string;
   intro?: string;
   children: React.ReactNode;
 }) {
   return (
-    <section className="reveal">
-      <div className="border-t-2 border-ink-900 pt-4 mb-5 flex items-baseline gap-4">
-        <span className="tnum font-display text-xl font-black text-brass-600 shrink-0">{number}</span>
-        <div>
-          <h2 className="text-lg sm:text-xl font-extrabold text-ink-900">{title}</h2>
-          {intro && <p className="text-[13px] text-slate-500 mt-1 leading-[1.9]">{intro}</p>}
+    <section id={id} className="scroll-mt-36">
+      <Reveal>
+        <div className="border-t-2 border-ink-900 pt-4 mb-5 flex items-baseline gap-4">
+          <span className="tnum font-display text-xl font-black text-brass-600 shrink-0">{number}</span>
+          <div>
+            <h2 className="text-lg sm:text-xl font-extrabold text-ink-900">{title}</h2>
+            {intro && <p className="text-[13px] text-slate-500 mt-1 leading-[1.9]">{intro}</p>}
+          </div>
         </div>
-      </div>
-      {children}
+        {children}
+      </Reveal>
     </section>
+  );
+}
+
+/** Photo gallery strip. Three layouts, chosen per service page so no two
+ *  pages arrange their photography the same way. Captions reuse the
+ *  service's own category name; photos carry no numbering. */
+function PhotoGallery({
+  items,
+  layout,
+  categoryName,
+}: {
+  items: SitePhoto[];
+  layout: "row" | "wide" | "offset";
+  categoryName: string;
+}) {
+  const imgCls =
+    "object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.07]";
+
+  if (layout === "wide") {
+    return (
+      <Reveal>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <figure className="group relative sm:col-span-2 h-60 sm:h-80 overflow-hidden border border-ink-900 bg-ink-950">
+            <Image src={items[0].src} alt={items[0].alt} fill sizes="(max-width: 640px) 100vw, 55vw" className={imgCls} />
+            <figcaption className="absolute bottom-3 right-3 bg-paper/95 text-ink-900 text-[11px] font-bold px-2.5 py-1">
+              {categoryName}
+            </figcaption>
+          </figure>
+          <div className="flex flex-col gap-3">
+            {items.slice(1).map((p) => (
+              <figure key={p.src} className="group relative flex-1 min-h-32 overflow-hidden border border-ink-900 bg-ink-950">
+                <Image src={p.src} alt={p.alt} fill sizes="(max-width: 640px) 100vw, 28vw" className={imgCls} />
+              </figure>
+            ))}
+          </div>
+        </div>
+      </Reveal>
+    );
+  }
+
+  return (
+    <Reveal>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {items.map((p, i) => (
+          <figure
+            key={p.src}
+            className={`group relative h-52 sm:h-60 overflow-hidden border border-ink-900 bg-ink-950 ${
+              layout === "offset" && i === 1 ? "sm:translate-y-5" : ""
+            }`}
+          >
+            <Image src={p.src} alt={p.alt} fill sizes="(max-width: 640px) 100vw, 28vw" className={imgCls} />
+            {i === 0 && (
+              <figcaption className="absolute bottom-3 right-3 bg-paper/95 text-ink-900 text-[11px] font-bold px-2.5 py-1">
+                {categoryName}
+              </figcaption>
+            )}
+          </figure>
+        ))}
+      </div>
+    </Reveal>
   );
 }
 
@@ -252,12 +325,38 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   }
 
   const allServices = getAllServices();
+  const serviceIndex = allServices.findIndex((s) => s.slug === slug);
   const relatedServices = service.relatedServiceSlugs
     .map((sSlug) => allServices.find((s) => s.slug === sSlug))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
   const serviceWhatsAppLink = buildWhatsAppLink(service.whatsappMessage);
   const baseUrl = SITE_URL.replace(/\/+$/, "");
+
+  /* Composition variety: three header/gallery arrangements rotate across
+     the 12 services, driven by each service's own position and data. */
+  const variant = serviceIndex % 3; // 0 = photo band, 1 = split, 2 = ink header
+  const leadPhoto = serviceLeadPhoto[slug] || categoryPhoto[service.category];
+  const gallery = categoryGallery[service.category] || [];
+  const galleryLayout = variant === 0 ? "row" : variant === 1 ? "wide" : "offset";
+
+  const faqNumber = service.officialSource ? "07" : "06";
+  const relatedNumber = service.officialSource ? "08" : "07";
+
+  const navItems = [
+    { id: "scope", label: "نطاق عمل المكتب الهندسي" },
+    { id: "audience", label: "الفئات المستفيدة من الخدمة" },
+    { id: "steps", label: "خطوات المعاملة والأدوار المتبادلة" },
+    { id: "docs", label: "المستندات الأولية المطلوبة" },
+    { id: "factors", label: "العوامل المحددة للمدة والتكلفة" },
+    ...(service.officialSource ? [{ id: "source", label: "المرجع الحكومي المعتمد" }] : []),
+    ...(service.faqs && service.faqs.length > 0
+      ? [{ id: "faq", label: `الأسئلة الشائعة حول ${service.title}` }]
+      : []),
+    ...(relatedServices.length > 0
+      ? [{ id: "related", label: "خدمات هندسية ومساحية مرتبطة" }]
+      : []),
+  ];
 
   const serviceJsonLd = {
     "@context": "https://schema.org",
@@ -326,6 +425,67 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     ]
   };
 
+  const ctaRow = (dark: boolean) => (
+    <div className="pt-6 flex flex-wrap items-center gap-3">
+      <a
+        href={serviceWhatsAppLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`inline-flex items-center gap-2 px-6 py-3 text-[13px] font-bold transition-colors ${
+          dark
+            ? "bg-brass-500 text-ink-950 hover:bg-brass-400"
+            : "bg-ink-900 text-white hover:bg-ink-800"
+        }`}
+      >
+        <WhatsAppIcon size={16} className={dark ? "" : "text-brass-400"} />
+        <span>استفسار واتساب عن المعاملة</span>
+      </a>
+
+      <a
+        href={getPhoneLink()}
+        className={`inline-flex items-center gap-2 px-6 py-3 text-[13px] font-bold transition-colors ${
+          dark
+            ? "bg-white/10 text-white hover:bg-white/20 border border-white/30"
+            : "bg-white text-ink-900 hover:bg-mist border border-line-strong"
+        }`}
+      >
+        <PhoneIcon size={15} className={dark ? "text-brass-300" : "text-brass-600"} />
+        <span>اتصال مباشر</span>
+      </a>
+    </div>
+  );
+
+  const summarySheet = (dark: boolean) => (
+    <div className={dark ? "border border-white/20 bg-white/[0.06]" : "border border-line-strong bg-white"}>
+      <h3 className={`font-bold text-sm px-5 py-3.5 ${dark ? "text-white border-b border-white/15" : "text-ink-900 border-b-2 border-ink-900"}`}>
+        ملخص الخدمة
+      </h3>
+      <p className={`text-sm leading-[1.9] px-5 py-4 ${dark ? "text-slate-200" : "text-slate-600"}`}>
+        {service.shortDescription}
+      </p>
+      <dl className={`px-5 py-3.5 text-[13px] space-y-2 ${dark ? "border-t border-white/15" : "border-t border-line"}`}>
+        <div className="flex items-baseline justify-between gap-3">
+          <dt className={dark ? "text-slate-400" : "text-slate-500"}>القسم</dt>
+          <dd className={`font-semibold text-left ${dark ? "text-white" : "text-ink-900"}`}>{service.categoryName}</dd>
+        </div>
+        <div className="flex items-baseline justify-between gap-3">
+          <dt className={dark ? "text-slate-400" : "text-slate-500"}>الجهة المرجعية</dt>
+          <dd className={`font-semibold text-left ${dark ? "text-white" : "text-ink-900"}`}>{service.officialSource?.name || "الجهات البلدية والمنصات الرسمية"}</dd>
+        </div>
+      </dl>
+    </div>
+  );
+
+  const breadcrumb = (dark: boolean) => (
+    <nav aria-label="مسار التنقل" className={`flex items-center gap-2 text-[13px] mb-8 ${dark ? "text-slate-300" : "text-slate-500"}`}>
+      <Link href="/" className={dark ? "hover:text-white transition-colors" : "hover:text-ink-900 transition-colors"}>الرئيسية</Link>
+      <span>/</span>
+      <Link href="/services" className={dark ? "hover:text-white transition-colors" : "hover:text-ink-900 transition-colors"}>دليل الخدمات</Link>
+      <span>/</span>
+      <span className={dark ? "text-brass-300 font-medium" : "text-brass-700 font-medium"}>{service.title}</span>
+    </nav>
+  );
+
   return (
     <div className="bg-paper min-h-screen">
       <script
@@ -333,78 +493,125 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
 
-      {/* Document header */}
-      <section className="border-b border-line">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12">
-
-          <nav aria-label="مسار التنقل" className="flex items-center gap-2 text-[13px] text-slate-500 mb-8">
-            <Link href="/" className="hover:text-ink-900 transition-colors">الرئيسية</Link>
-            <span>/</span>
-            <Link href="/services" className="hover:text-ink-900 transition-colors">دليل الخدمات</Link>
-            <span>/</span>
-            <span className="text-brass-700 font-medium">{service.title}</span>
-          </nav>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-8">
-              <span className="inline-block px-3 py-1 text-xs font-semibold bg-ink-900 text-white">
-                {service.categoryName}
-              </span>
-
-              <h1 className="text-3xl sm:text-[2.6rem] font-black text-ink-900 leading-[1.3] mt-4">
-                {service.title}
-              </h1>
-
-              <p className="text-[15px] sm:text-base text-slate-600 leading-[1.95] max-w-3xl mt-4">
-                {service.problemIntro}
-              </p>
-
-              <div className="pt-6 flex flex-wrap items-center gap-3">
-                <a
-                  href={serviceWhatsAppLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 text-[13px] font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors"
-                >
-                  <WhatsAppIcon size={16} className="text-brass-400" />
-                  <span>استفسار واتساب عن المعاملة</span>
-                </a>
-
-                <a
-                  href={getPhoneLink()}
-                  className="inline-flex items-center gap-2 px-6 py-3 text-[13px] font-bold bg-white text-ink-900 hover:bg-mist border border-line-strong transition-colors"
-                >
-                  <PhoneIcon size={15} className="text-brass-600" />
-                  <span>اتصال مباشر</span>
-                </a>
+      {/* ===== Header, variant 0: full-bleed photo band, then text ===== */}
+      {variant === 0 && (
+        <>
+          <div className="relative h-60 sm:h-80 lg:h-96 overflow-hidden bg-ink-950">
+            <Image
+              src={leadPhoto.src}
+              alt={leadPhoto.alt}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover kenburns"
+            />
+            <div className="absolute inset-0 bg-ink-950/25" />
+            <span className="absolute bottom-4 right-4 sm:right-8 bg-paper px-3 py-1.5 text-xs font-bold text-ink-900">
+              {service.categoryName}
+            </span>
+          </div>
+          <section className="border-b border-line">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
+              {breadcrumb(false)}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div className="lg:col-span-8">
+                  <Entrance>
+                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-ink-900 leading-[1.25]">
+                      {service.title}
+                    </h1>
+                    <p className="text-[15px] sm:text-base text-slate-600 leading-[1.95] max-w-3xl mt-4">
+                      {service.problemIntro}
+                    </p>
+                    {ctaRow(false)}
+                  </Entrance>
+                </div>
+                <div className="lg:col-span-4">{summarySheet(false)}</div>
               </div>
             </div>
+          </section>
+        </>
+      )}
 
-            {/* Transaction data sheet */}
-            <div className="lg:col-span-4">
-              <div className="border border-line-strong bg-white">
-                <h3 className="font-bold text-ink-900 text-sm border-b-2 border-ink-900 px-5 py-3.5">
-                  ملخص الخدمة
-                </h3>
-                <p className="text-sm text-slate-600 leading-[1.9] px-5 py-4">
-                  {service.shortDescription}
-                </p>
-                <dl className="border-t border-line px-5 py-3.5 text-[13px] space-y-2">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <dt className="text-slate-500">القسم</dt>
-                    <dd className="font-semibold text-ink-900 text-left">{service.categoryName}</dd>
-                  </div>
-                  <div className="flex items-baseline justify-between gap-3">
-                    <dt className="text-slate-500">الجهة المرجعية</dt>
-                    <dd className="font-semibold text-ink-900 text-left">{service.officialSource?.name || "الجهات البلدية والمنصات الرسمية"}</dd>
-                  </div>
-                </dl>
+      {/* ===== Header, variant 1: split, photo panel beside the text ===== */}
+      {variant === 1 && (
+        <section className="border-b border-line">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12">
+            {breadcrumb(false)}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+              <div className="lg:col-span-7">
+                <Entrance>
+                  <span className="inline-block px-3 py-1 text-xs font-semibold bg-ink-900 text-white">
+                    {service.categoryName}
+                  </span>
+                  <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-ink-900 leading-[1.25] mt-4">
+                    {service.title}
+                  </h1>
+                  <p className="text-[15px] sm:text-base text-slate-600 leading-[1.95] max-w-3xl mt-4">
+                    {service.problemIntro}
+                  </p>
+                  {ctaRow(false)}
+                </Entrance>
+                <div className="mt-8">{summarySheet(false)}</div>
               </div>
+              <Entrance delay={0.15} className="lg:col-span-5">
+                <figure className="group relative h-72 lg:h-full lg:min-h-[26rem] overflow-hidden border border-ink-900 bg-ink-950">
+                  <Image
+                    src={leadPhoto.src}
+                    alt={leadPhoto.alt}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.06]"
+                  />
+                  <figcaption className="absolute bottom-3 right-3 bg-paper/95 text-ink-900 text-[11px] font-bold px-2.5 py-1">
+                    {service.categoryName}
+                  </figcaption>
+                </figure>
+              </Entrance>
             </div>
           </div>
+        </section>
+      )}
 
-        </div>
-      </section>
+      {/* ===== Header, variant 2: ink band with the photo inside it ===== */}
+      {variant === 2 && (
+        <section className="relative overflow-hidden bg-ink-950 text-white">
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12">
+            {breadcrumb(true)}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-7">
+                <Entrance>
+                  <span className="inline-block px-3 py-1 text-xs font-semibold bg-brass-500 text-ink-950">
+                    {service.categoryName}
+                  </span>
+                  <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.25] mt-4">
+                    {service.title}
+                  </h1>
+                  <p className="text-[15px] sm:text-base text-slate-200 leading-[1.95] max-w-3xl mt-4">
+                    {service.problemIntro}
+                  </p>
+                  {ctaRow(true)}
+                </Entrance>
+              </div>
+              <Entrance delay={0.15} className="lg:col-span-5">
+                <figure className="group relative h-72 lg:h-96 overflow-hidden border border-white/25 bg-ink-900">
+                  <Image
+                    src={leadPhoto.src}
+                    alt={leadPhoto.alt}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover kenburns"
+                  />
+                </figure>
+              </Entrance>
+            </div>
+            <div className="mt-10">{summarySheet(true)}</div>
+          </div>
+        </section>
+      )}
+
+      <ServiceNav items={navItems} />
 
       {/* Document body */}
       <section className="py-12 lg:py-14">
@@ -413,11 +620,11 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
             <div className="lg:col-span-8 space-y-12">
 
-              <FigurePlate number="01" caption="مخطط توضيحي لاشتراطات المعاملة">
-                {getServiceVisual(service.category, "w-full h-56 sm:h-72")}
-              </FigurePlate>
+              {variant === 0 && (
+                <PhotoGallery items={gallery} layout={galleryLayout} categoryName={service.categoryName} />
+              )}
 
-              <DocSection number="01" title="نطاق عمل المكتب الهندسي">
+              <DocSection id="scope" number="01" title="نطاق عمل المكتب الهندسي">
                 <p className="text-sm text-slate-600 mb-5 leading-[1.9]">
                   يقوم المكتب بإجراء الفحص الهندسي والمساحي الميداني، إعداد وتدقيق المخططات، والرفع عبر المنصات المعتمدة وفق كود البناء السعودي:
                 </p>
@@ -431,7 +638,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 </div>
               </DocSection>
 
-              <DocSection number="02" title="الفئات المستفيدة من الخدمة">
+              <DocSection id="audience" number="02" title="الفئات المستفيدة من الخدمة">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-line border border-line text-sm text-slate-700">
                   {service.targetAudience.map((aud, idx) => (
                     <div key={idx} className="flex items-start gap-2.5 p-4 bg-white">
@@ -443,48 +650,19 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               </DocSection>
 
               <DocSection
+                id="steps"
                 number="03"
                 title="خطوات المعاملة والأدوار المتبادلة"
                 intro="توضيح دور العميل ودور المكتب الهندسي ودور الجهة الحكومية المنظمة."
               >
-                <div className="overflow-x-auto border border-line-strong bg-white">
-                  <table className="w-full text-sm min-w-[560px]">
-                    <thead>
-                      <tr className="bg-ink-900 text-white text-right">
-                        <th className="px-4 py-3 font-bold w-20">المرحلة</th>
-                        <th className="px-4 py-3 font-bold">الخطوة والشرح</th>
-                        <th className="px-4 py-3 font-bold w-44">المسؤول</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {service.processSteps.map((step) => (
-                        <tr key={step.stepNumber} id={`step-${step.stepNumber}`} className="border-t border-line align-top">
-                          <td className="px-4 py-4">
-                            <span className="tnum font-display text-xl font-black text-brass-600">
-                              {step.stepNumber.toString().padStart(2, "0")}
-                            </span>
-                          </td>
-                          <td className="px-4 py-4">
-                            <span className="font-bold text-ink-900 block">{step.title}</span>
-                            <span className="text-slate-600 leading-[1.9] block mt-1">{step.description}</span>
-                          </td>
-                          <td className="px-4 py-4">
-                            <span className={`inline-block text-[11px] font-semibold px-2.5 py-1 border ${
-                              step.actor === "المكتب الهندسي"
-                                ? "bg-ink-900 text-white border-ink-900"
-                                : "bg-paper text-slate-700 border-line-strong"
-                            }`}>
-                              {step.actor}
-                            </span>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                <ProcessTimeline steps={service.processSteps} />
               </DocSection>
 
-              <DocSection number="04" title="المستندات الأولية المطلوبة">
+              {variant === 1 && (
+                <PhotoGallery items={gallery} layout={galleryLayout} categoryName={service.categoryName} />
+              )}
+
+              <DocSection id="docs" number="04" title="المستندات الأولية المطلوبة">
                 <p className="text-[13px] text-slate-600 mb-4 bg-brass-50 border-r-2 border-brass-600 p-4 leading-[1.9]">
                   <strong className="text-ink-900">ملاحظة استرشادية: </strong>
                   المستندات المذكورة مبدئية، وقد تطلب الأمانة أو الجهة المنظمة مستندات إضافية بحسب موقع العقار ونوع المعاملة.
@@ -501,7 +679,11 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 </div>
               </DocSection>
 
-              <DocSection number="05" title="العوامل المحددة للمدة والتكلفة">
+              {variant === 2 && (
+                <PhotoGallery items={gallery} layout={galleryLayout} categoryName={service.categoryName} />
+              )}
+
+              <DocSection id="factors" number="05" title="العوامل المحددة للمدة والتكلفة">
                 <div className="border-t border-line">
                   {service.costAndTimeFactors.map((factor, idx) => (
                     <div key={idx} className="flex items-start gap-2.5 py-3 border-b border-line text-sm text-slate-600">
@@ -513,7 +695,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               </DocSection>
 
               {service.officialSource && (
-                <DocSection number="06" title="المرجع الحكومي المعتمد">
+                <DocSection id="source" number="06" title="المرجع الحكومي المعتمد">
                   <div className="bg-ink-950 text-white p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div className="space-y-1">
                       <h3 className="font-bold text-[15px] text-white">
@@ -537,7 +719,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               )}
 
               {service.faqs && service.faqs.length > 0 && (
-                <DocSection number={service.officialSource ? "07" : "06"} title={`الأسئلة الشائعة حول ${service.title}`}>
+                <DocSection id="faq" number={faqNumber} title={`الأسئلة الشائعة حول ${service.title}`}>
                   <FaqAccordion items={service.faqs} />
                 </DocSection>
               )}
@@ -545,7 +727,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             </div>
 
             {/* Sidebar */}
-            <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+            <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-36">
 
               <div className="bg-white border border-line-strong p-6 space-y-4">
                 <span className="text-[13px] font-bold text-brass-700 block">
@@ -597,10 +779,10 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
           {/* Related Services */}
           {relatedServices.length > 0 && (
-            <div className="mt-16">
+            <div id="related" className="mt-16 scroll-mt-36">
               <div className="border-t-2 border-ink-900 pt-4 mb-7 flex items-baseline gap-4">
                 <span className="tnum font-display text-xl font-black text-brass-600 shrink-0">
-                  {service.officialSource ? "08" : "07"}
+                  {relatedNumber}
                 </span>
                 <div>
                   <h2 className="text-lg sm:text-xl font-extrabold text-ink-900">
@@ -612,7 +794,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-8">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
                 {relatedServices.map((rel) => (
                   <ServiceCard
                     key={rel.slug}
