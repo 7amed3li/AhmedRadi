@@ -90,77 +90,79 @@ export default function ServicesIndexPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(listJsonLd) }}
       />
-      
-      {/* Header */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-ink-950 via-ink-850 to-ink-800 text-white pt-14 pb-20">
-        <div className="absolute inset-0 blueprint-grid-dark opacity-40 pointer-events-none" />
-        <div className="absolute -bottom-32 -left-24 w-96 h-96 rounded-full bg-brass-500/10 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 inset-x-0 gold-rule" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <nav aria-label="مسار التنقل" className="flex items-center gap-2 text-xs text-slate-300 mb-6">
-            <Link href="/" className="hover:text-white transition">الرئيسية</Link>
+      {/* Document header */}
+      <section className="border-b border-line">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12">
+          <nav aria-label="مسار التنقل" className="flex items-center gap-2 text-[13px] text-slate-500 mb-8">
+            <Link href="/" className="hover:text-ink-900 transition-colors">الرئيسية</Link>
             <span>/</span>
-            <span className="text-brass-400 font-semibold">دليل الخدمات</span>
+            <span className="text-brass-700 font-semibold">دليل الخدمات</span>
           </nav>
 
-          <div className="max-w-3xl space-y-3">
-            <span className="eyebrow eyebrow-light">
+          <div className="max-w-3xl">
+            <span className="text-[13px] font-semibold text-brass-700 block mb-3">
               الدليل الشامل للخدمات (12 خدمة بلدية ومساحية)
             </span>
-            <h1 className="text-3xl sm:text-[2.75rem] font-black text-white leading-tight">
+            <h1 className="text-3xl sm:text-[2.6rem] font-black text-ink-900 leading-[1.3]">
               الخدمات الهندسية والمساحية في السعودية
             </h1>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+            <p className="text-[15px] text-slate-600 leading-[1.9] mt-4">
               دليل الخدمات الهندسية وفق اشتراطات كود البناء السعودي ومنصة بلدي، مع توضيح نطاق العمل الهندسي والمستندات المطلوبة لكل معاملة.
             </p>
           </div>
-
         </div>
       </section>
 
-      {/* Services List by Category */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        {serviceCategories.map((cat) => {
+      {/* Services by category: numbered document sections */}
+      <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {serviceCategories.map((cat, catIdx) => {
           const catServices = cat.serviceSlugs
             .map((slug) => allServices.find((s) => s.slug === slug))
             .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
           return (
-            <div key={cat.id} id={cat.id} className="space-y-6">
-              
-              <div className="border-r-[3px] border-brass-500 pr-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-                <div>
-                  <h2 className="text-lg sm:text-xl font-bold text-ink-900">
-                    {cat.title}
-                  </h2>
-                  <p className="text-xs sm:text-sm text-slate-500 mt-0.5 max-w-2xl font-normal">
-                    {cat.description}
-                  </p>
+            <div key={cat.id} id={cat.id} className="mb-14 last:mb-0">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b-2 border-ink-900 pb-3 mb-7">
+                <div className="flex items-baseline gap-4">
+                  <span className="tnum font-display text-2xl font-black text-brass-600">
+                    {(catIdx + 1).toString().padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-ink-900">
+                      {cat.title}
+                    </h2>
+                    <p className="text-sm text-slate-500 mt-1 max-w-2xl leading-[1.9]">
+                      {cat.description}
+                    </p>
+                  </div>
                 </div>
-                <span className="text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-3 py-1 rounded-full shrink-0 shadow-chip">
+                <span className="text-[13px] font-semibold text-slate-600 border border-line px-3 py-1 shrink-0">
                   {catServices.length} خدمات
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8">
                 {catServices.map((service) => (
-                  <ServiceCard key={service.slug} service={service} />
+                  <ServiceCard
+                    key={service.slug}
+                    service={service}
+                    index={allServices.findIndex((s) => s.slug === service.slug)}
+                  />
                 ))}
               </div>
-
             </div>
           );
         })}
       </section>
 
       {/* Direct Contact Callout */}
-      <section className="py-14 bg-white border-t border-slate-200/80">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
-          <h2 className="text-xl sm:text-2xl font-black text-ink-900">
+      <section className="py-12 bg-white border-t border-line">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-right space-y-3">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-ink-900">
             هل تبحث عن معاملة مخصصة لموقعك؟
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 font-normal">
+          <p className="text-sm text-slate-600 leading-[1.9]">
             تواصل مباشرة مع المهندس أحمد راضي لمراجعة وضع الصك وتحديد المسار النظامي.
           </p>
           <div className="pt-2">
@@ -168,9 +170,9 @@ export default function ServicesIndexPage() {
               href={buildWhatsAppLink("السلام عليكم مهندس أحمد، لدي استفسار عن معاملة خاصة.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs font-bold bg-gradient-to-b from-brass-400 to-brass-500 text-ink-950 hover:from-brass-300 hover:to-brass-400 transition shadow-gold"
+              className="inline-flex items-center gap-2 px-7 py-3.5 text-[13px] font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors"
             >
-              <WhatsAppIcon size={16} />
+              <WhatsAppIcon size={16} className="text-brass-400" />
               <span>محادثة واتساب مباشرة</span>
             </a>
           </div>

@@ -8,13 +8,12 @@ import InquiryForm from "@/components/InquiryForm";
 import FaqAccordion from "@/components/FaqAccordion";
 import ServiceCard from "@/components/ServiceCard";
 import { getServiceVisual } from "@/components/EngineeringVisuals";
+import { FigurePlate } from "@/components/Pattern";
 import {
-  CompassDraftingIcon,
   PhoneIcon,
   WhatsAppIcon,
   CheckCircleIcon,
   ExternalLinkIcon,
-  FileTextIcon,
   CheckIcon,
   MinusIcon,
 } from "@/components/Icons";
@@ -218,6 +217,32 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   };
 }
 
+/** A numbered document section: heavy rule, section number, title. */
+function DocSection({
+  number,
+  title,
+  intro,
+  children,
+}: {
+  number: string;
+  title: string;
+  intro?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="reveal">
+      <div className="border-t-2 border-ink-900 pt-4 mb-5 flex items-baseline gap-4">
+        <span className="tnum font-display text-xl font-black text-brass-600 shrink-0">{number}</span>
+        <div>
+          <h2 className="text-lg sm:text-xl font-extrabold text-ink-900">{title}</h2>
+          {intro && <p className="text-[13px] text-slate-500 mt-1 leading-[1.9]">{intro}</p>}
+        </div>
+      </div>
+      {children}
+    </section>
+  );
+}
+
 export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const { slug } = await params;
   const service = getServiceBySlug(slug);
@@ -307,268 +332,229 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
-      
-      {/* Header */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-ink-950 via-ink-850 to-ink-800 text-white pt-12 pb-20">
-        <div className="absolute inset-0 blueprint-grid-dark opacity-40 pointer-events-none" />
-        <div className="absolute -bottom-32 -left-24 w-96 h-96 rounded-full bg-brass-500/10 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 inset-x-0 gold-rule" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <nav aria-label="مسار التنقل" className="flex items-center gap-2 text-xs text-slate-400 mb-6">
-            <Link href="/" className="hover:text-white transition">الرئيسية</Link>
+      {/* Document header */}
+      <section className="border-b border-line">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12">
+
+          <nav aria-label="مسار التنقل" className="flex items-center gap-2 text-[13px] text-slate-500 mb-8">
+            <Link href="/" className="hover:text-ink-900 transition-colors">الرئيسية</Link>
             <span>/</span>
-            <Link href="/services" className="hover:text-white transition">دليل الخدمات</Link>
+            <Link href="/services" className="hover:text-ink-900 transition-colors">دليل الخدمات</Link>
             <span>/</span>
-            <span className="text-brass-400 font-medium">{service.title}</span>
+            <span className="text-brass-700 font-medium">{service.title}</span>
           </nav>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            
-            <div className="lg:col-span-8 space-y-4">
-              <span className="inline-block px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.06] text-brass-300 border border-white/10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-8">
+              <span className="inline-block px-3 py-1 text-xs font-semibold bg-ink-900 text-white">
                 {service.categoryName}
               </span>
 
-              <h1 className="text-2xl sm:text-4xl font-black text-white leading-tight">
+              <h1 className="text-3xl sm:text-[2.6rem] font-black text-ink-900 leading-[1.3] mt-4">
                 {service.title}
               </h1>
 
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl font-normal">
+              <p className="text-[15px] sm:text-base text-slate-600 leading-[1.95] max-w-3xl mt-4">
                 {service.problemIntro}
               </p>
 
-              <div className="pt-3 flex flex-wrap items-center gap-3">
+              <div className="pt-6 flex flex-wrap items-center gap-3">
                 <a
                   href={serviceWhatsAppLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold bg-gradient-to-b from-brass-400 to-brass-500 text-ink-950 hover:from-brass-300 hover:to-brass-400 transition shadow-gold"
+                  className="inline-flex items-center gap-2 px-6 py-3 text-[13px] font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors"
                 >
-                  <WhatsAppIcon size={16} />
+                  <WhatsAppIcon size={16} className="text-brass-400" />
                   <span>استفسار واتساب عن المعاملة</span>
                 </a>
 
                 <a
                   href={getPhoneLink()}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold bg-white/[0.06] text-white hover:bg-white/[0.1] border border-white/15 transition"
+                  className="inline-flex items-center gap-2 px-6 py-3 text-[13px] font-bold bg-white text-ink-900 hover:bg-mist border border-line-strong transition-colors"
                 >
-                  <PhoneIcon size={15} className="text-brass-400" />
+                  <PhoneIcon size={15} className="text-brass-600" />
                   <span>اتصال مباشر</span>
                 </a>
               </div>
             </div>
 
-            <div className="lg:col-span-4 bg-white/[0.04] backdrop-blur-md p-6 rounded-3xl border border-white/10 text-xs space-y-3 shadow-lift">
-              <h3 className="font-bold text-white text-xs border-b border-white/10 pb-2">
-                ملخص الخدمة
-              </h3>
-              <p className="text-slate-300 leading-relaxed font-normal">
-                {service.shortDescription}
-              </p>
-              <div className="pt-2 text-[11px] text-slate-400">
-                <span>الجهة المرجعية: </span>
-                <span className="text-slate-200 font-medium">{service.officialSource?.name || "الجهات البلدية والمنصات الرسمية"}</span>
+            {/* Transaction data sheet */}
+            <div className="lg:col-span-4">
+              <div className="border border-line-strong bg-white">
+                <h3 className="font-bold text-ink-900 text-sm border-b-2 border-ink-900 px-5 py-3.5">
+                  ملخص الخدمة
+                </h3>
+                <p className="text-sm text-slate-600 leading-[1.9] px-5 py-4">
+                  {service.shortDescription}
+                </p>
+                <dl className="border-t border-line px-5 py-3.5 text-[13px] space-y-2">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <dt className="text-slate-500">القسم</dt>
+                    <dd className="font-semibold text-ink-900 text-left">{service.categoryName}</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <dt className="text-slate-500">الجهة المرجعية</dt>
+                    <dd className="font-semibold text-ink-900 text-left">{service.officialSource?.name || "الجهات البلدية والمنصات الرسمية"}</dd>
+                  </div>
+                </dl>
               </div>
             </div>
-
           </div>
 
         </div>
       </section>
 
-      {/* Main Content */}
-      <section className="py-12 lg:py-16">
+      {/* Document body */}
+      <section className="py-12 lg:py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            
-            <div className="lg:col-span-8 space-y-10">
-              
-              {/* Visual CAD Architecture Diagram for this Service */}
-              <div className="space-y-2">
-                <span className="eyebrow">
-                  مخطط توضيحي لاشتراطات المعاملة
-                </span>
-                {getServiceVisual(service.category, "w-full h-56 sm:h-72")}
-              </div>
 
-              {/* Office Scope */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-card">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-2xl bg-ink-950 text-brass-400 flex items-center justify-center shrink-0 shadow-chip">
-                    <CompassDraftingIcon size={18} />
-                  </div>
-                  <h2 className="text-lg sm:text-xl font-bold text-ink-900">
-                    نطاق عمل المكتب الهندسي
-                  </h2>
-                </div>
-                
-                <p className="text-xs sm:text-sm text-slate-600 mb-6 leading-relaxed font-normal">
+            <div className="lg:col-span-8 space-y-12">
+
+              <FigurePlate number="01" caption="مخطط توضيحي لاشتراطات المعاملة">
+                {getServiceVisual(service.category, "w-full h-56 sm:h-72")}
+              </FigurePlate>
+
+              <DocSection number="01" title="نطاق عمل المكتب الهندسي">
+                <p className="text-sm text-slate-600 mb-5 leading-[1.9]">
                   يقوم المكتب بإجراء الفحص الهندسي والمساحي الميداني، إعداد وتدقيق المخططات، والرفع عبر المنصات المعتمدة وفق كود البناء السعودي:
                 </p>
-
-                <div className="space-y-2.5">
+                <div className="border-t border-line">
                   {service.officeScope.map((item, idx) => (
-                    <div key={idx} className="flex items-start gap-3 p-3.5 rounded-2xl bg-paper border border-slate-100 text-xs sm:text-sm text-slate-800 hover:border-brass-500/30 transition-colors">
-                      <CheckCircleIcon size={16} className="text-brass-500 shrink-0 mt-0.5" />
-                      <span className="leading-relaxed font-normal">{item}</span>
+                    <div key={idx} className="flex items-start gap-3 py-3 border-b border-line text-sm text-slate-700">
+                      <CheckCircleIcon size={16} className="text-brass-600 shrink-0 mt-1" />
+                      <span className="leading-[1.9]">{item}</span>
                     </div>
                   ))}
                 </div>
-              </div>
+              </DocSection>
 
-              {/* Target Audience */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-card">
-                <h2 className="text-base sm:text-lg font-bold text-ink-900 mb-4">
-                  الفئات المستفيدة من الخدمة
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700">
+              <DocSection number="02" title="الفئات المستفيدة من الخدمة">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-line border border-line text-sm text-slate-700">
                   {service.targetAudience.map((aud, idx) => (
-                    <div key={idx} className="flex items-center gap-2.5 p-3.5 bg-paper rounded-2xl border border-slate-200/80">
-                      <CheckIcon size={15} className="text-brass-500 shrink-0" />
-                      <span className="font-normal">{aud}</span>
+                    <div key={idx} className="flex items-start gap-2.5 p-4 bg-white">
+                      <CheckIcon size={15} className="text-brass-600 shrink-0 mt-1" />
+                      <span className="leading-[1.9]">{aud}</span>
                     </div>
                   ))}
                 </div>
-              </div>
+              </DocSection>
 
-              {/* Steps & Roles */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-card">
-                <div className="mb-6 space-y-1">
-                  <span className="eyebrow">
-                    المسار التنفيذي
-                  </span>
-                  <h2 className="text-lg sm:text-xl font-bold text-ink-900">
-                    خطوات المعاملة والأدوار المتبادلة
-                  </h2>
-                  <p className="text-xs text-slate-500 font-normal">
-                    توضيح دور العميل ودور المكتب الهندسي ودور الجهة الحكومية المنظمة.
-                  </p>
+              <DocSection
+                number="03"
+                title="خطوات المعاملة والأدوار المتبادلة"
+                intro="توضيح دور العميل ودور المكتب الهندسي ودور الجهة الحكومية المنظمة."
+              >
+                <div className="overflow-x-auto border border-line-strong bg-white">
+                  <table className="w-full text-sm min-w-[560px]">
+                    <thead>
+                      <tr className="bg-ink-900 text-white text-right">
+                        <th className="px-4 py-3 font-bold w-20">المرحلة</th>
+                        <th className="px-4 py-3 font-bold">الخطوة والشرح</th>
+                        <th className="px-4 py-3 font-bold w-44">المسؤول</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {service.processSteps.map((step) => (
+                        <tr key={step.stepNumber} id={`step-${step.stepNumber}`} className="border-t border-line align-top">
+                          <td className="px-4 py-4">
+                            <span className="tnum font-display text-xl font-black text-brass-600">
+                              {step.stepNumber.toString().padStart(2, "0")}
+                            </span>
+                          </td>
+                          <td className="px-4 py-4">
+                            <span className="font-bold text-ink-900 block">{step.title}</span>
+                            <span className="text-slate-600 leading-[1.9] block mt-1">{step.description}</span>
+                          </td>
+                          <td className="px-4 py-4">
+                            <span className={`inline-block text-[11px] font-semibold px-2.5 py-1 border ${
+                              step.actor === "المكتب الهندسي"
+                                ? "bg-ink-900 text-white border-ink-900"
+                                : "bg-paper text-slate-700 border-line-strong"
+                            }`}>
+                              {step.actor}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
+              </DocSection>
 
-                <div className="space-y-3.5">
-                  {service.processSteps.map((step) => {
-                    const actorColors = {
-                      "العميل": "bg-slate-100 text-slate-800 border-slate-200",
-                      "المكتب الهندسي": "bg-ink-900 text-white border-ink-900",
-                      "الجهة الرسمية (الأمانة/البلدية/المنصة)": "bg-slate-100 text-slate-700 border-slate-200",
-                    };
-
-                    return (
-                      <div
-                        key={step.stepNumber}
-                        className="p-5 rounded-2xl border border-slate-200/80 bg-paper space-y-2 hover:border-brass-500/30 hover:shadow-chip transition-all"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="num-editorial text-xs font-bold text-brass-600">
-                            المرحلة {step.stepNumber}
-                          </span>
-                          <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-md border ${actorColors[step.actor] || "bg-slate-100 text-slate-700"}`}>
-                            المسؤول: {step.actor}
-                          </span>
-                        </div>
-                        <h3 className="font-bold text-sm text-ink-900">
-                          {step.title}
-                        </h3>
-                        <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                          {step.description}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Preliminary Documents */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-card">
-                <div className="flex items-center gap-2 mb-3">
-                  <FileTextIcon size={18} className="text-brass-500" />
-                  <h2 className="text-base sm:text-lg font-bold text-[#0F172A]">
-                    المستندات الأولية المطلوبة
-                  </h2>
-                </div>
-                
-                <p className="text-xs text-slate-500 mb-4 bg-brass-50 p-3.5 rounded-2xl border border-brass-100 leading-relaxed font-normal">
-                  <strong>ملاحظة استرشادية: </strong>
+              <DocSection number="04" title="المستندات الأولية المطلوبة">
+                <p className="text-[13px] text-slate-600 mb-4 bg-brass-50 border-r-2 border-brass-600 p-4 leading-[1.9]">
+                  <strong className="text-ink-900">ملاحظة استرشادية: </strong>
                   المستندات المذكورة مبدئية، وقد تطلب الأمانة أو الجهة المنظمة مستندات إضافية بحسب موقع العقار ونوع المعاملة.
                 </p>
-
-                <div className="space-y-2 text-xs text-slate-700">
+                <div className="border-t border-line">
                   {service.preliminaryDocs.map((doc, idx) => (
-                    <div key={idx} className="flex items-start gap-2.5 p-2.5 rounded-xl bg-paper border border-slate-200/70">
-                      <CheckIcon size={15} className="text-brass-500 shrink-0 mt-0.5" />
-                      <span className="font-normal">{doc}</span>
+                    <div key={idx} className="flex items-start gap-2.5 py-2.5 border-b border-line text-sm text-slate-700">
+                      <span className="w-5 h-5 border border-line-strong bg-white flex items-center justify-center shrink-0 mt-0.5">
+                        <CheckIcon size={12} className="text-brass-700" />
+                      </span>
+                      <span className="leading-[1.9]">{doc}</span>
                     </div>
                   ))}
                 </div>
-              </div>
+              </DocSection>
 
-              {/* Factors */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-card">
-                <h2 className="text-base sm:text-lg font-bold text-ink-900 mb-3">
-                  العوامل المحددة للمدة والتكلفة
-                </h2>
-                <div className="space-y-2 text-xs text-slate-600">
+              <DocSection number="05" title="العوامل المحددة للمدة والتكلفة">
+                <div className="border-t border-line">
                   {service.costAndTimeFactors.map((factor, idx) => (
-                    <div key={idx} className="flex items-start gap-2.5">
-                      <MinusIcon size={14} className="text-brass-500 shrink-0 mt-1" />
-                      <span className="leading-relaxed font-normal">{factor}</span>
+                    <div key={idx} className="flex items-start gap-2.5 py-3 border-b border-line text-sm text-slate-600">
+                      <MinusIcon size={14} className="text-brass-600 shrink-0 mt-1.5" />
+                      <span className="leading-[1.9]">{factor}</span>
                     </div>
                   ))}
                 </div>
-              </div>
+              </DocSection>
 
-              {/* Official Source */}
               {service.officialSource && (
-                <div className="relative overflow-hidden bg-ink-950 text-white p-6 sm:p-7 rounded-3xl border border-ink-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lift">
-                  <div className="space-y-1">
-                    <span className="text-[11px] text-brass-400 font-bold block">
-                      المرجع الحكومي المعتمد
-                    </span>
-                    <h3 className="font-bold text-sm text-white">
-                      {service.officialSource.name}
-                    </h3>
-                    <p className="text-xs text-slate-300 font-normal">
-                      {service.officialSource.description}
-                    </p>
+                <DocSection number="06" title="المرجع الحكومي المعتمد">
+                  <div className="bg-ink-950 text-white p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div className="space-y-1">
+                      <h3 className="font-bold text-[15px] text-white">
+                        {service.officialSource.name}
+                      </h3>
+                      <p className="text-[13px] text-slate-300 leading-[1.9]">
+                        {service.officialSource.description}
+                      </p>
+                    </div>
+                    <a
+                      href={service.officialSource.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/[0.06] text-white text-xs font-bold hover:bg-white/[0.12] border border-white/20 transition-colors shrink-0"
+                    >
+                      <span>زيارة المنصة الرسمية</span>
+                      <ExternalLinkIcon size={14} />
+                    </a>
                   </div>
-                  <a
-                    href={service.officialSource.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.06] text-white text-xs font-bold hover:bg-white/[0.1] border border-white/15 transition shrink-0"
-                  >
-                    <span>زيارة المنصة الرسمية</span>
-                    <ExternalLinkIcon size={14} />
-                  </a>
-                </div>
+                </DocSection>
               )}
 
-              {/* FAQs */}
               {service.faqs && service.faqs.length > 0 && (
-                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-card">
-                  <h2 className="text-base sm:text-lg font-bold text-ink-900 mb-5">
-                    الأسئلة الشائعة حول {service.title}
-                  </h2>
+                <DocSection number={service.officialSource ? "07" : "06"} title={`الأسئلة الشائعة حول ${service.title}`}>
                   <FaqAccordion items={service.faqs} />
-                </div>
+                </DocSection>
               )}
-
-              
 
             </div>
 
             {/* Sidebar */}
             <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
-              
-              <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-card space-y-4">
-                <span className="text-xs font-bold text-brass-600 block uppercase tracking-wider">
+
+              <div className="bg-white border border-line-strong p-6 space-y-4">
+                <span className="text-[13px] font-bold text-brass-700 block">
                   استشارة مباشرة للمعاملة
                 </span>
-                <h3 className="font-bold text-ink-900 text-base">
+                <h3 className="font-extrabold text-ink-900 text-lg border-b-2 border-ink-900 pb-3">
                   التواصل المباشر مع المكتب
                 </h3>
-                <p className="text-xs text-slate-500 leading-relaxed font-normal">
+                <p className="text-[13px] text-slate-500 leading-[1.9]">
                   أرسل صورة الصك أو رقم المخطط عبر واتساب لمراجعة المسار الفني والبلدي المناسب.
                 </p>
 
@@ -577,27 +563,27 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     href={serviceWhatsAppLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-full text-xs font-bold bg-gradient-to-b from-brass-400 to-brass-500 text-ink-950 hover:from-brass-300 hover:to-brass-400 transition shadow-gold"
+                    className="w-full flex items-center justify-center gap-2 py-3 px-4 text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors"
                   >
-                    <WhatsAppIcon size={16} />
+                    <WhatsAppIcon size={16} className="text-brass-400" />
                     <span>واتساب عن {service.title}</span>
                   </a>
 
                   <a
                     href={getPhoneLink(0)}
-                    className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-full text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 border border-ink-900 transition shadow-chip"
+                    className="w-full flex items-center justify-center gap-2 py-3 px-4 text-xs font-bold bg-white text-ink-900 hover:bg-mist border border-line-strong transition-colors"
                   >
-                    <PhoneIcon size={15} className="text-brass-400" />
-                    <span dir="ltr">{officeConfig.phone.display}</span>
+                    <PhoneIcon size={15} className="text-brass-600" />
+                    <span dir="ltr" className="tnum">{officeConfig.phone.display}</span>
                   </a>
 
                   {officeConfig.secondaryPhone && (
                     <a
                       href={getPhoneLink(1)}
-                      className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-full text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 border border-ink-900 transition shadow-chip"
+                      className="w-full flex items-center justify-center gap-2 py-3 px-4 text-xs font-bold bg-white text-ink-900 hover:bg-mist border border-line-strong transition-colors"
                     >
-                      <PhoneIcon size={15} className="text-brass-400" />
-                      <span dir="ltr">{officeConfig.secondaryPhone.display}</span>
+                      <PhoneIcon size={15} className="text-brass-600" />
+                      <span dir="ltr" className="tnum">{officeConfig.secondaryPhone.display}</span>
                     </a>
                   )}
                 </div>
@@ -611,19 +597,28 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
           {/* Related Services */}
           {relatedServices.length > 0 && (
-            <div className="mt-16 pt-12 border-t border-slate-200">
-              <div className="mb-8">
-                <h2 className="text-lg sm:text-xl font-bold text-ink-900">
-                  خدمات هندسية ومساحية مرتبطة
-                </h2>
-                <p className="text-xs text-slate-500 mt-1 font-normal">
-                  معاملات وإجراءات تكميلية قد تحتاج إليها:
-                </p>
+            <div className="mt-16">
+              <div className="border-t-2 border-ink-900 pt-4 mb-7 flex items-baseline gap-4">
+                <span className="tnum font-display text-xl font-black text-brass-600 shrink-0">
+                  {service.officialSource ? "08" : "07"}
+                </span>
+                <div>
+                  <h2 className="text-lg sm:text-xl font-extrabold text-ink-900">
+                    خدمات هندسية ومساحية مرتبطة
+                  </h2>
+                  <p className="text-[13px] text-slate-500 mt-1">
+                    معاملات وإجراءات تكميلية قد تحتاج إليها:
+                  </p>
+                </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-8">
                 {relatedServices.map((rel) => (
-                  <ServiceCard key={rel.slug} service={rel} />
+                  <ServiceCard
+                    key={rel.slug}
+                    service={rel}
+                    index={allServices.findIndex((s) => s.slug === rel.slug)}
+                  />
                 ))}
               </div>
             </div>
