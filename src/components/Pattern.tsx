@@ -1,5 +1,3 @@
-import React from "react";
-
 /**
  * Hand-authored Saudi geometric pattern system (Najdi / Salmani vocabulary).
  * Used sparingly: document borders, section rules, one ink band.
@@ -59,25 +57,3 @@ export function StarLattice({ className = "" }: { className?: string }) {
   );
 }
 
-/** A framed document figure: ink plate, hairline frame, caption register. */
-export function FigurePlate({
-  number,
-  caption,
-  children,
-  className = "",
-}: {
-  number: string;
-  caption: string;
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <figure className={className}>
-      <div className="border border-ink-900 bg-ink-950 p-4 sm:p-5">{children}</div>
-      <figcaption className="flex items-baseline gap-3 border-b border-line pt-2.5 pb-2 text-[13px] text-slate-500">
-        <span className="font-display font-bold text-brass-700 tnum">شكل {number}</span>
-        <span>{caption}</span>
-      </figcaption>
-    </figure>
-  );
-}
