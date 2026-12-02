@@ -49,10 +49,14 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
-    line-height: 1.8;
+    font-size: 1.125rem;
+    line-height: 1.9;
     background-color: var(--color-paper);
     color: #232a35;
     direction: rtl;
@@ -133,12 +137,62 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .kenburns {
     animation: none;
   }
   .animate-slide-in {
     animation: none;
   }
+  .link-draw,
+  .btn-sweep {
+    transition: none;
+  }
+}
+
+/* Display numerals: stats, section numbers, ledger figures.
+   Cairo's heaviest weight, tabular, set large against quiet text. */
+.display-num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* Text link: a brass rule draws in from the reading-start side. */
+.link-draw {
+  background-image: linear-gradient(
+    var(--color-brass-500),
+    var(--color-brass-500)
+  );
+  background-size: 0% 1.5px;
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  padding-bottom: 2px;
+  transition: background-size 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-draw:hover {
+  background-size: 100% 1.5px;
+}
+
+/* Outline button: an ink panel sweeps up on hover (pair with
+   hover:text-white at the call site). */
+.btn-sweep {
+  background-image: linear-gradient(
+    var(--color-ink-900),
+    var(--color-ink-900)
+  );
+  background-size: 100% 0%;
+  background-repeat: no-repeat;
+  background-position: 50% 100%;
+  transition:
+    background-size 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.3s ease;
+}
+.btn-sweep:hover {
+  background-size: 100% 100%;
 }
 
 /* Hide scrollbars for tab rails */
