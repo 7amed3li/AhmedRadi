@@ -76,23 +76,21 @@ export default function PropertyFinder() {
   const [selectedCase, setSelectedCase] = useState(cases[0]);
 
   return (
-    <div className="relative bg-white rounded-[1.75rem] border border-slate-200/80 shadow-card p-5 sm:p-8 lg:p-12 space-y-6 sm:space-y-8 overflow-hidden">
-      <div className="absolute inset-0 bg-grid-blueprint opacity-30 pointer-events-none" />
-
-      <div className="relative max-w-2xl text-right space-y-2.5">
-        <span className="eyebrow">
+    <div className="relative bg-white border border-line-strong p-5 sm:p-8 lg:p-12 space-y-6 sm:space-y-8">
+      <div className="relative max-w-2xl text-right border-b-2 border-ink-900 pb-5">
+        <span className="text-[13px] font-semibold text-brass-700 block mb-1.5">
           مساعد توجيه المعاملة الهندسية
         </span>
-        <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-ink-900 leading-snug">
+        <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-ink-900 leading-snug">
           حدد حالة عقارك لمعرفة المسار الفني الصحيح
         </h3>
-        <p className="text-xs sm:text-sm text-slate-500 font-light leading-relaxed">
+        <p className="text-sm text-slate-500 leading-relaxed mt-2">
           اختر الوضع الحالي لعقارك ليظهر لك المسار الهندسي والخطوة الأولى للتنفيذ.
         </p>
       </div>
 
-      {/* Situation Selector Grid */}
-      <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
+      {/* Situation Selector: ruled register rows */}
+      <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-line border border-line">
         {cases.map((c) => {
           const isSelected = c.id === selectedCase.id;
           const Icon = c.icon;
@@ -101,59 +99,59 @@ export default function PropertyFinder() {
               key={c.id}
               type="button"
               onClick={() => setSelectedCase(c)}
-              className={`p-3.5 sm:p-4 rounded-2xl text-right border transition-all duration-300 text-xs sm:text-sm font-bold flex items-center justify-between gap-3 focus:outline-none active:scale-[0.98] ${
+              className={`p-4 text-right transition-colors duration-200 text-sm font-bold flex items-center justify-between gap-3 focus:outline-none ${
                 isSelected
-                  ? "bg-ink-900 border-ink-900 text-white shadow-lift ring-1 ring-ink-900"
-                  : "bg-white border-slate-200 text-slate-800 hover:border-brass-500/50 hover:shadow-chip"
+                  ? "bg-ink-900 text-white"
+                  : "bg-white text-slate-800 hover:bg-paper"
               }`}
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                <span className={`w-9 h-9 flex items-center justify-center shrink-0 ${
                   isSelected ? "bg-brass-500 text-ink-950" : "bg-mist text-slate-600"
                 }`}>
                   <Icon size={16} />
-                </div>
-                <span className="leading-snug text-xs sm:text-sm font-semibold">{c.situation}</span>
+                </span>
+                <span className="leading-snug text-[13px] sm:text-sm font-semibold">{c.situation}</span>
               </div>
-              <div className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-all ${
-                isSelected ? "border-brass-500 bg-brass-500 text-ink-950" : "border-slate-300 text-transparent"
+              <span className={`w-5 h-5 border flex items-center justify-center shrink-0 ${
+                isSelected ? "border-brass-500 bg-brass-500 text-ink-950" : "border-line-strong text-transparent"
               }`}>
                 <CheckIcon size={11} />
-              </div>
+              </span>
             </button>
           );
         })}
       </div>
 
-      {/* Selected Result Box */}
-      <div key={selectedCase.id} className="relative bg-paper rounded-3xl p-4 sm:p-7 border border-slate-200/90 space-y-4 text-right shadow-chip animate-slide-in">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 border-b border-slate-200/70 pb-4">
+      {/* Selected Result: a document block */}
+      <div key={selectedCase.id} className="relative bg-paper border border-line p-4 sm:p-7 space-y-4 text-right animate-slide-in">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 border-b border-line pb-4">
           <div>
-            <span className="text-[11px] sm:text-xs text-slate-400 block font-light">الخدمة الهندسية الموصى بها:</span>
+            <span className="text-xs text-slate-400 block">الخدمة الهندسية الموصى بها:</span>
             <h4 className="text-base sm:text-xl font-bold text-ink-900 mt-1 leading-snug">
               {selectedCase.recommendedService}
             </h4>
           </div>
           <Link
             href={`/services/${selectedCase.slug}`}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition w-full sm:w-auto shrink-0 group"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors w-full sm:w-auto shrink-0 group"
           >
             <span>صفحة تفاصيل الخدمة</span>
             <ArrowLeftIcon size={13} className="text-brass-400 transition-transform group-hover:-translate-x-1" />
           </Link>
         </div>
 
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+        <p className="text-sm text-slate-600 leading-[1.9]">
           {selectedCase.summary}
         </p>
 
-        <div className="p-3.5 sm:p-4 bg-brass-50 rounded-2xl border border-brass-100 flex items-start gap-2.5 text-xs text-slate-700 leading-relaxed">
-          <span className="w-6 h-6 rounded-full bg-brass-500/15 flex items-center justify-center shrink-0">
-            <CheckIcon size={13} className="text-brass-600" />
+        <div className="p-4 bg-brass-50 border-r-2 border-brass-600 flex items-start gap-2.5 text-[13px] text-slate-700 leading-relaxed">
+          <span className="w-6 h-6 bg-brass-500/15 flex items-center justify-center shrink-0">
+            <CheckIcon size={13} className="text-brass-700" />
           </span>
           <div>
             <strong className="text-ink-900 font-semibold">الخطوة الأولى المقترحة: </strong>
-            <span className="font-light">{selectedCase.firstStep}</span>
+            <span>{selectedCase.firstStep}</span>
           </div>
         </div>
 
@@ -162,7 +160,7 @@ export default function PropertyFinder() {
             href={buildWhatsAppLink(`السلام عليكم مهندس أحمد، لدي حالة: (${selectedCase.situation}) وأرغب في استشارة عن ${selectedCase.recommendedService}.`)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold bg-ink-900 text-white hover:bg-ink-800 transition shadow-chip"
+            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 text-xs sm:text-sm font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors"
           >
             <WhatsAppIcon size={16} className="text-brass-400" />
             <span>بدء المحادثة عن هذه الحالة عبر واتساب</span>

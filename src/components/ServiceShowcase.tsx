@@ -10,8 +10,9 @@ import {
   DeedUpdateVisual,
   CivilDefenseVisual,
 } from "@/components/EngineeringVisuals";
+import { FigurePlate } from "@/components/Pattern";
 import { buildWhatsAppLink } from "@/config/officeConfig";
-import { ArrowLeftIcon, WhatsAppIcon, CheckIcon, CheckCircleIcon } from "@/components/Icons";
+import { ArrowLeftIcon, WhatsAppIcon, CheckCircleIcon } from "@/components/Icons";
 
 interface ShowcaseTab {
   id: string;
@@ -21,6 +22,7 @@ interface ShowcaseTab {
   slug: string;
   deliverables: string[];
   visualComponent: React.ReactNode;
+  figureCaption: string;
 }
 
 export default function ServiceShowcase() {
@@ -37,6 +39,7 @@ export default function ServiceShowcase() {
         "رفع ومتابعة المعاملة الهندسية في منصة بلدي",
       ],
       visualComponent: <BuildingLicenseVisual className="w-full h-64 sm:h-80" />,
+      figureCaption: "قطاع وواجهة مبنى سكني بالارتدادات النظامية ومنسوب الصفر",
     },
     {
       id: "surveying",
@@ -50,6 +53,7 @@ export default function ServiceShowcase() {
         "تسليم ملفات مساحية رقمية بصيغة CAD وGIS جاهزة للتصميم",
       ],
       visualComponent: <SurveyingVisual className="w-full h-64 sm:h-80" />,
+      figureCaption: "رصد طبوغرافي بمحطة الرصد والركيزة المساحية على نظام WGS84",
     },
     {
       id: "fencing",
@@ -63,6 +67,7 @@ export default function ServiceShowcase() {
         "إصدار رخصة التسوير النظامية عبر منصة بلدي",
       ],
       visualComponent: <FencingVisual className="w-full h-64 sm:h-80" />,
+      figureCaption: "واجهة سور نظامي على شارع تجاري بارتفاع معتمد من الأمانة",
     },
     {
       id: "occupancy",
@@ -76,6 +81,7 @@ export default function ServiceShowcase() {
         "إصدار التقرير الفني النهائي لاعتماد شهادة الإشغال",
       ],
       visualComponent: <OccupancyVisual className="w-full h-64 sm:h-80" />,
+      figureCaption: "شهادة إشغال معتمدة وبنود الفحص قبل إطلاق التيار الكهربائي",
     },
     {
       id: "deeds",
@@ -89,6 +95,7 @@ export default function ServiceShowcase() {
         "المساندة الفنية في رفع المتطلبات عبر منصة ناجز",
       ],
       visualComponent: <DeedUpdateVisual className="w-full h-64 sm:h-80" />,
+      figureCaption: "مطابقة أطوال الصك الورقي بالرفع الميداني قبل التحديث الإلكتروني",
     },
     {
       id: "safety",
@@ -102,65 +109,68 @@ export default function ServiceShowcase() {
         "المساندة في استيفاء متطلبات منصة سلامة",
       ],
       visualComponent: <CivilDefenseVisual className="w-full h-64 sm:h-80" />,
+      figureCaption: "مخطط سلامة: ممرات الهروب ونقاط الإطفاء وشبكة الرش الآلي",
     },
   ];
 
   const [activeTab, setActiveTab] = useState(tabs[0]);
+  const activeIndex = tabs.findIndex((t) => t.id === activeTab.id);
 
   return (
-    <div className="bg-white rounded-[1.75rem] border border-slate-200/80 shadow-card p-4 sm:p-8 lg:p-10 space-y-6 sm:space-y-10">
+    <div className="bg-white border border-line-strong p-4 sm:p-8 lg:p-10">
 
-      {/* Category Tab Selector Buttons */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-3 border-b border-slate-100 scrollbar-none">
-        {tabs.map((tab) => {
+      {/* Tab selector: an index register, not pills */}
+      <div className="flex items-stretch gap-px bg-line border border-line overflow-x-auto scrollbar-none mb-8">
+        {tabs.map((tab, i) => {
           const isActive = tab.id === activeTab.id;
           return (
             <button
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab)}
-              className={`px-4 sm:px-5 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-300 focus:outline-none ${
-                isActive
-                  ? "bg-ink-900 text-white shadow-chip"
-                  : "bg-mist text-slate-600 hover:bg-brass-50 hover:text-ink-900"
+              className={`flex-1 min-w-max px-4 py-3 text-[13px] font-bold whitespace-nowrap transition-colors focus:outline-none text-right ${
+                isActive ? "bg-ink-900 text-white" : "bg-white text-slate-600 hover:bg-paper hover:text-ink-900"
               }`}
             >
+              <span className={`tnum font-display ml-2 ${isActive ? "text-brass-400" : "text-slate-300"}`}>
+                {(i + 1).toString().padStart(2, "0")}
+              </span>
               {tab.label}
             </button>
           );
         })}
       </div>
 
-      {/* Dynamic Interactive Split Layout */}
-      <div key={activeTab.id} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center animate-slide-in">
+      {/* Active tab document */}
+      <div key={activeTab.id} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start animate-slide-in">
 
-        {/* Visual Architectural CAD Illustration */}
         <div className="lg:col-span-6 order-2 lg:order-1">
-          {activeTab.visualComponent}
+          <FigurePlate number={(activeIndex + 1).toString().padStart(2, "0")} caption={activeTab.figureCaption}>
+            {activeTab.visualComponent}
+          </FigurePlate>
         </div>
 
-        {/* Technical Specifications & Direct CTA */}
         <div className="lg:col-span-6 space-y-6 order-1 lg:order-2 text-right">
-          <span className="eyebrow">
+          <span className="text-[13px] font-semibold text-brass-700 block">
             المواصفات الفنية والمخرجات
           </span>
 
-          <h3 className="text-2xl sm:text-3xl font-black text-ink-900 leading-snug">
+          <h3 className="text-2xl sm:text-3xl font-extrabold text-ink-900 leading-snug">
             {activeTab.title}
           </h3>
 
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-light">
+          <p className="text-sm text-slate-600 leading-[1.9]">
             {activeTab.description}
           </p>
 
-          <div className="space-y-3 pt-2">
-            <span className="text-xs font-bold text-ink-900 block">المخرجات والخدمات المشمولة:</span>
+          <div className="space-y-0 pt-2 border-t border-line">
+            <span className="text-[13px] font-bold text-ink-900 block py-3">المخرجات والخدمات المشمولة:</span>
             {activeTab.deliverables.map((item, idx) => (
-              <div key={idx} className="flex items-start gap-3 text-xs text-slate-700">
-                <span className="w-6 h-6 rounded-full bg-brass-500/12 flex items-center justify-center shrink-0">
-                  <CheckCircleIcon size={14} className="text-brass-600" />
+              <div key={idx} className="flex items-start gap-3 text-sm text-slate-700 border-t border-line py-3">
+                <span className="w-6 h-6 bg-brass-500/12 flex items-center justify-center shrink-0">
+                  <CheckCircleIcon size={14} className="text-brass-700" />
                 </span>
-                <span className="font-medium leading-relaxed">{item}</span>
+                <span className="leading-relaxed">{item}</span>
               </div>
             ))}
           </div>
@@ -168,7 +178,7 @@ export default function ServiceShowcase() {
           <div className="pt-4 flex flex-wrap items-center gap-3">
             <Link
               href={`/services/${activeTab.slug}`}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition shadow-chip group"
+              className="inline-flex items-center gap-2 px-6 py-3 text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors group"
             >
               <span>تفاصيل الخدمة والاشتراطات</span>
               <ArrowLeftIcon size={13} className="text-brass-400 transition-transform group-hover:-translate-x-1" />
@@ -178,9 +188,9 @@ export default function ServiceShowcase() {
               href={buildWhatsAppLink(`السلام عليكم مهندس أحمد، أود الاستفسار عن ${activeTab.title}.`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold bg-mist text-slate-900 hover:bg-slate-200/80 transition"
+              className="inline-flex items-center gap-2 px-6 py-3 text-xs font-bold bg-mist text-slate-900 hover:bg-paper-deep transition-colors"
             >
-              <WhatsAppIcon size={15} className="text-brass-600" />
+              <WhatsAppIcon size={15} className="text-emerald-700" />
               <span>استفسار واتساب</span>
             </a>
           </div>
