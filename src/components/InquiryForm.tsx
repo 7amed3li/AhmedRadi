@@ -9,6 +9,9 @@ interface InquiryFormProps {
   defaultServiceSlug?: string;
 }
 
+const inputClass =
+  "w-full px-3.5 py-3 border border-line-strong bg-white text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-brass-600 focus:ring-2 focus:ring-brass-500/20 transition-colors";
+
 export default function InquiryForm({ defaultServiceSlug = "" }: InquiryFormProps) {
   const services = getAllServices();
 
@@ -49,33 +52,33 @@ export default function InquiryForm({ defaultServiceSlug = "" }: InquiryFormProp
   };
 
   return (
-    <div id="contact-form" className="bg-white rounded-[1.75rem] p-7 sm:p-12 border border-slate-200/80 shadow-card">
-      <div className="mb-8 space-y-2 text-right">
-        <span className="eyebrow">
+    <div id="contact-form" className="bg-white border border-line-strong p-6 sm:p-10">
+      <div className="mb-8 text-right border-b-2 border-ink-900 pb-5">
+        <span className="text-[13px] font-semibold text-brass-700 block mb-1.5">
           استفسار مباشر
         </span>
-        <h3 className="text-2xl sm:text-3xl font-black text-ink-900">
+        <h3 className="text-2xl sm:text-[1.7rem] font-extrabold text-ink-900">
           طلب مراجعة معاملة هندسية
         </h3>
-        <p className="text-xs sm:text-sm text-slate-500 font-light">
+        <p className="text-sm text-slate-500 mt-2">
           أدخل بيانات العقار وسيقوم المهندس أحمد راضي بالرد وتوضيح المتطلبات الفنية.
         </p>
       </div>
 
       {submitted ? (
-        <div className="bg-paper border border-slate-200/90 rounded-3xl p-8 text-center space-y-3">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-ink-900 flex items-center justify-center text-brass-400 shadow-chip">
+        <div className="bg-paper border border-line p-8 text-center space-y-3">
+          <div className="w-12 h-12 mx-auto bg-ink-900 flex items-center justify-center text-brass-400">
             <CheckCircleIcon size={24} />
           </div>
           <h4 className="text-lg font-bold text-ink-900">تم استلام استفسارك بنجاح</h4>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-light">
+          <p className="text-sm text-slate-600 leading-[1.9]">
             شكراً لتواصلك يا أستاذ {formData.fullName}. جاري فتح محادثة واتساب لتأكيد الاستفسار وإرفاق صورة الصك.
           </p>
           <div className="pt-2">
             <button
               type="button"
               onClick={() => setSubmitted(false)}
-              className="text-xs text-slate-800 underline hover:text-ink-900"
+              className="text-[13px] text-slate-800 underline hover:text-ink-900"
             >
               إرسال استفسار آخر
             </button>
@@ -84,14 +87,14 @@ export default function InquiryForm({ defaultServiceSlug = "" }: InquiryFormProp
       ) : (
         <form onSubmit={handleSubmit} className="space-y-5 text-right">
           {errorMsg && (
-            <div className="flex items-center gap-2.5 p-3.5 bg-red-50 text-red-700 text-xs rounded-md border border-red-200">
+            <div className="flex items-center gap-2.5 p-3.5 bg-red-50 text-red-700 text-[13px] border border-red-200">
               <AlertCircleIcon size={16} className="shrink-0 text-red-500" />
               <span>{errorMsg}</span>
             </div>
           )}
 
           <div>
-            <label htmlFor="fullName" className="block text-xs font-bold text-slate-700 mb-2">
+            <label htmlFor="fullName" className="block text-[13px] font-bold text-slate-700 mb-2">
               الاسم الكريم <span className="text-red-500">*</span>
             </label>
             <input
@@ -101,12 +104,12 @@ export default function InquiryForm({ defaultServiceSlug = "" }: InquiryFormProp
               placeholder="الاسم الثلاثي"
               value={formData.fullName}
               onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-paper/60 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-brass-500 focus:ring-4 focus:ring-brass-500/15 focus:bg-white transition-all"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label htmlFor="phone" className="block text-xs font-bold text-slate-700 mb-2">
+            <label htmlFor="phone" className="block text-[13px] font-bold text-slate-700 mb-2">
               رقم الجوال <span className="text-red-500">*</span>
             </label>
             <input
@@ -117,12 +120,12 @@ export default function InquiryForm({ defaultServiceSlug = "" }: InquiryFormProp
               placeholder="05xxxxxxxx"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-paper/60 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-brass-500 focus:ring-4 focus:ring-brass-500/15 focus:bg-white transition-all text-right"
+              className={`${inputClass} text-right`}
             />
           </div>
 
           <div>
-            <label htmlFor="city" className="block text-xs font-bold text-slate-700 mb-2">
+            <label htmlFor="city" className="block text-[13px] font-bold text-slate-700 mb-2">
               المدينة أو المحافظة
             </label>
             <input
@@ -131,19 +134,19 @@ export default function InquiryForm({ defaultServiceSlug = "" }: InquiryFormProp
               placeholder="مثال: الرياض"
               value={formData.city}
               onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-paper/60 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-brass-500 focus:ring-4 focus:ring-brass-500/15 focus:bg-white transition-all"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label htmlFor="serviceSlug" className="block text-xs font-bold text-slate-700 mb-2">
+            <label htmlFor="serviceSlug" className="block text-[13px] font-bold text-slate-700 mb-2">
               نوع الخدمة المطلوبة
             </label>
             <select
               id="serviceSlug"
               value={formData.serviceSlug}
               onChange={(e) => setFormData({ ...formData, serviceSlug: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-paper/60 text-sm text-slate-900 focus:outline-none focus:border-brass-500 focus:ring-4 focus:ring-brass-500/15 focus:bg-white transition-all"
+              className={inputClass}
             >
               <option value="">اختر الخدمة أو استشارة عامة</option>
               {services.map((svc) => (
@@ -155,7 +158,7 @@ export default function InquiryForm({ defaultServiceSlug = "" }: InquiryFormProp
           </div>
 
           <div>
-            <label htmlFor="notes" className="block text-xs font-bold text-slate-700 mb-2">
+            <label htmlFor="notes" className="block text-[13px] font-bold text-slate-700 mb-2">
               تفاصيل إضافية عن المعاملة (اختياري)
             </label>
             <textarea
@@ -164,18 +167,19 @@ export default function InquiryForm({ defaultServiceSlug = "" }: InquiryFormProp
               placeholder="مثال: لدي رخصة بناء منتهية وأرغب في تجديدها..."
               value={formData.notes}
               onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-paper/60 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-brass-500 focus:ring-4 focus:ring-brass-500/15 focus:bg-white transition-all"
+              className={inputClass}
             ></textarea>
           </div>
 
-          <p className="text-xs text-slate-400 font-light">
+          <p className="text-[13px] text-slate-400">
             تُستخدم هذه البيانات للتواصل معك بخصوص طلبك فقط دون أي مشاركة مع أطراف أخرى.
           </p>
 
           <button
             type="submit"
-            className="w-full py-4 px-6 rounded-full font-bold text-sm bg-ink-900 text-white hover:bg-ink-800 active:scale-[0.99] transition-all shadow-chip"
+            className="w-full py-4 px-6 font-bold text-sm bg-ink-900 text-white hover:bg-ink-800 transition-colors inline-flex items-center justify-center gap-2"
           >
+            <WhatsAppIcon size={17} className="text-brass-400" />
             إرسال ومتابعة عبر واتساب
           </button>
         </form>

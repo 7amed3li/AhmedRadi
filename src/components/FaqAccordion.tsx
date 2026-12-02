@@ -20,30 +20,28 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
   };
 
   return (
-    <div className="space-y-3">
+    <div className="border-t border-line">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
-          <div
-            key={idx}
-            className={`border rounded-2xl transition-all duration-300 overflow-hidden ${
-              isOpen
-                ? "border-brass-500/40 bg-white shadow-card"
-                : "border-slate-200/90 bg-white hover:border-slate-300 hover:shadow-chip"
-            }`}
-          >
+          <div key={idx} className="border-b border-line">
             <button
               type="button"
               onClick={() => toggle(idx)}
-              className="w-full flex items-center justify-between gap-3 p-4 sm:p-5 text-right font-bold text-sm text-ink-900 focus:outline-none"
+              className="w-full flex items-center justify-between gap-3 py-4 text-right font-bold text-[15px] text-ink-900 focus:outline-none"
               aria-expanded={isOpen}
             >
-              <span className="leading-relaxed">{item.question}</span>
+              <span className="leading-relaxed flex items-baseline gap-3">
+                <span className="tnum font-display text-brass-700 text-sm shrink-0">
+                  {(idx + 1).toString().padStart(2, "0")}
+                </span>
+                {item.question}
+              </span>
               <span
-                className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
+                className={`w-8 h-8 border flex items-center justify-center shrink-0 transition-all duration-300 ${
                   isOpen
-                    ? "rotate-180 bg-ink-900 text-brass-400"
-                    : "bg-mist text-slate-400"
+                    ? "rotate-180 bg-ink-900 text-brass-400 border-ink-900"
+                    : "bg-white text-slate-500 border-line"
                 }`}
               >
                 <ChevronDownIcon size={16} />
@@ -51,14 +49,14 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
             </button>
 
             <div
-              className={`grid transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              className={`grid transition-all duration-300 ease-out ${
                 isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
               }`}
             >
               <div className="overflow-hidden">
-                <div className="px-4 sm:px-5 pb-5 pt-3.5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 font-normal">
+                <p className="pb-5 pr-9 text-sm text-slate-600 leading-[1.9]">
                   {item.answer}
-                </div>
+                </p>
               </div>
             </div>
           </div>
