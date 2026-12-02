@@ -2,14 +2,10 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { buildWhatsAppLink } from "@/config/officeConfig";
-import {
-  BuildingLicenseVisual,
-  SurveyingVisual,
-  FencingVisual,
-  OccupancyVisual,
-  DeedUpdateVisual,
-} from "@/components/EngineeringVisuals";
+import { photos, type SitePhoto } from "@/data/photos";
 import {
   ArrowLeftIcon,
   WhatsAppIcon,
@@ -29,10 +25,11 @@ interface CarouselCard {
   firstStep: string;
   slug: string;
   badge: string;
-  visual: React.ReactNode;
+  photo: SitePhoto;
 }
 
 export default function AutoServiceCarousel() {
+  const reduce = useReducedMotion();
   const cards: CarouselCard[] = [
     {
       id: "building",
@@ -42,7 +39,7 @@ export default function AutoServiceCarousel() {
       firstStep: "صورة الصك الإلكتروني المحدث والتقرير المساحي للأرض.",
       slug: "building-license",
       badge: "كود SBC معتمد",
-      visual: <BuildingLicenseVisual className="w-full h-full" />,
+      photo: photos.siteCranes,
     },
     {
       id: "surveying",
@@ -52,7 +49,7 @@ export default function AutoServiceCarousel() {
       firstStep: "صك إلكتروني وتفويض المكتب الهندسي عبر منصة بلدي.",
       slug: "cadastral-report",
       badge: "دقة RTK ±2mm",
-      visual: <SurveyingVisual className="w-full h-full" />,
+      photo: photos.compoundAerial,
     },
     {
       id: "fencing",
@@ -62,7 +59,7 @@ export default function AutoServiceCarousel() {
       firstStep: "التحقق من وقوع الأرض ضمن المحاور المحددة في منطقتك.",
       slug: "land-fencing-license",
       badge: "حماية وتجنب غرامات",
-      visual: <FencingVisual className="w-full h-full" />,
+      photo: photos.siteRebar,
     },
     {
       id: "occupancy",
@@ -72,7 +69,7 @@ export default function AutoServiceCarousel() {
       firstStep: "رخصة البناء السارية وشهادة تركيب العزل المعتمدة.",
       slug: "occupancy-certificate",
       badge: "إطلاق الكهرباء فوراً",
-      visual: <OccupancyVisual className="w-full h-full" />,
+      photo: photos.villaDusk,
     },
     {
       id: "deeds",
@@ -82,7 +79,7 @@ export default function AutoServiceCarousel() {
       firstStep: "صورة واضحة من الصك الورقي القديم من الوجهين.",
       slug: "deed-update",
       badge: "ناجز والبورصة العقارية",
-      visual: <DeedUpdateVisual className="w-full h-full" />,
+      photo: photos.signing,
     },
     {
       id: "correction",
@@ -92,7 +89,7 @@ export default function AutoServiceCarousel() {
       firstStep: "معاينة المبنى والتأكد من السلامة الإنشائية وخطوط التنظيم.",
       slug: "correct-building-status",
       badge: "تسوية نظامية",
-      visual: <BuildingLicenseVisual className="w-full h-full" />,
+      photo: photos.siteCranes,
     },
   ];
 
@@ -173,11 +170,28 @@ export default function AutoServiceCarousel() {
       {/* Main Showcase Slide Content */}
       <div key={currentIndex} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start animate-slide-in">
 
-        {/* Figure plate (technical drawing for this service family) */}
+        {/* Photo plate for this service family */}
         <figure className="lg:col-span-5">
-          <div className="relative border border-ink-900 bg-ink-950 aspect-[4/3]">
-            {activeCard.visual}
-            <div className="absolute top-3 right-3 inline-flex items-center gap-1.5 bg-paper px-2.5 py-1 text-[11px] font-bold text-ink-900">
+          <div className="relative border border-ink-900 bg-ink-950 aspect-[4/3] overflow-hidden">
+            <AnimatePresence mode="sync" initial={false}>
+              <motion.div
+                key={activeCard.id}
+                className="absolute inset-0"
+                initial={{ opacity: 0, scale: reduce ? 1 : 1.06 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: reduce ? 0.15 : 0.7, ease: "easeOut" }}
+              >
+                <Image
+                  src={activeCard.photo.src}
+                  alt={activeCard.photo.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
+              </motion.div>
+            </AnimatePresence>
+            <div className="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 bg-paper px-2.5 py-1 text-[11px] font-bold text-ink-900">
               <BadgeCheckIcon size={13} className="text-brass-700" />
               {activeCard.badge}
             </div>

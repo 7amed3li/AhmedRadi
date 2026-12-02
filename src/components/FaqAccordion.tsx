@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronDownIcon } from "@/components/Icons";
+import { EASE } from "@/components/anim";
 
 interface FaqItem {
   question: string;
@@ -14,6 +16,7 @@ interface FaqAccordionProps {
 
 export default function FaqAccordion({ items }: FaqAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const reduce = useReducedMotion();
 
   const toggle = (idx: number) => {
     setOpenIndex(openIndex === idx ? null : idx);
@@ -48,17 +51,25 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
               </span>
             </button>
 
-            <div
-              className={`grid transition-all duration-300 ease-out ${
-                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-              }`}
-            >
-              <div className="overflow-hidden">
-                <p className="pb-5 pr-9 text-sm text-slate-600 leading-[1.9]">
-                  {item.answer}
-                </p>
-              </div>
-            </div>
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  key="content"
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{
+                    duration: reduce ? 0.12 : 0.42,
+                    ease: EASE,
+                  }}
+                  className="overflow-hidden"
+                >
+                  <p className="pb-5 pr-9 text-sm text-slate-600 leading-[1.9]">
+                    {item.answer}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         );
       })}

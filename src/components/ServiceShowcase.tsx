@@ -2,15 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import {
-  BuildingLicenseVisual,
-  SurveyingVisual,
-  FencingVisual,
-  OccupancyVisual,
-  DeedUpdateVisual,
-  CivilDefenseVisual,
-} from "@/components/EngineeringVisuals";
-import { FigurePlate } from "@/components/Pattern";
+import Image from "next/image";
+import { photos, type SitePhoto } from "@/data/photos";
 import { buildWhatsAppLink } from "@/config/officeConfig";
 import { ArrowLeftIcon, WhatsAppIcon, CheckCircleIcon } from "@/components/Icons";
 
@@ -21,8 +14,7 @@ interface ShowcaseTab {
   description: string;
   slug: string;
   deliverables: string[];
-  visualComponent: React.ReactNode;
-  figureCaption: string;
+  photo: SitePhoto;
 }
 
 export default function ServiceShowcase() {
@@ -38,8 +30,7 @@ export default function ServiceShowcase() {
         "مطابقة كود البناء السعودي واشتراطات العزل الحراري",
         "رفع ومتابعة المعاملة الهندسية في منصة بلدي",
       ],
-      visualComponent: <BuildingLicenseVisual className="w-full h-64 sm:h-80" />,
-      figureCaption: "قطاع وواجهة مبنى سكني بالارتدادات النظامية ومنسوب الصفر",
+      photo: photos.siteCranes,
     },
     {
       id: "surveying",
@@ -52,8 +43,7 @@ export default function ServiceShowcase() {
         "تحديد وتثبيت الركائز المساحية وزوايا الأرض الأربعة",
         "تسليم ملفات مساحية رقمية بصيغة CAD وGIS جاهزة للتصميم",
       ],
-      visualComponent: <SurveyingVisual className="w-full h-64 sm:h-80" />,
-      figureCaption: "رصد طبوغرافي بمحطة الرصد والركيزة المساحية على نظام WGS84",
+      photo: photos.compoundAerial,
     },
     {
       id: "fencing",
@@ -66,8 +56,7 @@ export default function ServiceShowcase() {
         "إعداد نموذج الواجهة ومخطط السور المطابق للبلدية",
         "إصدار رخصة التسوير النظامية عبر منصة بلدي",
       ],
-      visualComponent: <FencingVisual className="w-full h-64 sm:h-80" />,
-      figureCaption: "واجهة سور نظامي على شارع تجاري بارتفاع معتمد من الأمانة",
+      photo: photos.excavatorDesert,
     },
     {
       id: "occupancy",
@@ -80,8 +69,7 @@ export default function ServiceShowcase() {
         "تدقيق شهادة العزل الحراري المعتمدة من الكهرباء",
         "إصدار التقرير الفني النهائي لاعتماد شهادة الإشغال",
       ],
-      visualComponent: <OccupancyVisual className="w-full h-64 sm:h-80" />,
-      figureCaption: "شهادة إشغال معتمدة وبنود الفحص قبل إطلاق التيار الكهربائي",
+      photo: photos.villaDusk,
     },
     {
       id: "deeds",
@@ -94,8 +82,7 @@ export default function ServiceShowcase() {
         "إصدار تقرير مساحي معتمد مخصص لتحديث الصكوك",
         "المساندة الفنية في رفع المتطلبات عبر منصة ناجز",
       ],
-      visualComponent: <DeedUpdateVisual className="w-full h-64 sm:h-80" />,
-      figureCaption: "مطابقة أطوال الصك الورقي بالرفع الميداني قبل التحديث الإلكتروني",
+      photo: photos.signing,
     },
     {
       id: "safety",
@@ -108,8 +95,7 @@ export default function ServiceShowcase() {
         "مراجعة مخططات السلامة للمنشآت والأنشطة",
         "المساندة في استيفاء متطلبات منصة سلامة",
       ],
-      visualComponent: <CivilDefenseVisual className="w-full h-64 sm:h-80" />,
-      figureCaption: "مخطط سلامة: ممرات الهروب ونقاط الإطفاء وشبكة الرش الآلي",
+      photo: photos.engineersPlans,
     },
   ];
 
@@ -145,9 +131,23 @@ export default function ServiceShowcase() {
       <div key={activeTab.id} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start animate-slide-in">
 
         <div className="lg:col-span-6 order-2 lg:order-1">
-          <FigurePlate number={(activeIndex + 1).toString().padStart(2, "0")} caption={activeTab.figureCaption}>
-            {activeTab.visualComponent}
-          </FigurePlate>
+          <figure>
+            <div className="relative border border-ink-900 overflow-hidden h-64 sm:h-80 group">
+              <Image
+                src={activeTab.photo.src}
+                alt={activeTab.photo.alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"
+              />
+            </div>
+            <figcaption className="flex items-baseline gap-3 border-b border-line pt-2.5 pb-2 text-[13px] text-slate-500">
+              <span className="font-display font-bold text-brass-700 tnum">
+                {(activeIndex + 1).toString().padStart(2, "0")}
+              </span>
+              <span>{activeTab.label}</span>
+            </figcaption>
+          </figure>
         </div>
 
         <div className="lg:col-span-6 space-y-6 order-1 lg:order-2 text-right">
