@@ -3,16 +3,39 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { Amiri } from "next/font/google";
 import { officeConfig, buildWhatsAppLink, getPhoneLink } from "@/config/officeConfig";
 import { getAllServices } from "@/data/servicesData";
 import { photos } from "@/data/photos";
 import { PhoneIcon, WhatsAppIcon, MapPinIcon, ClockIcon } from "@/components/Icons";
 import { NajdiBand } from "@/components/Pattern";
+import { ParallaxImg } from "@/components/Parallax";
+import OfficeSeal from "@/components/OfficeSeal";
+import AvailabilityStatus from "@/components/AvailabilityStatus";
+
+/* Signature hand: Amiri (Arabic subset, one weight, ~106 KB woff2,
+   loaded once for this component) so the engineer's name above the
+   wordmark reads as a person signing his own letterhead. */
+const amiri = Amiri({
+  subsets: ["arabic"],
+  weight: "400",
+  display: "swap",
+});
 
 const footerLinkClass =
-  "text-slate-400 transition-colors hover:text-white link-draw";
+  "tap text-slate-400 transition-colors hover:text-white link-draw";
 
-const platforms = ["بلدي", "ناجز", "سلامة", "الدفاع المدني", "البورصة العقارية"];
+/* Official portals, each verified live before shipping:
+   Balady and Najiz answer HTTP 200 directly; the Civil Defense site
+   links out to Salamah itself, and the Real Estate Exchange is the
+   Ministry of Justice portal (srem.moj.gov.sa). */
+const platforms = [
+  { name: "بلدي", url: "https://balady.gov.sa" },
+  { name: "ناجز", url: "https://najiz.sa" },
+  { name: "سلامة", url: "https://salamah.998.gov.sa" },
+  { name: "الدفاع المدني", url: "https://998.gov.sa" },
+  { name: "البورصة العقارية", url: "https://srem.moj.gov.sa" },
+];
 
 export default function Footer() {
   const [currentYear, setCurrentYear] = useState(2026);
@@ -24,28 +47,37 @@ export default function Footer() {
 
   return (
     <footer className="relative bg-ink-950 text-slate-300 pb-24 md:pb-10">
-      {/* Photo band over the ink */}
+      {/* Photo band over the ink, drifting inside its frame */}
       <div className="relative h-36 sm:h-48 overflow-hidden">
-        <Image
+        <ParallaxImg
           src={photos.facadeGlass.src}
           alt={photos.facadeGlass.alt}
-          fill
           sizes="100vw"
-          className="object-cover"
+          className="absolute inset-0"
         />
         <div className="absolute inset-0 bg-ink-950/55" />
       </div>
       <NajdiBand tone="rgba(176,141,70,0.55)" className="opacity-70" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
-        {/* Oversized wordmark: the letterhead */}
-        <div className="border-b border-white/12 pb-10">
-          <p className="font-display font-black text-white leading-none text-[clamp(3.2rem,9vw,7rem)]">
-            {officeConfig.engineerName}
-          </p>
-          <p className="text-brass-400 font-semibold mt-3 text-sm sm:text-base">
-            {officeConfig.engineerTitle} · {officeConfig.brandName}
-          </p>
+        {/* Oversized wordmark: the letterhead, signed and sealed */}
+        <div className="border-b border-white/12 pb-10 flex items-end justify-between gap-6">
+          <div>
+            <p
+              aria-hidden="true"
+              className="text-brass-300 text-4xl sm:text-5xl leading-none -rotate-2 origin-bottom-right mb-4 select-none"
+              style={{ fontFamily: amiri.style.fontFamily }}
+            >
+              {officeConfig.engineerName}
+            </p>
+            <p className="font-display font-black text-white leading-none text-[clamp(3.2rem,9vw,7rem)]">
+              {officeConfig.engineerName}
+            </p>
+            <p className="text-brass-400 font-semibold mt-3 text-sm sm:text-base">
+              {officeConfig.engineerTitle} · {officeConfig.brandName}
+            </p>
+          </div>
+          <OfficeSeal className="hidden sm:block w-28 h-28 lg:w-36 lg:h-36 shrink-0 text-brass-500/60 -rotate-[8deg] mb-1" />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pt-12">
@@ -82,6 +114,7 @@ export default function Footer() {
                 <div>
                   <p className="text-white font-semibold">ساعات التواصل والاستفسار:</p>
                   <p>{officeConfig.workingHours.days} ({officeConfig.workingHours.hours})</p>
+                  <AvailabilityStatus dark className="mt-2" />
                 </div>
               </div>
             )}
@@ -108,11 +141,18 @@ export default function Footer() {
             <h4 className="text-[13px] font-bold text-white mb-5 pb-2 border-b border-white/15">
               منصات التقديم
             </h4>
-            <ul className="space-y-2.5 text-[13px] text-slate-400">
+            <ul className="space-y-2.5 text-[13px]">
               {platforms.map((p) => (
-                <li key={p} className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 bg-brass-500 shrink-0" />
-                  {p}
+                <li key={p.name}>
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="tap flex items-center gap-2 text-slate-400 hover:text-white transition-colors"
+                  >
+                    <span className="w-1.5 h-1.5 bg-brass-500 shrink-0" />
+                    {p.name}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -125,7 +165,7 @@ export default function Footer() {
             </h4>
 
             <div className="space-y-3">
-              <a href={getPhoneLink(0)} className="block group">
+              <a href={getPhoneLink(0)} className="tap block group">
                 <span className="flex items-center gap-2 text-[12px] text-slate-400 mb-1">
                   <PhoneIcon size={14} className="text-brass-400" />
                   الاتصال الهاتفي المباشر
@@ -136,7 +176,7 @@ export default function Footer() {
               </a>
 
               {officeConfig.secondaryPhone && (
-                <a href={getPhoneLink(1)} className="block group">
+                <a href={getPhoneLink(1)} className="tap block group">
                   <span dir="ltr" className="display-num block text-[1.7rem] text-white group-hover:text-brass-300 transition-colors">
                     {officeConfig.secondaryPhone.display}
                   </span>
@@ -147,7 +187,7 @@ export default function Footer() {
                 href={buildWhatsAppLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 py-3.5 px-4 text-[13px] font-bold bg-brass-500 text-ink-950 hover:bg-brass-400 transition-colors"
+                className="tap flex items-center justify-center gap-2 py-3.5 px-4 text-[13px] font-bold bg-brass-500 text-ink-950 hover:bg-brass-400 transition-colors"
               >
                 <WhatsAppIcon size={16} />
                 <span>محادثة واتساب سريعة</span>
@@ -193,10 +233,10 @@ export default function Footer() {
               جميع الحقوق محفوظة © {currentYear} مكتب {officeConfig.engineerName} للاستشارات الهندسية.
             </p>
             <div className="flex items-center gap-4">
-              <Link href="/services" className="hover:text-slate-200 transition-colors">
+              <Link href="/services" className="tap hover:text-slate-200 transition-colors">
                 دليل الخدمات
               </Link>
-              <a href="#contact-form" className="hover:text-slate-200 transition-colors">
+              <a href="#contact-form" className="tap hover:text-slate-200 transition-colors">
                 سياسة الاستخدام والاستشارة
               </a>
             </div>

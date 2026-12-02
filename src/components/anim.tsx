@@ -159,3 +159,52 @@ export function Counter({
     </span>
   );
 }
+
+/**
+ * Headline reveal: the title rises word by word, each word clipped by
+ * its own mask, the first time it enters the viewport. Word-level (not
+ * line-level) so Arabic titles can wrap at any width without a word
+ * ever being cut in half. Static text under reduced motion.
+ */
+export function WordReveal({
+  text,
+  className,
+  delay = 0,
+}: {
+  text: string;
+  className?: string;
+  delay?: number;
+}) {
+  const reduce = useReducedMotion();
+  if (reduce) return <span className={className}>{text}</span>;
+  const words = text.split(/\s+/).filter(Boolean);
+  return (
+    <motion.span
+      className={className}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: "-40px" }}
+      variants={{
+        hidden: {},
+        show: { transition: { staggerChildren: 0.05, delayChildren: delay } },
+      }}
+    >
+      {words.map((word, i) => (
+        <React.Fragment key={i}>
+          <span className="inline-block overflow-hidden align-bottom pb-[0.16em] -mb-[0.16em]">
+            <motion.span
+              className="inline-block will-change-transform"
+              variants={{
+                hidden: { y: "112%" },
+                show: { y: "0%", transition: { duration: 0.7, ease: EASE } },
+              }}
+            >
+              {word}
+            </motion.span>
+          </span>
+          {i < words.length - 1 ? " " : ""}
+        </React.Fragment>
+      ))}
+    </motion.span>
+  );
+}

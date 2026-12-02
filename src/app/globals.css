@@ -75,7 +75,7 @@
   }
 
   ::selection {
-    background-color: var(--color-brass-100);
+    background-color: var(--color-brass-500);
     color: var(--color-ink-950);
   }
 
@@ -211,16 +211,124 @@
   display: none;
 }
 
-/* Plain document scrollbar */
+/* Thin document scrollbar: ink track, brass thumb */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-brass-600) var(--color-paper-deep);
+}
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-paper);
+  background: var(--color-paper-deep);
 }
 ::-webkit-scrollbar-thumb {
-  background: #cfc7ae;
+  background: var(--color-brass-600);
+  border: 2px solid var(--color-paper-deep);
+  border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-brass-500);
+  background: var(--color-ink-800);
+}
+
+/* Paper grain: a whisper of fibre noise over paper surfaces only, so a
+   flat colour reads as material. Baked at 5% opacity in the tile. */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/* Drop cap: the opening letter of a lead paragraph, set as a framed
+   initial in the document's brass. The frame makes the isolated
+   Arabic letterform read as a deliberate initial, not a broken join. */
+.initial-cap {
+  float: right;
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: var(--color-brass-700);
+  border: 1.5px solid var(--color-brass-600);
+  background: var(--color-paper);
+  font-size: 2.6rem;
+  line-height: 1.15;
+  padding: 0.35rem 0.85rem 0.55rem;
+  margin: 0.45rem 0 0.2rem 0.9rem;
+}
+
+/* Hero curtain: an ink sheet that lifts once on first entry.
+   Pure CSS so it never waits on hydration; gone under reduced motion. */
+@keyframes curtain-lift {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+.hero-curtain {
+  animation: curtain-lift 0.8s cubic-bezier(0.7, 0, 0.2, 1) 0.15s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-curtain {
+    display: none;
+  }
+}
+
+/* Tap feedback: a press must always answer, especially in the footer. */
+.tap {
+  transition:
+    transform 0.12s ease,
+    opacity 0.12s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.tap:active {
+  transform: scale(0.97);
+  opacity: 0.82;
+}
+
+/* ============ Print: clean A4 documents ============
+   Two printable areas exist: the checklist tool (.print-area) and the
+   per-service summary sheet (.print-summary, hidden on screen). In
+   print, everything else is hidden by visibility so layout ancestors
+   keep their boxes and the printable area can sit at the page origin. */
+.print-summary {
+  display: none;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    background: #fff !important;
+  }
+  body * {
+    visibility: hidden;
+    animation: none !important;
+    transition: none !important;
+  }
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  .print-area,
+  .print-area *,
+  .print-summary,
+  .print-summary * {
+    visibility: visible !important;
+  }
+  .print-area,
+  .print-summary {
+    display: block !important;
+    position: absolute !important;
+    top: 0;
+    right: 0;
+    left: 0;
+    background: #fff !important;
+    color: #111 !important;
+    padding: 0;
+  }
 }

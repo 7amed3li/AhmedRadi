@@ -33,6 +33,8 @@ export {
   Plus as PlusIcon,
   BadgeCheck as BadgeCheckIcon,
   MessagesSquare as MessagesSquareIcon,
+  Search as SearchIcon,
+  Printer as PrinterIcon,
 } from "lucide-react";
 
 interface WhatsAppProps extends React.SVGProps<SVGSVGElement> {

@@ -3,17 +3,29 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { officeConfig, buildWhatsAppLink } from "@/config/officeConfig";
 import { WhatsAppIcon, MenuIcon, CloseIcon, ArrowLeftIcon } from "@/components/Icons";
+import SiteSearch from "@/components/SiteSearch";
 
 const navLinkClass =
   "relative py-1.5 text-slate-600 transition-colors hover:text-ink-900 after:absolute after:bottom-0 after:right-0 after:h-[2px] after:w-0 after:bg-brass-600 after:transition-all after:duration-300 hover:after:w-full focus:outline-none";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
 
   return (
     <header className="sticky top-0 z-50 bg-paper/95 backdrop-blur-md text-slate-900 border-b border-line">
+      {/* Reading progress: a thin brass rule riding the header's foot,
+          on every page of the site. */}
+      <motion.span
+        aria-hidden="true"
+        className="absolute bottom-0 right-0 h-[2px] w-full bg-brass-600 origin-right z-10"
+        style={{ scaleX: reduce ? 1 : progress }}
+      />
       <div className="h-[3px] bg-ink-900" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-[4.5rem]">
@@ -62,11 +74,12 @@ export default function Navbar() {
             </Link>
           </nav>
 
-          {/* Single Prominent Action Button */}
+          {/* Search + Prominent Action Button */}
           <div className="hidden sm:flex items-center gap-3">
+            <SiteSearch />
             <a
               href="/#contact-form"
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors group"
+              className="tap inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors group"
             >
               <span>اطلب استشارة</span>
               <ArrowLeftIcon size={13} className="text-brass-400 transition-transform group-hover:-translate-x-1" />
@@ -75,10 +88,13 @@ export default function Navbar() {
 
           {/* Mobile Toggle Button */}
           <div className="flex lg:hidden items-center gap-2">
+            <div className="sm:hidden">
+              <SiteSearch />
+            </div>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-slate-700 hover:text-slate-900 hover:bg-mist transition-colors focus:outline-none"
+              className="tap p-2 text-slate-700 hover:text-slate-900 hover:bg-mist transition-colors focus:outline-none"
               aria-label={mobileMenuOpen ? "إغلاق القائمة" : "فتح القائمة"}
             >
               {mobileMenuOpen ? <CloseIcon size={22} /> : <MenuIcon size={22} />}

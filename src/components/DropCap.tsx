@@ -1,0 +1,26 @@
+import React from "react";
+
+/**
+ * Lead paragraph with a framed initial: the first letter is lifted out
+ * and set large in a brass frame (the print-Arabic way of doing a drop
+ * cap), the rest of the paragraph flows around it. Text is untouched;
+ * the full paragraph stays available to screen readers via aria-label.
+ */
+export default function DropCapText({
+  text,
+  className = "",
+}: {
+  text: string;
+  className?: string;
+}) {
+  const first = text.charAt(0);
+  const rest = text.slice(1);
+  return (
+    <p className={className} aria-label={text}>
+      <span aria-hidden="true">
+        <span className="initial-cap">{first}</span>
+        {rest}
+      </span>
+    </p>
+  );
+}
