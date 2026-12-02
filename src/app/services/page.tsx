@@ -128,7 +128,7 @@ export default function ServicesIndexPage() {
         </div>
       </section>
 
-      {/* Services by category: numbered document sections */}
+      {/* Services by category: alternating chapter covers */}
       <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {serviceCategories.map((cat, catIdx) => {
           const catServices = cat.serviceSlugs
@@ -136,34 +136,60 @@ export default function ServicesIndexPage() {
             .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
           const catPhoto = categoryPhoto[cat.id];
+          const countLabel =
+            catServices.length === 1
+              ? "خدمة واحدة"
+              : catServices.length === 2
+                ? "خدمتان"
+                : `${catServices.length} خدمات`;
+          const even = catIdx % 2 === 0;
+
+          const coverText = (
+            <>
+              <span className="display-num text-3xl sm:text-4xl text-brass-400">
+                {(catIdx + 1).toString().padStart(2, "0")}
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.9rem] font-black text-white leading-[1.3] mt-3">
+                {cat.title}
+              </h2>
+              <p className="text-sm sm:text-[15px] text-slate-200 leading-[1.95] mt-3 max-w-2xl">
+                {cat.description}
+              </p>
+              <span className="inline-block mt-4 text-[12px] font-bold text-white border border-white/35 px-3 py-1 tnum">
+                {countLabel}
+              </span>
+            </>
+          );
+
           return (
-            <Reveal key={cat.id} className="mb-14 last:mb-0">
+            <Reveal key={cat.id} className="mb-16 last:mb-0">
             <div id={cat.id}>
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b-2 border-ink-900 pb-3 mb-7">
-                <div className="flex items-baseline gap-4">
-                  <span className="tnum font-display text-2xl font-black text-brass-600">
-                    {(catIdx + 1).toString().padStart(2, "0")}
-                  </span>
-                  <div>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-ink-900">
-                      {cat.title}
-                    </h2>
-                    <p className="text-sm text-slate-500 mt-1 max-w-2xl leading-[1.9]">
-                      {cat.description}
-                    </p>
+              {even ? (
+                <div className="relative overflow-hidden bg-ink-950 mb-8">
+                  {catPhoto && (
+                    <>
+                      <div className="absolute inset-0">
+                        <Image src={catPhoto.src} alt={catPhoto.alt} fill sizes="100vw" className="object-cover kenburns" />
+                      </div>
+                      <div className="absolute inset-0 bg-ink-950/68" />
+                    </>
+                  )}
+                  <div className="relative px-5 sm:px-8 py-10 sm:py-14 lg:py-16 max-w-3xl">
+                    {coverText}
                   </div>
                 </div>
-                <span className="flex items-center gap-3 shrink-0">
+              ) : (
+                <div className="grid grid-cols-1 lg:grid-cols-12 bg-ink-950 mb-8 overflow-hidden">
+                  <div className="lg:col-span-7 px-5 sm:px-8 py-10 sm:py-14 order-2 lg:order-1">
+                    {coverText}
+                  </div>
                   {catPhoto && (
-                    <span className="relative hidden sm:block w-28 h-14 overflow-hidden border border-line-strong">
-                      <Image src={catPhoto.src} alt={catPhoto.alt} fill sizes="112px" className="object-cover" />
-                    </span>
+                    <div className="relative lg:col-span-5 h-56 lg:h-auto overflow-hidden order-1 lg:order-2">
+                      <Image src={catPhoto.src} alt={catPhoto.alt} fill sizes="(max-width: 1024px) 100vw, 42vw" className="object-cover" />
+                    </div>
                   )}
-                  <span className="text-[13px] font-semibold text-slate-600 border border-line px-3 py-1">
-                    {catServices.length} خدمات
-                  </span>
-                </span>
-              </div>
+                </div>
+              )}
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
                 {catServices.map((service) => (

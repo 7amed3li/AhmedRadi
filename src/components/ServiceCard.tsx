@@ -20,7 +20,7 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
       <div>
         <Link
           href={`/services/${service.slug}`}
-          className="block relative h-44 overflow-hidden bg-ink-950 focus:outline-none"
+          className="block relative aspect-[3/2] overflow-hidden bg-ink-950 focus:outline-none"
           aria-label={service.title}
         >
           <Image

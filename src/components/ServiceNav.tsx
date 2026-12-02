@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 
 export interface ServiceNavItem {
   id: string;
@@ -10,6 +11,9 @@ export interface ServiceNavItem {
 /** Sticky in-page navigation with scrollspy highlighting. */
 export default function ServiceNav({ items }: { items: ServiceNavItem[] }) {
   const [active, setActive] = useState<string>(items[0]?.id ?? "");
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -28,7 +32,7 @@ export default function ServiceNav({ items }: { items: ServiceNavItem[] }) {
   }, [items]);
 
   return (
-    <div className="sticky top-[4.68rem] z-30 bg-paper/95 backdrop-blur-md border-b border-line">
+    <div className="sticky top-[4.68rem] z-30 bg-paper/95 backdrop-blur-md border-b border-line relative">
       <nav
         aria-label="أقسام الخدمة"
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-1.5 overflow-x-auto scrollbar-none py-2.5"
@@ -48,6 +52,12 @@ export default function ServiceNav({ items }: { items: ServiceNavItem[] }) {
           </a>
         ))}
       </nav>
+      {/* Reading progress: a brass rule under the header, scrollspy's companion */}
+      <motion.span
+        aria-hidden="true"
+        className="absolute bottom-0 right-0 h-[2px] w-full bg-brass-600 origin-right"
+        style={{ scaleX: reduce ? 1 : progress }}
+      />
     </div>
   );
 }
