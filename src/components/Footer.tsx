@@ -223,7 +223,7 @@ export default function Footer() {
               <Link href="/services" className="tap hover:text-slate-200 transition-colors">
                 دليل الخدمات
               </Link>
-              <a href="#contact-form" className="tap hover:text-slate-200 transition-colors">
+              <a href="/#contact-form" className="tap hover:text-slate-200 transition-colors">
                 سياسة الاستخدام والاستشارة
               </a>
             </div>
