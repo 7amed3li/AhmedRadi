@@ -95,7 +95,7 @@ function CardBody({ card, dark }: { card: ShowcaseCard; dark?: boolean }) {
     <>
       <div className="flex flex-wrap items-center gap-2">
         <span className="inline-flex items-center gap-1.5 bg-paper px-2.5 py-1 text-[11px] font-bold text-ink-900">
-          <BadgeCheckIcon size={13} className="text-brass-700" />
+          <BadgeCheckIcon size={13} />
           {card.badge}
         </span>
         <span className={`text-[12px] font-semibold ${dark ? "text-brass-300" : "text-brass-700"}`}>
@@ -120,7 +120,7 @@ function CardBody({ card, dark }: { card: ShowcaseCard; dark?: boolean }) {
           <CheckIcon size={13} className={dark ? "text-brass-300" : "text-brass-700"} />
         </span>
         <div>
-          <strong className={`font-bold ${dark ? "text-white" : "text-ink-900"}`}>المستند المبدئي المطلوب: </strong>
+          <strong className="font-bold">المستند المبدئي المطلوب: </strong>
           <span>{card.firstStep}</span>
         </div>
       </div>
@@ -147,7 +147,7 @@ function CardBody({ card, dark }: { card: ShowcaseCard; dark?: boolean }) {
               : "bg-white text-emerald-800 border border-emerald-700/30 hover:bg-emerald-50"
           }`}
         >
-          <WhatsAppIcon size={15} className={dark ? "text-emerald-400" : "text-emerald-600"} />
+          <WhatsAppIcon size={15} />
           <span>استفسار واتساب فوري</span>
         </a>
       </div>
@@ -265,7 +265,7 @@ export default function CategoryShowcase() {
                   className="absolute inset-0"
                 />
                 <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 bg-paper px-2.5 py-1 text-[11px] font-bold text-ink-900">
-                  <BadgeCheckIcon size={13} className="text-brass-700" />
+                  <BadgeCheckIcon size={13} />
                   {card.badge}
                 </span>
               </div>

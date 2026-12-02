@@ -132,7 +132,7 @@ export default function ChecklistGenerator() {
                     {doc}
                   </span>
                   {isChecked && (
-                    <CheckIcon size={15} className="text-brass-700 shrink-0 mt-1.5 print:hidden" />
+                    <CheckIcon size={15} className="shrink-0 mt-1.5 print:hidden" />
                   )}
                 </label>
               </li>
@@ -150,7 +150,7 @@ export default function ChecklistGenerator() {
             onClick={() => window.print()}
             className="tap inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs sm:text-sm font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors"
           >
-            <PrinterIcon size={16} className="text-brass-400" />
+            <PrinterIcon size={16} />
             <span>اطبع القائمة</span>
           </button>
           <a
@@ -167,7 +167,7 @@ export default function ChecklistGenerator() {
             className="tap inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs sm:text-sm font-bold text-ink-900 hover:text-brass-700 transition-colors group"
           >
             <span>تفاصيل الخدمة واشتراطاتها</span>
-            <ArrowLeftIcon size={13} className="text-brass-600 transition-transform group-hover:-translate-x-0.5" />
+            <ArrowLeftIcon size={13} className="transition-transform group-hover:-translate-x-0.5" />
           </Link>
         </div>
       </div>

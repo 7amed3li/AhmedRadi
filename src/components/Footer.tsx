@@ -110,7 +110,7 @@ export default function Footer() {
 
             {officeConfig.workingHours?.showHoursOnSite && (
               <div className="flex items-start gap-2 text-[13px] text-slate-400 pt-4 border-t border-white/10">
-                <ClockIcon size={15} className="text-brass-400 shrink-0 mt-1" />
+                <ClockIcon size={15} className="shrink-0 mt-1" />
                 <div>
                   <p className="text-white font-semibold">ساعات التواصل والاستفسار:</p>
                   <p>{officeConfig.workingHours.days} ({officeConfig.workingHours.hours})</p>
@@ -150,7 +150,7 @@ export default function Footer() {
                     rel="noopener noreferrer"
                     className="tap flex items-center gap-2 text-slate-400 hover:text-white transition-colors"
                   >
-                    <span className="w-1.5 h-1.5 bg-brass-500 shrink-0" />
+                    <span className="w-1.5 h-1.5 bg-current opacity-70 shrink-0" />
                     {p.name}
                   </a>
                 </li>
@@ -172,7 +172,7 @@ export default function Footer() {
                 className="tap block group"
               >
                 <span className="flex items-center gap-2 text-[12px] text-slate-400 mb-1">
-                  <WhatsAppIcon size={14} className="text-emerald-400" />
+                  <WhatsAppIcon size={14} />
                   تواصل واتساب
                 </span>
                 <span dir="ltr" className="display-num block text-[1.7rem] text-white group-hover:text-brass-300 transition-colors">
@@ -182,7 +182,7 @@ export default function Footer() {
 
               {officeConfig.location.city && (
                 <div className="flex items-center gap-2 text-slate-400 p-1 text-[13px]">
-                  <MapPinIcon size={15} className="text-brass-400 shrink-0" />
+                  <MapPinIcon size={15} className="shrink-0" />
                   <span>نطاق الخدمة: {officeConfig.location.city}</span>
                 </div>
               )}
@@ -211,7 +211,7 @@ export default function Footer() {
         {/* Disclaimer */}
         <div className="mt-12 pt-6 border-t border-white/10 text-[13px] text-slate-400 space-y-3 font-normal">
           <p className="leading-[1.95] border-r-2 border-brass-600 pr-4">
-            <strong className="text-white">إشعار نظامي وشفافية: </strong>
+            <strong>إشعار نظامي وشفافية: </strong>
             هذا الموقع يمثل مكتب {officeConfig.engineerName} للاستشارات الهندسية وهو كيان هندسي مهني مستقل وليس موقعاً تابعاً لوزارة البلديات والإسكان أو منصة بلدي أو أي جهة حكومية. جميع الرسوم والاشتراطات والمدد المذكورة تخضع للتنظيمات البلدية الرسمية السارية واكتمال المستندات وتُراجع دائماً من المصادر الحكومية المعتمدة وقت تقديم المعاملة.
           </p>
 

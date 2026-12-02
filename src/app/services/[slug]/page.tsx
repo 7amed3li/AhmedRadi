@@ -496,7 +496,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             : "bg-ink-900 text-white hover:bg-ink-800"
         }`}
       >
-        <WhatsAppIcon size={16} className={dark ? "" : "text-brass-400"} />
+        <WhatsAppIcon size={16} />
         <span>استفسار واتساب عن المعاملة</span>
       </a>
 
@@ -552,7 +552,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       <span>/</span>
       <Link href="/services" className={dark ? "hover:text-white transition-colors" : "hover:text-ink-900 transition-colors"}>دليل الخدمات</Link>
       <span>/</span>
-      <span className={dark ? "text-brass-300 font-medium" : "text-brass-700 font-medium"}>{service.title}</span>
+      <span className="font-semibold">{service.title}</span>
     </nav>
   );
 
@@ -756,7 +756,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
               <DocSection id="docs" number="04" title="المستندات الأولية المطلوبة">
                 <p className="text-[13px] text-slate-600 mb-4 bg-brass-50 border-r-2 border-brass-600 p-4 leading-[1.9]">
-                  <strong className="text-ink-900">ملاحظة استرشادية: </strong>
+                  <strong>ملاحظة استرشادية: </strong>
                   المستندات المذكورة مبدئية، وقد تطلب الأمانة أو الجهة المنظمة مستندات إضافية بحسب موقع العقار ونوع المعاملة.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -789,7 +789,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 <div className="border-t border-line">
                   {service.costAndTimeFactors.map((factor, idx) => (
                     <div key={idx} className="flex items-start gap-2.5 py-3 border-b border-line text-sm text-slate-600">
-                      <MinusIcon size={14} className="text-brass-600 shrink-0 mt-1.5" />
+                      <MinusIcon size={14} className="shrink-0 mt-1.5" />
                       <span className="leading-[1.9]">{factor}</span>
                     </div>
                   ))}
@@ -863,7 +863,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     rel="noopener noreferrer"
                     className="w-full flex items-center justify-center gap-2 py-3 px-4 text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors"
                   >
-                    <WhatsAppIcon size={16} className="text-brass-400" />
+                    <WhatsAppIcon size={16} />
                     <span>واتساب عن {service.title}</span>
                   </a>
 
@@ -873,7 +873,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     rel="noopener noreferrer"
                     className="tap w-full flex items-center justify-center gap-2 py-3 px-4 text-xs font-bold bg-white text-ink-900 hover:bg-mist border border-line-strong transition-colors"
                   >
-                    <WhatsAppIcon size={15} className="text-emerald-700" />
+                    <WhatsAppIcon size={15} />
                     <span dir="ltr" className="tnum">{officeConfig.phone.display}</span>
                   </a>
 
@@ -935,7 +935,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 className="tap inline-flex items-center gap-2 px-5 py-3 bg-ink-900 text-white text-xs font-bold hover:bg-ink-800 transition-colors shrink-0"
               >
                 <span>عرض جدول المقارنة</span>
-                <ArrowLeftIcon size={14} className="text-brass-400" />
+                <ArrowLeftIcon size={14} />
               </Link>
             </div>
           </Reveal>
@@ -1002,7 +1002,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   rel="noopener noreferrer"
                   className="tap inline-flex items-center gap-3 text-white hover:text-brass-300 transition-colors"
                 >
-                  <WhatsAppIcon size={26} className="text-emerald-400 shrink-0" />
+                  <WhatsAppIcon size={26} className="shrink-0" />
                   <span className="tnum font-display text-2xl sm:text-3xl font-black" dir="ltr">
                     {officeConfig.phone.display}
                   </span>

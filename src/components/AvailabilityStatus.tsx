@@ -45,19 +45,15 @@ export default function AvailabilityStatus({
   return (
     <span
       className={`inline-flex items-center gap-2 text-[12.5px] font-bold ${
-        dark ? "text-slate-200" : "text-slate-600"
+        dark ? "text-slate-300" : "text-slate-600"
       } ${className}`}
       role="status"
     >
       <span className="relative flex w-2.5 h-2.5 shrink-0">
         {open && (
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-60" />
         )}
-        <span
-          className={`relative inline-flex rounded-full w-2.5 h-2.5 ${
-            open ? "bg-emerald-500" : "bg-brass-500"
-          }`}
-        />
+        <span className="relative inline-flex rounded-full w-2.5 h-2.5 bg-current" />
       </span>
       {open ? "المكتب متاح الآن" : "المكتب مغلق الآن، اترك رسالتك عبر واتساب"}
     </span>

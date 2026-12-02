@@ -88,7 +88,7 @@ export default function InquiryForm({ defaultServiceSlug = "" }: InquiryFormProp
         <form onSubmit={handleSubmit} className="space-y-5 text-right">
           {errorMsg && (
             <div className="flex items-center gap-2.5 p-3.5 bg-red-50 text-red-700 text-[13px] border border-red-200">
-              <AlertCircleIcon size={16} className="shrink-0 text-red-500" />
+              <AlertCircleIcon size={16} className="shrink-0" />
               <span>{errorMsg}</span>
             </div>
           )}
@@ -179,7 +179,7 @@ export default function InquiryForm({ defaultServiceSlug = "" }: InquiryFormProp
             type="submit"
             className="w-full py-4 px-6 font-bold text-sm bg-ink-900 text-white hover:bg-ink-800 transition-colors inline-flex items-center justify-center gap-2"
           >
-            <WhatsAppIcon size={17} className="text-brass-400" />
+            <WhatsAppIcon size={17} />
             إرسال ومتابعة عبر واتساب
           </button>
         </form>

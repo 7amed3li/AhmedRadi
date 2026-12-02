@@ -113,7 +113,7 @@ export default function ServicesIndexPage() {
           <nav aria-label="مسار التنقل" className="flex items-center gap-2 text-[13px] text-slate-300 mb-8">
             <Link href="/" className="hover:text-white transition-colors">الرئيسية</Link>
             <span>/</span>
-            <span className="text-brass-300 font-semibold">دليل الخدمات</span>
+            <span className="font-semibold">دليل الخدمات</span>
           </nav>
 
           <div className="max-w-3xl">
@@ -242,7 +242,7 @@ export default function ServicesIndexPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-7 py-3.5 text-[13px] font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors"
             >
-              <WhatsAppIcon size={16} className="text-brass-400" />
+              <WhatsAppIcon size={16} />
               <span>محادثة واتساب مباشرة</span>
             </a>
           </div>

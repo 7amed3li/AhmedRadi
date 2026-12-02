@@ -56,7 +56,7 @@ export default function LicenseComparison() {
                   <ul className="space-y-2">
                     {svc.preliminaryDocs.slice(0, 3).map((doc, i) => (
                       <li key={i} className="flex items-start gap-2 text-slate-600 leading-relaxed">
-                        <CheckIcon size={13} className="text-brass-700 shrink-0 mt-1" />
+                        <CheckIcon size={13} className="shrink-0 mt-1" />
                         <span>{doc}</span>
                       </li>
                     ))}
@@ -81,7 +81,7 @@ export default function LicenseComparison() {
                     className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-ink-900 hover:text-brass-700 transition-colors group"
                   >
                     <span>صفحة الخدمة</span>
-                    <ArrowLeftIcon size={13} className="text-brass-600 transition-transform group-hover:-translate-x-0.5" />
+                    <ArrowLeftIcon size={13} className="transition-transform group-hover:-translate-x-0.5" />
                   </Link>
                 </td>
               ))}
@@ -107,7 +107,7 @@ export default function LicenseComparison() {
                 <ul className="space-y-2">
                   {svc.preliminaryDocs.slice(0, 3).map((doc, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-slate-600 leading-relaxed">
-                      <CheckIcon size={13} className="text-brass-700 shrink-0 mt-1" />
+                      <CheckIcon size={13} className="shrink-0 mt-1" />
                       <span>{doc}</span>
                     </li>
                   ))}
@@ -124,7 +124,7 @@ export default function LicenseComparison() {
                 className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-ink-900 group"
               >
                 <span>صفحة الخدمة</span>
-                <ArrowLeftIcon size={13} className="text-brass-600" />
+                <ArrowLeftIcon size={13} />
               </Link>
             </div>
           </article>

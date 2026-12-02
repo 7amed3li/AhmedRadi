@@ -82,7 +82,7 @@ export default function Navbar() {
               className="tap inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors group"
             >
               <span>اطلب استشارة</span>
-              <ArrowLeftIcon size={13} className="text-brass-400 transition-transform group-hover:-translate-x-1" />
+              <ArrowLeftIcon size={13} className="transition-transform group-hover:-translate-x-1" />
             </a>
           </div>
 

@@ -128,7 +128,7 @@ export default function EditorialServiceIndex() {
                       <ul className="space-y-1.5 text-[13px] text-slate-600">
                         {service.preliminaryDocs.slice(0, 3).map((doc, dIdx) => (
                           <li key={dIdx} className="flex items-start gap-2">
-                            <CheckIcon size={14} className="text-brass-600 shrink-0 mt-1" />
+                            <CheckIcon size={14} className="shrink-0 mt-1" />
                             <span className="leading-relaxed">{doc}</span>
                           </li>
                         ))}
@@ -141,7 +141,7 @@ export default function EditorialServiceIndex() {
                         className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors text-center group"
                       >
                         <span>تفاصيل الخدمة</span>
-                        <ArrowLeftIcon size={13} className="text-brass-400 transition-transform group-hover:-translate-x-0.5" />
+                        <ArrowLeftIcon size={13} className="transition-transform group-hover:-translate-x-0.5" />
                       </Link>
 
                       <a

@@ -212,7 +212,7 @@ export default function PropertyFinder() {
                     className="tap inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors w-full sm:w-auto shrink-0 group"
                   >
                     <span>صفحة تفاصيل الخدمة</span>
-                    <ArrowLeftIcon size={13} className="text-brass-400 transition-transform group-hover:-translate-x-1" />
+                    <ArrowLeftIcon size={13} className="transition-transform group-hover:-translate-x-1" />
                   </Link>
                 </div>
 
@@ -229,7 +229,7 @@ export default function PropertyFinder() {
                       <ul className="space-y-2">
                         {matchedService.preliminaryDocs.slice(0, 3).map((doc, i) => (
                           <li key={i} className="flex items-start gap-2 text-[13px] text-slate-600 leading-relaxed">
-                            <CheckIcon size={13} className="text-brass-700 shrink-0 mt-1" />
+                            <CheckIcon size={13} className="shrink-0 mt-1" />
                             <span>{doc}</span>
                           </li>
                         ))}
@@ -242,7 +242,7 @@ export default function PropertyFinder() {
                         className="tap inline-flex items-center gap-1.5 mt-2 text-[12px] font-bold text-ink-900 hover:text-brass-700 transition-colors group"
                       >
                         <span>افتح قائمة التجهيز الكاملة</span>
-                        <ArrowLeftIcon size={12} className="text-brass-600 transition-transform group-hover:-translate-x-0.5" />
+                        <ArrowLeftIcon size={12} className="transition-transform group-hover:-translate-x-0.5" />
                       </Link>
                     </div>
 
@@ -267,7 +267,7 @@ export default function PropertyFinder() {
                     <CheckIcon size={13} className="text-brass-700" />
                   </span>
                   <div>
-                    <strong className="text-ink-900 font-semibold">الخطوة الأولى المقترحة: </strong>
+                    <strong className="font-semibold">الخطوة الأولى المقترحة: </strong>
                     <span>{selectedCase.firstStep}</span>
                   </div>
                 </div>
@@ -279,7 +279,7 @@ export default function PropertyFinder() {
                     rel="noopener noreferrer"
                     className="tap inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 text-xs sm:text-sm font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors"
                   >
-                    <WhatsAppIcon size={16} className="text-brass-400" />
+                    <WhatsAppIcon size={16} />
                     <span>بدء المحادثة عن هذه الحالة عبر واتساب</span>
                   </a>
                   <button
@@ -287,7 +287,7 @@ export default function PropertyFinder() {
                     onClick={reset}
                     className="tap inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 text-xs sm:text-sm font-bold bg-white text-ink-900 border border-line-strong hover:bg-mist transition-colors"
                   >
-                    <ArrowLeftIcon size={15} className="text-brass-600 rotate-180" />
+                    <ArrowLeftIcon size={15} className="rotate-180" />
                     <span>تغيير الحالة</span>
                   </button>
                 </div>

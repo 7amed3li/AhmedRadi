@@ -120,7 +120,7 @@ export default function ServiceShowcase() {
                 isActive ? "bg-ink-900 text-white" : "bg-white text-slate-600 hover:bg-paper hover:text-ink-900"
               }`}
             >
-              <span className={`tnum font-display ml-2 ${isActive ? "text-brass-400" : "text-slate-300"}`}>
+              <span className="tnum font-display ml-2">
                 {(i + 1).toString().padStart(2, "0")}
               </span>
               {tab.label}
@@ -144,7 +144,7 @@ export default function ServiceShowcase() {
               />
             </div>
             <figcaption className="flex items-baseline gap-3 border-b border-line pt-2.5 pb-2 text-[13px] text-slate-500">
-              <span className="font-display font-bold text-brass-700 tnum">
+              <span className="font-display font-bold tnum">
                 {(activeIndex + 1).toString().padStart(2, "0")}
               </span>
               <span>{activeTab.label}</span>
@@ -183,7 +183,7 @@ export default function ServiceShowcase() {
               className="inline-flex items-center gap-2 px-6 py-3 text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors group"
             >
               <span>تفاصيل الخدمة والاشتراطات</span>
-              <ArrowLeftIcon size={13} className="text-brass-400 transition-transform group-hover:-translate-x-1" />
+              <ArrowLeftIcon size={13} className="transition-transform group-hover:-translate-x-1" />
             </Link>
 
             <a
@@ -192,7 +192,7 @@ export default function ServiceShowcase() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 text-xs font-bold bg-mist text-slate-900 hover:bg-paper-deep transition-colors"
             >
-              <WhatsAppIcon size={15} className="text-emerald-700" />
+              <WhatsAppIcon size={15} />
               <span>استفسار واتساب</span>
             </a>
           </div>

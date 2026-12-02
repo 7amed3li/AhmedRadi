@@ -244,7 +244,7 @@ html {
   float: right;
   font-family: var(--font-display);
   font-weight: 900;
-  color: var(--color-brass-700);
+  color: currentColor;
   border: 1.5px solid var(--color-brass-600);
   background: var(--color-paper);
   font-size: 2.6rem;

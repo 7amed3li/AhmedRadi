@@ -54,7 +54,7 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
           <div className="space-y-2 mb-5 pt-3.5 border-t border-line text-[13px] text-slate-500">
             {service.officeScope.slice(0, 2).map((item, idx) => (
               <div key={idx} className="flex items-start gap-2">
-                <CheckIcon size={14} className="text-brass-600 shrink-0 mt-1" />
+                <CheckIcon size={14} className="shrink-0 mt-1" />
                 <span className="leading-relaxed">{item}</span>
               </div>
             ))}
@@ -69,7 +69,7 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
             className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 text-xs font-bold text-white bg-ink-900 hover:bg-ink-800 transition-colors group/btn"
           >
             <span>تفاصيل الخدمة</span>
-            <ArrowLeftIcon size={13} className="text-brass-400 transition-transform group-hover/btn:-translate-x-0.5" />
+            <ArrowLeftIcon size={13} className="transition-transform group-hover/btn:-translate-x-0.5" />
           </Link>
 
           <a

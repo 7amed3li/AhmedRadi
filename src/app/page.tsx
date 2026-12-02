@@ -208,7 +208,7 @@ export default function HomePage() {
           <div className="flex-1 flex flex-col justify-end pb-12 pt-16 max-w-4xl">
             <Entrance delay={0.3}>
               <p className="flex items-center gap-2.5 text-[13px] font-bold text-white">
-                <span className="w-2 h-2 bg-emerald-500 shrink-0" />
+                <span className="w-2 h-2 bg-white shrink-0" />
                 مكتب هندسي معتمد في جميع أنحاء المملكة العربية السعودية
               </p>
             </Entrance>
@@ -218,13 +218,13 @@ export default function HomePage() {
                 <span className="block">من صك العقار إلى المخططات والرخصة،</span>
               </Entrance>
               <Entrance delay={0.6} className="block">
-                <span className="block text-brass-300">بخطوات هندسية واضحة وموثوقة</span>
+                <span className="block">بخطوات هندسية واضحة وموثوقة</span>
               </Entrance>
             </h1>
 
             <Entrance delay={0.75}>
               <p className="text-base sm:text-lg text-slate-200 leading-[1.95] max-w-2xl mt-6">
-                بإشراف المهندس الاستشاري <strong className="font-bold text-white">{officeConfig.engineerName}</strong>. إعداد وتدقيق المخططات الإنشائية والمعمارية، رخص الإنشاء والتسوير، الرفع المساحي والتقارير المعتمدة، وتصحيح أوضاع المباني وفق كود البناء السعودي ومنصة بلدي.
+                بإشراف المهندس الاستشاري <strong className="font-bold">{officeConfig.engineerName}</strong>. إعداد وتدقيق المخططات الإنشائية والمعمارية، رخص الإنشاء والتسوير، الرفع المساحي والتقارير المعتمدة، وتصحيح أوضاع المباني وفق كود البناء السعودي ومنصة بلدي.
               </p>
             </Entrance>
 
@@ -244,21 +244,10 @@ export default function HomePage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm font-bold bg-white/10 text-white hover:bg-white/20 border border-white/30 backdrop-blur-sm transition-colors"
                 >
-                  <WhatsAppIcon size={16} className="text-emerald-400" />
+                  <WhatsAppIcon size={16} />
                   <span>تواصل عبر واتساب</span>
                 </a>
 
-                <a
-                  href={buildWhatsAppLink()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="tap inline-flex items-center gap-2 text-[13px] text-slate-300 sm:mr-2"
-                >
-                  <WhatsAppIcon size={15} className="text-emerald-400" />
-                  <span className="text-white tnum font-bold" dir="ltr">
-                    {officeConfig.phone.display}
-                  </span>
-                </a>
               </div>
               <div className="pt-5">
                 <AvailabilityStatus dark />
@@ -395,7 +384,7 @@ export default function HomePage() {
                       />
                       <span className="absolute inset-x-0 bottom-0 bg-ink-950/85 text-white text-[13px] font-bold px-4 py-3 flex items-center justify-between gap-2 translate-y-1 opacity-95 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
                         <span className="leading-snug">{svc.title}</span>
-                        <ArrowLeftIcon size={14} className="text-brass-400 shrink-0 transition-transform group-hover:-translate-x-1" />
+                        <ArrowLeftIcon size={14} className="shrink-0 transition-transform group-hover:-translate-x-1" />
                       </span>
                     </Link>
                   </figure>
@@ -532,7 +521,7 @@ export default function HomePage() {
                         className="inline-flex items-center gap-1.5 mt-4 text-xs font-bold text-ink-900 hover:text-brass-700 transition-colors group"
                       >
                         <span>تفاصيل الخدمة</span>
-                        <ArrowLeftIcon size={13} className="text-brass-600 transition-transform group-hover:-translate-x-0.5" />
+                        <ArrowLeftIcon size={13} className="transition-transform group-hover:-translate-x-0.5" />
                       </Link>
                     </div>
                   </article>
@@ -543,7 +532,7 @@ export default function HomePage() {
 
           <Reveal delay={0.1}>
             <p className="text-[13px] text-slate-300 mt-10 bg-white/[0.05] border-r-2 border-brass-500 p-4 leading-[1.9] max-w-3xl">
-              <strong className="text-white">ملاحظة استرشادية: </strong>
+              <strong>ملاحظة استرشادية: </strong>
               المستندات المذكورة مبدئية، وقد تطلب الأمانة أو الجهة المنظمة مستندات إضافية بحسب موقع العقار ونوع المعاملة.
             </p>
           </Reveal>

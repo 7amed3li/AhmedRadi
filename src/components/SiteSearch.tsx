@@ -158,7 +158,7 @@ export default function SiteSearch() {
         aria-label="بحث في الموقع"
         className="tap inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-bold text-slate-600 hover:text-ink-900 bg-white ring-1 ring-line hover:ring-line-strong transition-colors"
       >
-        <SearchIcon size={15} className="text-brass-700" />
+        <SearchIcon size={15} />
         <span className="hidden md:inline">بحث</span>
       </button>
 
@@ -175,7 +175,7 @@ export default function SiteSearch() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3 border-b-2 border-ink-900 px-4 sm:px-5 py-4">
-              <SearchIcon size={19} className="text-brass-700 shrink-0" />
+              <SearchIcon size={19} className="shrink-0" />
               <input
                 ref={inputRef}
                 value={query}

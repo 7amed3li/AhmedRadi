@@ -23,7 +23,7 @@ export default function MobileStickyBar() {
           rel="noopener noreferrer"
           className="tap flex items-center justify-center gap-2 py-3 px-3 bg-paper text-ink-950 font-bold text-xs focus:outline-none"
         >
-          <WhatsAppIcon size={18} className="shrink-0 text-emerald-700" />
+          <WhatsAppIcon size={18} className="shrink-0" />
           <span>محادثة واتساب</span>
         </a>
 
@@ -31,7 +31,7 @@ export default function MobileStickyBar() {
           href="/#contact-form"
           className="tap flex items-center justify-center gap-2 py-3 px-3 bg-white/[0.06] text-white border border-white/25 font-bold text-xs focus:outline-none"
         >
-          <FileTextIcon size={16} className="text-brass-400 shrink-0" />
+          <FileTextIcon size={16} className="shrink-0" />
           <span>طلب استشارة</span>
         </Link>
       </div>

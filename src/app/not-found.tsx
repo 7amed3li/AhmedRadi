@@ -20,7 +20,7 @@ export default function NotFound() {
             className="inline-flex items-center gap-2 px-6 py-3 bg-ink-900 text-white text-xs font-bold hover:bg-ink-800 transition-colors group"
           >
             <span>الصفحة الرئيسية</span>
-            <ArrowLeftIcon size={14} className="text-brass-400 transition-transform group-hover:-translate-x-1" />
+            <ArrowLeftIcon size={14} className="transition-transform group-hover:-translate-x-1" />
           </Link>
           <Link
             href="/services"
