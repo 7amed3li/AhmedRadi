@@ -35,7 +35,7 @@ export default function OfficeSeal({
         />
       </defs>
       <text
-        fontSize="15.5"
+        fontSize="14"
         fontWeight="700"
         fill="currentColor"
         letterSpacing="0.5"

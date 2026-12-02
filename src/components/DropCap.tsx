@@ -17,7 +17,7 @@ export default function DropCapText({
   const rest = text.slice(1);
   return (
     <p className={className} aria-label={text}>
-      <span aria-hidden="true">
+      <span aria-hidden="true" style={{ display: "contents" }}>
         <span className="initial-cap">{first}</span>
         {rest}
       </span>
