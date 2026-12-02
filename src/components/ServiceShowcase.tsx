@@ -105,8 +105,10 @@ export default function ServiceShowcase() {
   return (
     <div className="bg-white border border-line-strong p-4 sm:p-8 lg:p-10">
 
-      {/* Tab selector: an index register, not pills */}
-      <div className="flex items-stretch gap-px bg-line border border-line overflow-x-auto scrollbar-none mb-8">
+      {/* Tab selector: an index register, not pills. On small screens the
+          six tabs become a 2/3-column grid so every label shows in full,
+          wrapped to two lines where it needs them; nothing is ever cut. */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:flex items-stretch gap-px bg-line border border-line mb-8">
         {tabs.map((tab, i) => {
           const isActive = tab.id === activeTab.id;
           return (
@@ -114,7 +116,7 @@ export default function ServiceShowcase() {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab)}
-              className={`flex-1 min-w-max px-4 py-3 text-[13px] font-bold whitespace-nowrap transition-colors focus:outline-none text-right ${
+              className={`lg:flex-1 px-4 py-3 text-[13px] font-bold leading-snug transition-colors focus:outline-none text-right ${
                 isActive ? "bg-ink-900 text-white" : "bg-white text-slate-600 hover:bg-paper hover:text-ink-900"
               }`}
             >

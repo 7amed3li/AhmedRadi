@@ -89,42 +89,43 @@ export default function PropertyFinder() {
         </p>
       </div>
 
-      {/* Situation Selector: ruled register rows */}
-      <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-line border border-line">
-        {cases.map((c) => {
+      {/* Situation Selector: large instrument tiles, numeral-led */}
+      <div className="relative grid grid-cols-2 lg:grid-cols-3 gap-px bg-line border border-line">
+        {cases.map((c, i) => {
           const isSelected = c.id === selectedCase.id;
-          const Icon = c.icon;
           return (
             <button
               key={c.id}
               type="button"
               onClick={() => setSelectedCase(c)}
-              className={`p-4 text-right transition-colors duration-200 text-sm font-bold flex items-center justify-between gap-3 focus:outline-none ${
+              aria-pressed={isSelected}
+              className={`p-4 sm:p-5 text-right transition-colors duration-200 focus:outline-none flex flex-col gap-3 min-h-[7.5rem] sm:min-h-[8.5rem] ${
                 isSelected
-                  ? "bg-ink-900 text-white"
+                  ? "bg-ink-900 text-white shadow-[inset_0_4px_0_0_var(--color-brass-500)]"
                   : "bg-white text-slate-800 hover:bg-paper"
               }`}
             >
-              <div className="flex items-center gap-3 min-w-0">
-                <span className={`w-9 h-9 flex items-center justify-center shrink-0 ${
-                  isSelected ? "bg-brass-500 text-ink-950" : "bg-mist text-slate-600"
-                }`}>
-                  <Icon size={16} />
+              <span className="flex items-center justify-between w-full">
+                <span className={`display-num text-2xl sm:text-3xl ${isSelected ? "text-brass-400" : "text-slate-300"}`}>
+                  {(i + 1).toString().padStart(2, "0")}
                 </span>
-                <span className="leading-snug text-[13px] sm:text-sm font-semibold">{c.situation}</span>
-              </div>
-              <span className={`w-5 h-5 border flex items-center justify-center shrink-0 ${
-                isSelected ? "border-brass-500 bg-brass-500 text-ink-950" : "border-line-strong text-transparent"
-              }`}>
-                <CheckIcon size={11} />
+                <span className={`w-5 h-5 border flex items-center justify-center shrink-0 ${
+                  isSelected ? "border-brass-500 bg-brass-500 text-ink-950" : "border-line-strong text-transparent"
+                }`}>
+                  <CheckIcon size={11} />
+                </span>
               </span>
+              <span className="leading-snug text-[13px] sm:text-[15px] font-bold">{c.situation}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Selected Result: a document block */}
-      <div key={selectedCase.id} className="relative bg-paper border border-line p-4 sm:p-7 space-y-4 text-right animate-slide-in">
+      {/* Selected Result: a document card, «المسار الفني» */}
+      <div key={selectedCase.id} className="relative bg-paper border border-line-strong p-4 sm:p-7 space-y-4 text-right animate-slide-in">
+        <span className="text-[12px] font-bold text-brass-700 block border-b border-line pb-3">
+          المسار الفني
+        </span>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 border-b border-line pb-4">
           <div>
             <span className="text-xs text-slate-400 block">الخدمة الهندسية الموصى بها:</span>

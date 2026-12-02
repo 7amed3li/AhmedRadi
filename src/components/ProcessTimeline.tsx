@@ -76,29 +76,30 @@ export default function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
         </ol>
       </div>
 
-      {/* Table (small screens): same steps, document presentation */}
-      <div className="md:hidden overflow-x-auto border border-line-strong bg-white">
-        <table className="w-full text-sm min-w-[520px]">
+      {/* Table (small screens): same steps, document presentation.
+          No minimum width: every cell wraps inside the phone's width. */}
+      <div className="md:hidden border border-line-strong bg-white">
+        <table className="w-full text-sm table-fixed">
           <thead>
             <tr className="bg-ink-900 text-white text-right">
-              <th className="px-4 py-3 font-bold w-20">المرحلة</th>
-              <th className="px-4 py-3 font-bold">الخطوة والشرح</th>
-              <th className="px-4 py-3 font-bold w-40">المسؤول</th>
+              <th className="px-3 py-3 font-bold w-14">المرحلة</th>
+              <th className="px-3 py-3 font-bold">الخطوة والشرح</th>
+              <th className="px-3 py-3 font-bold w-[6.2rem]">المسؤول</th>
             </tr>
           </thead>
           <tbody>
             {steps.map((step) => (
               <tr key={step.stepNumber} id={`step-${step.stepNumber}`} className="border-t border-line align-top">
-                <td className="px-4 py-4">
+                <td className="px-3 py-4">
                   <span className="tnum font-display text-xl font-black text-brass-600">
                     {step.stepNumber.toString().padStart(2, "0")}
                   </span>
                 </td>
-                <td className="px-4 py-4">
+                <td className="px-3 py-4">
                   <span className="font-bold text-ink-900 block">{step.title}</span>
                   <span className="text-slate-600 leading-[1.9] block mt-1">{step.description}</span>
                 </td>
-                <td className="px-4 py-4">{actorChip(step.actor)}</td>
+                <td className="px-3 py-4">{actorChip(step.actor)}</td>
               </tr>
             ))}
           </tbody>

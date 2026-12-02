@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ChevronDownIcon } from "@/components/Icons";
+import { PlusIcon } from "@/components/Icons";
 import { EASE } from "@/components/anim";
 
 interface FaqItem {
@@ -43,11 +43,11 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
               <span
                 className={`w-8 h-8 border flex items-center justify-center shrink-0 transition-all duration-300 ${
                   isOpen
-                    ? "rotate-180 bg-ink-900 text-brass-400 border-ink-900"
+                    ? "rotate-45 bg-ink-900 text-brass-400 border-ink-900"
                     : "bg-white text-slate-500 border-line"
                 }`}
               >
-                <ChevronDownIcon size={16} />
+                <PlusIcon size={16} />
               </span>
             </button>
 

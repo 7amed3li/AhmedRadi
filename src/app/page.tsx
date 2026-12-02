@@ -7,35 +7,28 @@ import ServiceShowcase from "@/components/ServiceShowcase";
 import PropertyFinder from "@/components/PropertyFinder";
 import FaqAccordion from "@/components/FaqAccordion";
 import InquiryForm from "@/components/InquiryForm";
-import AutoServiceCarousel from "@/components/AutoServiceCarousel";
-import { NajdiBand, StarLattice } from "@/components/Pattern";
+import CategoryShowcase from "@/components/CategoryShowcase";
+import { NajdiBand } from "@/components/Pattern";
 import { Reveal, Entrance, Stagger, Item, Counter } from "@/components/anim";
+import { ParallaxLayer } from "@/components/Parallax";
 import { photos } from "@/data/photos";
 import { getServiceBySlug } from "@/data/servicesData";
 import {
   PhoneIcon,
   WhatsAppIcon,
   ArrowLeftIcon,
-  LandmarkIcon,
-  RulerIcon,
-  ZapIcon,
-  BrickWallIcon,
-  LightbulbIcon,
-  ScrollTextIcon,
-  BuildingIcon,
-  HandshakeIcon,
   CheckIcon,
 } from "@/components/Icons";
 
 const claimsRegister = [
-  { text: "رخص بناء معتمدة وفق كود البناء السعودي SBC", icon: LandmarkIcon },
-  { text: "رفع مساحي دقيق بأجهزة RTK و Total Station", icon: RulerIcon },
-  { text: "اعتماد وربط إلكتروني فوري عبر منصة بلدي", icon: ZapIcon },
-  { text: "إصدار رخص تسوير الأراضي الفضاء تجنباً للغرامات", icon: BrickWallIcon },
-  { text: "شهادات إتمام البناء والإشغال وإطلاق التيار الكهربائي", icon: LightbulbIcon },
-  { text: "تحديث الصكوك الورقية عبر البورصة العقارية وبوابة ناجز", icon: ScrollTextIcon },
-  { text: "تصحيح أوضاع المباني وفحص السلامة الإنشائية", icon: BuildingIcon },
-  { text: "استشارات هندسية متخصصة ومراجعة الصكوك", icon: HandshakeIcon },
+  "رخص بناء معتمدة وفق كود البناء السعودي SBC",
+  "رفع مساحي دقيق بأجهزة RTK و Total Station",
+  "اعتماد وربط إلكتروني فوري عبر منصة بلدي",
+  "إصدار رخص تسوير الأراضي الفضاء تجنباً للغرامات",
+  "شهادات إتمام البناء والإشغال وإطلاق التيار الكهربائي",
+  "تحديث الصكوك الورقية عبر البورصة العقارية وبوابة ناجز",
+  "تصحيح أوضاع المباني وفحص السلامة الإنشائية",
+  "استشارات هندسية متخصصة ومراجعة الصكوك",
 ];
 
 const stats = [
@@ -45,34 +38,101 @@ const stats = [
   { value: "24–48", label: "ساعة للنزول الميداني لإصدار التقرير المساحي" },
 ];
 
-const galleryItems = [
-  { slug: "occupancy-certificate", photo: photos.villaDusk },
+/** Two large gallery photographs under the break band (item: fewer, bigger). */
+const galleryLarge = [
   { slug: "building-license", photo: photos.drafting },
   { slug: "cadastral-report", photo: photos.compoundAerial },
-  { slug: "residential-to-commercial", photo: photos.facadeGlass },
 ];
 
-const documentSpecimens = ["building-license", "cadastral-report", "occupancy-certificate"];
+/** Masonry wall: the rest of the graded set, varied heights. */
+const masonryWall = [
+  photos.villaDay,
+  photos.excavatorDesert,
+  photos.towersAmber,
+  photos.engineersPlans,
+  photos.siteRebar,
+  photos.villaPool,
+];
+
+const documentSpecimens = [
+  "building-license",
+  "cadastral-report",
+  "occupancy-certificate",
+  "land-fencing-license",
+];
+
+const phases = [
+  {
+    n: "01",
+    t: "دراسة الصك والموقع",
+    d: "مراجعة الصك الإلكتروني، مطابقة بيانات الأمانة، وتحديد نوع المعاملة والمسار الفني السليم.",
+  },
+  {
+    n: "02",
+    t: "المعاينة الميدانية والرفع",
+    d: "النزول الميداني بأجهزة الرصد والمساحة لرفع المناسيب والحدود، أو فحص المبنى القائم ومطابقته.",
+  },
+  {
+    n: "03",
+    t: "المخططات والتقارير",
+    d: "إعداد المخططات المعمارية والإنشائية أو التقرير المساحي الإلكتروني وفق كود البناء السعودي.",
+  },
+  {
+    n: "04",
+    t: "الرفع والاعتماد البلدي",
+    d: "تقديم المعاملة عبر منصة بلدي ومتابعة ملاحظات التدقيق الهندسي حتى صدور الرخصة وفاتورة السداد.",
+  },
+];
+
+const standards = [
+  {
+    n: "01",
+    t: "التوافق مع كود البناء السعودي SBC",
+    d: "إعداد وتدقيق المخططات الإنشائية والمعمارية وفق اشتراطات الكود المعتمد لتفادي الملاحظات البلدية أثناء المراجعة.",
+  },
+  {
+    n: "02",
+    t: "شفافية الأتعاب والرسوم",
+    d: "تحديد الأتعاب الهندسية بوضوح مسبق، مع الفصل بين أتعاب المكتب والرسوم البلدية الحكومية التي يسددها المالك عبر سداد.",
+  },
+  {
+    n: "03",
+    t: "التقدير الواقعي للمدد",
+    d: "لا نطلق وعوداً غير مسؤولة بالقبول الفوري أو بمدد إنجاز حكومية ثابتة خارج نطاق صلاحيات المكتب الهندسي؛ نلتزم بالدقة والمتابعة المهنية.",
+  },
+];
 
 function SectionHead({
   number,
   kicker,
   title,
   intro,
+  dark = false,
 }: {
   number: string;
   kicker: string;
   title: string;
   intro?: string;
+  dark?: boolean;
 }) {
   return (
-    <div className="max-w-3xl mb-10 text-right">
+    <div className={`max-w-3xl mb-12 text-right ${dark ? "on-dark" : ""}`}>
       <div className="doc-kicker">
         <span className="tnum font-display">{number}</span>
         <span>{kicker}</span>
       </div>
-      <h2 className="text-4xl sm:text-5xl font-extrabold text-ink-900 mt-4 leading-[1.25]">{title}</h2>
-      {intro && <p className="text-[15px] text-slate-600 leading-[1.9] mt-3">{intro}</p>}
+      <h2
+        className={`text-[clamp(2.4rem,5vw,3.9rem)] font-black mt-4 leading-[1.2] ${
+          dark ? "text-white" : "text-ink-900"
+        }`}
+      >
+        {title}
+      </h2>
+      {intro && (
+        <p className={`text-base leading-[1.95] mt-4 ${dark ? "text-slate-300" : "text-slate-600"}`}>
+          {intro}
+        </p>
+      )}
     </div>
   );
 }
@@ -117,7 +177,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqJsonLd) }}
       />
 
-      {/* ============ 1. HERO: full-bleed Riyadh photo, ink overlay ============ */}
+      {/* ============ 1. HERO: full-viewport photo, caption bar ============ */}
       <section className="relative overflow-hidden bg-ink-950 text-white">
         <div className="absolute inset-0">
           <Image
@@ -131,67 +191,58 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-ink-950/70" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-14">
-
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col min-h-[calc(100svh-4.7rem)]">
           {/* Document register line */}
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/20 pb-3 text-[13px] text-slate-300">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/20 py-3.5 text-[13px] text-slate-300">
             <span className="font-bold text-white">{officeConfig.brandName}</span>
             <span>المملكة العربية السعودية</span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 pt-10 items-center">
+          <div className="flex-1 flex flex-col justify-end pb-12 pt-16 max-w-4xl">
+            <Entrance delay={0.05}>
+              <p className="flex items-center gap-2.5 text-[13px] font-bold text-white">
+                <span className="w-2 h-2 bg-emerald-500 shrink-0" />
+                مكتب هندسي معتمد في جميع أنحاء المملكة العربية السعودية
+              </p>
+            </Entrance>
 
-            <div className="lg:col-span-7 text-right">
-              <Entrance delay={0.05}>
-                <p className="flex items-center gap-2.5 text-[13px] font-bold text-white">
-                  <span className="w-2 h-2 bg-emerald-500 shrink-0" />
-                  مكتب هندسي معتمد في جميع أنحاء المملكة العربية السعودية
-                </p>
+            <h1 className="text-[2.6rem] sm:text-6xl lg:text-[5.2rem] font-black text-white leading-[1.22] mt-6">
+              <Entrance delay={0.15} className="block">
+                <span className="block">من صك العقار إلى المخططات والرخصة،</span>
               </Entrance>
-
-              <h1 className="text-4xl sm:text-6xl lg:text-[4.4rem] font-black text-white leading-[1.25] mt-6">
-                <Entrance delay={0.15} className="block">
-                  <span className="block">من صك العقار إلى المخططات والرخصة،</span>
-                </Entrance>
-                <Entrance delay={0.3} className="block">
-                  <span className="block text-brass-300">بخطوات هندسية واضحة وموثوقة</span>
-                </Entrance>
-              </h1>
-
-              <Entrance delay={0.45}>
-                <p className="text-[15px] sm:text-lg text-slate-200 leading-[1.95] max-w-2xl mt-6">
-                  بإشراف المهندس الاستشاري <strong className="font-bold text-white">{officeConfig.engineerName}</strong>. إعداد وتدقيق المخططات الإنشائية والمعمارية، رخص الإنشاء والتسوير، الرفع المساحي والتقارير المعتمدة، وتصحيح أوضاع المباني وفق كود البناء السعودي ومنصة بلدي.
-                </p>
+              <Entrance delay={0.3} className="block">
+                <span className="block text-brass-300">بخطوات هندسية واضحة وموثوقة</span>
               </Entrance>
+            </h1>
 
-              <Entrance delay={0.58}>
-                <div className="pt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                  <a
-                    href="#property-finder"
-                    className="inline-flex items-center justify-center gap-2 px-8 py-4 text-sm font-bold bg-brass-500 text-ink-950 hover:bg-brass-400 transition-colors group"
-                  >
-                    <span>حدّد حالة عقارك الآن</span>
-                    <ArrowLeftIcon size={14} className="transition-transform group-hover:-translate-x-1" />
-                  </a>
+            <Entrance delay={0.45}>
+              <p className="text-base sm:text-lg text-slate-200 leading-[1.95] max-w-2xl mt-6">
+                بإشراف المهندس الاستشاري <strong className="font-bold text-white">{officeConfig.engineerName}</strong>. إعداد وتدقيق المخططات الإنشائية والمعمارية، رخص الإنشاء والتسوير، الرفع المساحي والتقارير المعتمدة، وتصحيح أوضاع المباني وفق كود البناء السعودي ومنصة بلدي.
+              </p>
+            </Entrance>
 
-                  <a
-                    href={buildWhatsAppLink()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm font-bold bg-white/10 text-white hover:bg-white/20 border border-white/30 backdrop-blur-sm transition-colors"
-                  >
-                    <WhatsAppIcon size={16} className="text-emerald-400" />
-                    <span>تواصل عبر واتساب</span>
-                  </a>
-                </div>
-              </Entrance>
+            <Entrance delay={0.58}>
+              <div className="pt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <a
+                  href="#property-finder"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 text-sm font-bold bg-brass-500 text-ink-950 hover:bg-brass-400 transition-colors group"
+                >
+                  <span>حدّد حالة عقارك الآن</span>
+                  <ArrowLeftIcon size={14} className="transition-transform group-hover:-translate-x-1" />
+                </a>
 
-              <Entrance delay={0.7}>
-                <div className="mt-9 pt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-slate-300 border-t border-white/20">
-                  <span className="font-bold text-slate-100 flex items-center gap-1.5">
-                    <PhoneIcon size={14} className="text-brass-400" />
-                    <span>الاتصال الهاتفي المباشر:</span>
-                  </span>
+                <a
+                  href={buildWhatsAppLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm font-bold bg-white/10 text-white hover:bg-white/20 border border-white/30 backdrop-blur-sm transition-colors"
+                >
+                  <WhatsAppIcon size={16} className="text-emerald-400" />
+                  <span>تواصل عبر واتساب</span>
+                </a>
+
+                <span className="inline-flex items-center gap-2 text-[13px] text-slate-300 sm:mr-2">
+                  <PhoneIcon size={14} className="text-brass-400" />
                   <a href={getPhoneLink(0)} className="text-white hover:text-brass-300 transition-colors tnum font-bold" dir="ltr">
                     {officeConfig.phone.display}
                   </a>
@@ -200,111 +251,111 @@ export default function HomePage() {
                       {officeConfig.secondaryPhone.display}
                     </a>
                   )}
-                </div>
-              </Entrance>
-            </div>
-
-            <Entrance delay={0.4} className="lg:col-span-5">
-              <div className="bg-paper text-slate-800 border-t-4 border-brass-500 shadow-2xl">
-                <NajdiBand tone="rgba(154,122,51,0.6)" className="opacity-80" />
-                <dl className="text-sm px-6 sm:px-7 py-5">
-                  <div className="flex items-baseline justify-between gap-4 border-b border-line py-3">
-                    <dt className="text-slate-500">المهندس المشرف</dt>
-                    <dd className="font-bold text-ink-900">{officeConfig.engineerName}، {officeConfig.engineerTitle}</dd>
-                  </div>
-                  <div className="flex items-baseline justify-between gap-4 border-b border-line py-3">
-                    <dt className="text-slate-500">الاعتماد الفني</dt>
-                    <dd className="font-bold text-ink-900">كود البناء السعودي SBC معتمد</dd>
-                  </div>
-                  <div className="flex items-baseline justify-between gap-4 py-3">
-                    <dt className="text-slate-500">منصات التقديم</dt>
-                    <dd className="font-bold text-ink-900">بلدي، ناجز، سلامة</dd>
-                  </div>
-                </dl>
-                <div className="grid grid-cols-3 gap-px bg-line border-t border-line">
-                  {[photos.drafting, photos.engineersPlans, photos.compoundAerial].map((p) => (
-                    <div key={p.src} className="relative h-20 sm:h-24 overflow-hidden">
-                      <Image src={p.src} alt={p.alt} fill sizes="20vw" className="object-cover" />
-                    </div>
-                  ))}
-                </div>
+                </span>
               </div>
             </Entrance>
-
           </div>
+
+          {/* Caption bar: the data sheet, as one ruled strip over the photo */}
+          <Entrance delay={0.7}>
+            <dl className="grid grid-cols-1 sm:grid-cols-3 border-t border-white/25 text-sm">
+              <div className="flex items-baseline justify-between sm:justify-start gap-3 py-4 sm:pl-6 border-b sm:border-b-0 border-white/15">
+                <dt className="text-slate-400 shrink-0">المهندس المشرف</dt>
+                <dd className="font-bold text-white">{officeConfig.engineerName}، {officeConfig.engineerTitle}</dd>
+              </div>
+              <div className="flex items-baseline justify-between sm:justify-start gap-3 py-4 sm:px-6 border-b sm:border-b-0 sm:border-r border-white/15">
+                <dt className="text-slate-400 shrink-0">الاعتماد الفني</dt>
+                <dd className="font-bold text-white">كود البناء السعودي SBC معتمد</dd>
+              </div>
+              <div className="flex items-baseline justify-between sm:justify-start gap-3 py-4 sm:px-6 sm:border-r border-white/15">
+                <dt className="text-slate-400 shrink-0">منصات التقديم</dt>
+                <dd className="font-bold text-white">بلدي، ناجز، سلامة</dd>
+              </div>
+            </dl>
+          </Entrance>
         </div>
+      </section>
 
-        {/* Stat band with animated counters */}
-        <div className="relative bg-ink-950/90 border-t border-white/10 overflow-hidden">
-          <div className="absolute inset-0 opacity-60">
-            <StarLattice className="w-full h-full" />
-          </div>
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-2 lg:grid-cols-4">
-              {stats.map((s, i) => (
-                <div
-                  key={i}
-                  className="py-8 px-4 sm:px-6 border-white/10 odd:border-l lg:border-l lg:last:border-l-0 text-right"
-                >
-                  <Counter
-                    value={s.value}
-                    className="tnum font-display block text-5xl sm:text-6xl font-black text-white leading-none"
-                  />
-                  <span className="block text-[13px] text-slate-300 mt-3 leading-relaxed">{s.label}</span>
-                </div>
-              ))}
-            </div>
+      {/* ============ 2. STAT BAND: manifesto + scale ============ */}
+      <section className="relative overflow-hidden bg-ink-950 text-white">
+        <div className="absolute inset-0">
+          <Image
+            src={photos.towersDark.src}
+            alt={photos.towersDark.alt}
+            fill
+            sizes="100vw"
+            className="object-cover opacity-25"
+          />
+          <div className="absolute inset-0 bg-ink-950/60" />
+        </div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+          <Reveal>
+            <p className="font-display text-2xl sm:text-4xl font-extrabold leading-[1.5] max-w-4xl">
+              إيضاح الواقع النظامي للمعاملة البلدية دون وعود غير واقعية أو تقديرات تخمينية
+            </p>
+          </Reveal>
+          <div className="grid grid-cols-2 lg:grid-cols-4 mt-12 border-t border-white/15">
+            {stats.map((s, i) => (
+              <div
+                key={i}
+                className="pt-8 px-4 sm:px-6 border-white/10 odd:border-l lg:border-l lg:last:border-l-0 text-right"
+              >
+                <Counter
+                  value={s.value}
+                  className="display-num block text-[clamp(3.4rem,7vw,5.8rem)] text-brass-400"
+                />
+                <span className="block text-[13px] text-slate-300 mt-3 leading-relaxed">{s.label}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ============ 2. CLAIMS REGISTER ============ */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="doc-kicker mb-2">
+      {/* ============ 3. CLAIMS LEDGER ============ */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div className="doc-kicker mb-8">
           <span className="tnum font-display">02</span>
           <span>سجل الخدمات</span>
         </div>
-        <Stagger className="grid grid-cols-1 md:grid-cols-2 gap-x-12" gap={0.07}>
-          {claimsRegister.map((item, i) => {
-            const Icon = item.icon;
-            return (
-              <Item key={i}>
-                <div className="flex items-center gap-3.5 border-b border-line py-4 text-right">
-                  <span className="tnum font-display text-sm font-bold text-slate-300 w-7 shrink-0">
-                    {(i + 1).toString().padStart(2, "0")}
-                  </span>
-                  <span className="w-9 h-9 border border-line bg-white flex items-center justify-center text-brass-700 shrink-0">
-                    <Icon size={16} />
-                  </span>
-                  <span className="text-[15px] font-semibold text-slate-700">{item.text}</span>
-                </div>
-              </Item>
-            );
-          })}
+        <Stagger className="grid grid-cols-1 md:grid-cols-2 gap-x-14" gap={0.07}>
+          {claimsRegister.map((text, i) => (
+            <Item key={i}>
+              <div className="flex items-start gap-5 border-b border-line py-6 text-right">
+                <span className="display-num text-4xl sm:text-5xl text-brass-600 shrink-0 w-16">
+                  {(i + 1).toString().padStart(2, "0")}
+                </span>
+                <span className="text-xl sm:text-2xl font-bold text-ink-900 leading-[1.55] pt-1.5">
+                  {text}
+                </span>
+              </div>
+            </Item>
+          ))}
         </Stagger>
       </section>
 
-      {/* ============ 3. SERVICE CAROUSEL ============ */}
+      {/* ============ 4. EXPANDING PANELS SHOWCASE ============ */}
       <section className="py-6 sm:py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <AutoServiceCarousel />
+          <CategoryShowcase />
         </Reveal>
       </section>
 
-      {/* ============ 4. PHOTO BREAK BAND + FIELD GALLERY ============ */}
-      <section className="mt-8">
-        <div className="relative h-[380px] sm:h-[460px] overflow-hidden bg-ink-950">
-          <Image
-            src={photos.siteFoundation.src}
-            alt={photos.siteFoundation.alt}
-            fill
-            sizes="100vw"
-            className="object-cover kenburns"
-          />
+      {/* ============ 5. PHOTO BREAK BAND + GALLERY + MASONRY WALL ============ */}
+      <section className="mt-10">
+        <div className="relative h-[400px] sm:h-[520px] overflow-hidden bg-ink-950">
+          <ParallaxLayer amount={48}>
+            <Image
+              src={photos.siteFoundation.src}
+              alt={photos.siteFoundation.alt}
+              fill
+              sizes="100vw"
+              className="object-cover"
+            />
+          </ParallaxLayer>
           <div className="absolute inset-0 bg-ink-950/45" />
-          <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-start justify-end pb-10">
+          <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-start justify-end pb-12 on-dark">
             <Reveal>
-              <span className="doc-kicker !text-brass-300 mb-3">
+              <span className="doc-kicker mb-3">
                 <span>سجل الخدمات</span>
               </span>
               <p className="font-display text-3xl sm:text-5xl font-black text-white leading-[1.35] max-w-3xl">
@@ -314,45 +365,75 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-14 relative z-10">
-          <Stagger className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" gap={0.1}>
-            {galleryItems.map(({ slug, photo }) => {
+        {/* Two large photographs, properly captioned */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+            {galleryLarge.map(({ slug, photo }, i) => {
               const svc = getServiceBySlug(slug);
               if (!svc) return null;
               return (
-                <Item key={slug}>
-                  <Link
-                    href={`/services/${slug}`}
-                    className="group block relative h-44 sm:h-52 overflow-hidden border border-ink-900 bg-ink-950 focus:outline-none"
-                  >
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      sizes="(max-width: 1024px) 50vw, 25vw"
-                      className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.08]"
-                    />
-                    <span className="absolute inset-x-0 bottom-0 bg-ink-950/85 backdrop-blur-[2px] text-white text-[12px] sm:text-[13px] font-bold px-3 py-2.5 flex items-center justify-between gap-2">
-                      <span className="leading-snug">{svc.title}</span>
-                      <ArrowLeftIcon size={13} className="text-brass-400 shrink-0 transition-transform group-hover:-translate-x-1" />
-                    </span>
-                  </Link>
-                </Item>
+                <Reveal key={slug} delay={i * 0.08}>
+                  <figure>
+                    <Link
+                      href={`/services/${slug}`}
+                      className="group block relative aspect-[3/2] overflow-hidden border border-ink-900 bg-ink-950 focus:outline-none"
+                    >
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
+                      />
+                      <span className="absolute inset-x-0 bottom-0 bg-ink-950/85 text-white text-[13px] font-bold px-4 py-3 flex items-center justify-between gap-2 translate-y-1 opacity-95 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                        <span className="leading-snug">{svc.title}</span>
+                        <ArrowLeftIcon size={14} className="text-brass-400 shrink-0 transition-transform group-hover:-translate-x-1" />
+                      </span>
+                    </Link>
+                    <figcaption className="flex items-baseline gap-3 border-b border-line pt-3 pb-2.5 text-[13px] text-slate-500">
+                      <span className="display-num text-brass-700 text-sm">
+                        {(i + 1).toString().padStart(2, "0")}
+                      </span>
+                      <span>{photo.alt}</span>
+                    </figcaption>
+                  </figure>
+                </Reveal>
               );
             })}
-          </Stagger>
+          </div>
+
+          {/* Masonry wall from the same graded set */}
+          <div className="columns-2 lg:columns-3 gap-4 sm:gap-5 mt-10 [column-fill:balance]">
+            {masonryWall.map((photo, i) => (
+              <Reveal key={photo.src} delay={(i % 3) * 0.06} className="mb-4 sm:mb-5 break-inside-avoid">
+                <figure className="group relative overflow-hidden border border-ink-900 bg-ink-950">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={800}
+                    height={i % 2 === 0 ? 1000 : 620}
+                    sizes="(max-width: 1024px) 50vw, 33vw"
+                    className="object-cover w-full transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
+                  />
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-ink-950/80 text-white text-[11px] sm:text-[12px] font-semibold px-3 py-2 leading-snug">
+                    {photo.alt}
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ============ 5. PROPERTY FINDER ============ */}
-      <section id="property-finder" className="py-12 sm:py-16 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      {/* ============ 6. PROPERTY FINDER ============ */}
+      <section id="property-finder" className="py-14 sm:py-20 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <Reveal>
           <PropertyFinder />
         </Reveal>
       </section>
 
-      {/* ============ 6. SERVICE INDEX ============ */}
-      <section id="services-index" className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* ============ 7. SERVICE INDEX ============ */}
+      <section className="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHead
             number="03"
@@ -364,8 +445,8 @@ export default function HomePage() {
         <EditorialServiceIndex />
       </section>
 
-      {/* ============ 7. OUTPUT SPECIMENS ============ */}
-      <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-line">
+      {/* ============ 8. OUTPUT SPECIMENS ============ */}
+      <section className="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-line">
         <Reveal>
           <SectionHead
             number="04"
@@ -379,150 +460,142 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      {/* ============ 8. DOCUMENT SPECIMENS ============ */}
-      <section className="py-12 sm:py-16 bg-paper-deep/60 border-t border-line">
+      {/* ============ 9. DOCUMENT SPECIMENS: printed matter on ink ============ */}
+      <section className="py-16 sm:py-24 bg-ink-950 border-t border-ink-900 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <SectionHead
-              number="05"
-              kicker="دليل الخدمات الهندسية والمساحية"
-              title="المستندات الأولية المطلوبة"
-            />
+            <div className="max-w-3xl mb-12 text-right on-dark">
+              <div className="doc-kicker">
+                <span className="tnum font-display">05</span>
+                <span>دليل الخدمات الهندسية والمساحية</span>
+              </div>
+              <h2 className="text-[clamp(2.4rem,5vw,3.9rem)] font-black mt-4 leading-[1.2] text-white">
+                المستندات الأولية المطلوبة
+              </h2>
+            </div>
           </Reveal>
 
-          <Stagger className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8" gap={0.12}>
+          <div className="grid grid-cols-1 md:flex md:items-start gap-8 md:gap-0">
             {documentSpecimens.map((slug, i) => {
               const svc = getServiceBySlug(slug);
               if (!svc) return null;
               return (
-                <Item key={slug} className={i === 1 ? "md:-rotate-[0.7deg]" : i === 2 ? "md:rotate-[0.7deg]" : ""}>
-                  <article className="bg-white border border-line-strong shadow-[0_18px_40px_-24px_rgba(10,17,32,0.45)] h-full flex flex-col transition-transform duration-500 hover:rotate-0 hover:-translate-y-1.5">
-                    <NajdiBand tone="rgba(154,122,51,0.55)" className="opacity-80" />
-                    <div className="p-6 flex flex-col flex-1">
+                <Reveal
+                  key={slug}
+                  delay={i * 0.08}
+                  className={`md:w-1/4 ${i > 0 ? "md:-mr-5" : ""}`}
+                >
+                  <article
+                    className={`bg-paper text-slate-800 aspect-[1/1.414] flex flex-col shadow-[0_35px_60px_-20px_rgba(0,0,0,0.75)] transition-transform duration-500 hover:-translate-y-2.5 hover:rotate-0 ${
+                      i % 2 === 0 ? "md:rotate-[1.1deg]" : "md:-rotate-[1.1deg]"
+                    }`}
+                  >
+                    <NajdiBand tone="rgba(154,122,51,0.6)" className="opacity-80 shrink-0" />
+                    <div className="p-5 sm:p-6 flex flex-col flex-1 min-h-0">
                       <span className="text-[11px] font-semibold text-brass-700 border border-line px-2 py-0.5 self-start">
                         {svc.categoryName}
                       </span>
-                      <h3 className="text-lg font-extrabold text-ink-900 mt-3 leading-snug">{svc.title}</h3>
-                      <div className="border-t border-line mt-4 pt-2 flex-1">
+                      <h3 className="font-display text-xl font-black text-ink-900 mt-3 leading-snug">
+                        {svc.title}
+                      </h3>
+                      <div className="border-t border-line mt-4 pt-1.5 flex-1 overflow-hidden">
                         {svc.preliminaryDocs.slice(0, 4).map((doc, idx) => (
-                          <div key={idx} className="flex items-start gap-2.5 py-2.5 border-b border-line text-[13px] text-slate-700">
-                            <span className="w-5 h-5 border border-line-strong bg-paper flex items-center justify-center shrink-0 mt-0.5">
-                              <CheckIcon size={12} className="text-brass-700" />
+                          <div key={idx} className="flex items-start gap-2.5 py-2 border-b border-line text-[12.5px] text-slate-700">
+                            <span className="w-5 h-5 border border-line-strong bg-white flex items-center justify-center shrink-0 mt-0.5">
+                              <CheckIcon size={11} className="text-brass-700" />
                             </span>
-                            <span className="leading-[1.85]">{doc}</span>
+                            <span className="leading-[1.8]">{doc}</span>
                           </div>
                         ))}
                       </div>
                       <Link
                         href={`/services/${slug}`}
-                        className="inline-flex items-center gap-1.5 mt-5 text-xs font-bold text-ink-900 hover:text-brass-700 transition-colors group"
+                        className="inline-flex items-center gap-1.5 mt-4 text-xs font-bold text-ink-900 hover:text-brass-700 transition-colors group"
                       >
                         <span>تفاصيل الخدمة</span>
                         <ArrowLeftIcon size={13} className="text-brass-600 transition-transform group-hover:-translate-x-0.5" />
                       </Link>
                     </div>
                   </article>
-                </Item>
+                </Reveal>
               );
             })}
-          </Stagger>
+          </div>
 
           <Reveal delay={0.1}>
-            <p className="text-[13px] text-slate-600 mt-8 bg-brass-50 border-r-2 border-brass-600 p-4 leading-[1.9] max-w-3xl">
-              <strong className="text-ink-900">ملاحظة استرشادية: </strong>
+            <p className="text-[13px] text-slate-300 mt-10 bg-white/[0.05] border-r-2 border-brass-500 p-4 leading-[1.9] max-w-3xl">
+              <strong className="text-white">ملاحظة استرشادية: </strong>
               المستندات المذكورة مبدئية، وقد تطلب الأمانة أو الجهة المنظمة مستندات إضافية بحسب موقع العقار ونوع المعاملة.
             </p>
           </Reveal>
         </div>
       </section>
 
-      {/* ============ 9. PROCESS ============ */}
-      <section id="process" className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <SectionHead
-            number="06"
-            kicker="آلية تنفيذ المعاملات"
-            title="مسار إنجاز المعاملة من الصك إلى الاعتماد"
-            intro="أربعة مراحل واضحة المعالم ومنظمة تفصّل دور العميل والمكتب الهندسي والجهة الرسمية."
+      {/* ============ 10. PROCESS: photo-backed journey ============ */}
+      <section id="process" className="relative overflow-hidden bg-ink-950 text-white">
+        <ParallaxLayer amount={36}>
+          <Image
+            src={photos.engineersPlans.src}
+            alt={photos.engineersPlans.alt}
+            fill
+            sizes="100vw"
+            className="object-cover opacity-30"
           />
-        </Reveal>
+        </ParallaxLayer>
+        <div className="absolute inset-0 bg-ink-950/55" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+          <Reveal>
+            <SectionHead
+              dark
+              number="06"
+              kicker="آلية تنفيذ المعاملات"
+              title="مسار إنجاز المعاملة من الصك إلى الاعتماد"
+              intro="أربعة مراحل واضحة المعالم ومنظمة تفصّل دور العميل والمكتب الهندسي والجهة الرسمية."
+            />
+          </Reveal>
 
-        <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 text-right" gap={0.14}>
-          {[
-            {
-              n: "01",
-              t: "دراسة الصك والموقع",
-              d: "مراجعة الصك الإلكتروني، مطابقة بيانات الأمانة، وتحديد نوع المعاملة والمسار الفني السليم.",
-            },
-            {
-              n: "02",
-              t: "المعاينة الميدانية والرفع",
-              d: "النزول الميداني بأجهزة الرصد والمساحة لرفع المناسيب والحدود، أو فحص المبنى القائم ومطابقته.",
-            },
-            {
-              n: "03",
-              t: "المخططات والتقارير",
-              d: "إعداد المخططات المعمارية والإنشائية أو التقرير المساحي الإلكتروني وفق كود البناء السعودي.",
-            },
-            {
-              n: "04",
-              t: "الرفع والاعتماد البلدي",
-              d: "تقديم المعاملة عبر منصة بلدي ومتابعة ملاحظات التدقيق الهندسي حتى صدور الرخصة وفاتورة السداد.",
-            },
-          ].map((phase) => (
-            <Item key={phase.n}>
-              <div className="border-t-2 border-ink-900 pt-4">
-                <span className="tnum font-display text-[2.6rem] font-black text-brass-600 block leading-none">{phase.n}</span>
-                <h3 className="text-base font-bold text-ink-900 mt-3">{phase.t}</h3>
-                <p className="text-[13px] text-slate-600 leading-[1.9] mt-1.5">{phase.d}</p>
-              </div>
-            </Item>
-          ))}
-        </Stagger>
+          <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 text-right" gap={0.14}>
+            {phases.map((phase) => (
+              <Item key={phase.n}>
+                <div className="border-t-2 border-brass-500 pt-5">
+                  <span className="display-num text-6xl sm:text-7xl text-brass-400 block">{phase.n}</span>
+                  <h3 className="text-lg font-bold text-white mt-4">{phase.t}</h3>
+                  <p className="text-sm text-slate-300 leading-[1.95] mt-2">{phase.d}</p>
+                </div>
+              </Item>
+            ))}
+          </Stagger>
+        </div>
       </section>
 
-      {/* ============ 10. PROFESSIONAL STANDARDS ============ */}
-      <section id="trust" className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-line">
-        <Reveal>
-          <SectionHead
-            number="07"
-            kicker="المعايير المهنية"
-            title="النزاهة الفنية والشفافية مع العميل"
-            intro="إيضاح الواقع النظامي للمعاملة البلدية دون وعود غير واقعية أو تقديرات تخمينية."
-          />
-        </Reveal>
+      {/* ============ 11. PROFESSIONAL STANDARDS: full-bleed ink ============ */}
+      <section id="trust" className="bg-ink-950 text-white border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+          <Reveal>
+            <SectionHead
+              dark
+              number="07"
+              kicker="المعايير المهنية"
+              title="النزاهة الفنية والشفافية مع العميل"
+            />
+          </Reveal>
 
-        <Stagger className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-8 text-right" gap={0.12}>
-          {[
-            {
-              n: "المعيار الأول",
-              t: "التوافق مع كود البناء السعودي SBC",
-              d: "إعداد وتدقيق المخططات الإنشائية والمعمارية وفق اشتراطات الكود المعتمد لتفادي الملاحظات البلدية أثناء المراجعة.",
-            },
-            {
-              n: "المعيار الثاني",
-              t: "شفافية الأتعاب والرسوم",
-              d: "تحديد الأتعاب الهندسية بوضوح مسبق، مع الفصل بين أتعاب المكتب والرسوم البلدية الحكومية التي يسددها المالك عبر سداد.",
-            },
-            {
-              n: "المعيار الثالث",
-              t: "التقدير الواقعي للمدد",
-              d: "لا نطلق وعوداً غير مسؤولة بالقبول الفوري أو بمدد إنجاز حكومية ثابتة خارج نطاق صلاحيات المكتب الهندسي؛ نلتزم بالدقة والمتابعة المهنية.",
-            },
-          ].map((item) => (
-            <Item key={item.n}>
-              <div className="border-t border-line-strong pt-4">
-                <span className="text-[13px] font-bold text-brass-700 block">{item.n}</span>
-                <h3 className="text-base font-bold text-ink-900 mt-2">{item.t}</h3>
-                <p className="text-[13px] text-slate-600 leading-[1.9] mt-1.5">{item.d}</p>
-              </div>
-            </Item>
-          ))}
-        </Stagger>
+          <Stagger className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-12 text-right" gap={0.12}>
+            {standards.map((item) => (
+              <Item key={item.n}>
+                <div className="border-t border-white/15 pt-6">
+                  <span className="display-num text-6xl text-brass-500/85 block">{item.n}</span>
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-white mt-5 leading-snug">{item.t}</h3>
+                  <p className="text-sm text-slate-400 leading-[1.95] mt-3">{item.d}</p>
+                </div>
+              </Item>
+            ))}
+          </Stagger>
+        </div>
       </section>
 
-      {/* ============ 11. FAQ ============ */}
-      <section id="faq" className="py-12 sm:py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-line">
+      {/* ============ 12. FAQ ============ */}
+      <section id="faq" className="py-14 sm:py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHead
             number="08"
@@ -533,8 +606,8 @@ export default function HomePage() {
         <FaqAccordion items={generalFaqs} />
       </section>
 
-      {/* ============ 12. INQUIRY FORM ============ */}
-      <section className="py-12 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-line">
+      {/* ============ 13. INQUIRY FORM ============ */}
+      <section className="py-14 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-line">
         <Reveal>
           <InquiryForm />
         </Reveal>

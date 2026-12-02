@@ -2,10 +2,17 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { getAllServices } from "@/data/servicesData";
 import { buildWhatsAppLink } from "@/config/officeConfig";
-import { ArrowLeftIcon, WhatsAppIcon, CheckIcon, ChevronDownIcon } from "@/components/Icons";
+import { serviceLeadPhoto, categoryPhoto } from "@/data/photos";
+import { ArrowLeftIcon, WhatsAppIcon, CheckIcon, PlusIcon, MinusIcon } from "@/components/Icons";
 
+/**
+ * The service index as an editorial image index: every row carries its
+ * photograph, a display-size title and its category. The list is the
+ * gallery. Rows still expand in place to the scope and documents dossier.
+ */
 export default function EditorialServiceIndex() {
   const services = getAllServices();
   const [expandedSlug, setExpandedSlug] = useState<string | null>(services[0].slug);
@@ -20,6 +27,7 @@ export default function EditorialServiceIndex() {
         const isExpanded = expandedSlug === service.slug;
         const numberStr = (idx + 1).toString().padStart(2, "0");
         const whatsappUrl = buildWhatsAppLink(service.whatsappMessage);
+        const photo = serviceLeadPhoto[service.slug] || categoryPhoto[service.category];
 
         return (
           <div
@@ -32,47 +40,52 @@ export default function EditorialServiceIndex() {
             <button
               type="button"
               onClick={() => toggle(service.slug)}
-              className="group w-full py-5 sm:py-6 px-1 sm:px-2 flex items-start sm:items-center justify-between gap-3 sm:gap-4 text-right focus:outline-none"
+              className="group w-full py-5 sm:py-7 px-1 sm:px-2 flex items-center gap-4 sm:gap-7 text-right focus:outline-none"
               aria-expanded={isExpanded}
             >
-              <div className="flex items-start sm:items-center gap-3 sm:gap-8 flex-1 min-w-0">
-                <span
-                  className={`tnum font-display text-xl sm:text-[1.9rem] font-extrabold shrink-0 w-8 sm:w-12 pt-0.5 sm:pt-0 transition-colors duration-300 ${
-                    isExpanded ? "text-brass-600" : "text-slate-300 group-hover:text-brass-500"
-                  }`}
-                >
-                  {numberStr}
-                </span>
+              <span
+                className={`display-num text-2xl sm:text-4xl shrink-0 w-10 sm:w-16 transition-colors duration-300 ${
+                  isExpanded ? "text-brass-600" : "text-slate-300 group-hover:text-brass-500"
+                }`}
+              >
+                {numberStr}
+              </span>
 
-                <div className="space-y-1.5 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                    <h3 className="text-base sm:text-2xl font-extrabold text-ink-900 leading-tight">
-                      {service.title}
-                    </h3>
-                    <span className="text-[10px] sm:text-[11px] font-semibold text-slate-500 border border-line px-2 py-0.5">
-                      {service.categoryName}
-                    </span>
-                  </div>
-                  <p className="text-[13px] sm:text-sm text-slate-500 line-clamp-1 max-w-2xl">
-                    {service.shortDescription}
-                  </p>
-                </div>
-              </div>
+              <span className="flex-1 min-w-0 space-y-2">
+                <span className="flex flex-wrap items-center gap-2 sm:gap-3">
+                  <span className="font-display text-[1.45rem] sm:text-[2.1rem] font-black text-ink-900 leading-[1.3]">
+                    {service.title}
+                  </span>
+                  <span className="text-[10px] sm:text-[11px] font-semibold text-slate-500 border border-line px-2 py-0.5">
+                    {service.categoryName}
+                  </span>
+                </span>
+                <span className="block text-[13px] sm:text-sm text-slate-500 line-clamp-2 sm:line-clamp-1 max-w-2xl leading-[1.85]">
+                  {service.shortDescription}
+                </span>
+              </span>
 
-              <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-                <span className="hidden md:inline-block text-xs font-semibold text-slate-400">
-                  {isExpanded ? "إغلاق التفاصيل" : "عرض التفاصيل"}
+              {photo && (
+                <span className="relative hidden min-[420px]:block w-24 h-[4.2rem] sm:w-44 sm:h-28 lg:w-60 lg:h-36 shrink-0 overflow-hidden bg-ink-950 border border-line-strong">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(max-width: 640px) 96px, (max-width: 1024px) 176px, 240px"
+                    className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.07]"
+                  />
                 </span>
-                <span
-                  className={`w-8 h-8 sm:w-10 sm:h-10 border flex items-center justify-center transition-all duration-300 ${
-                    isExpanded
-                      ? "rotate-180 bg-ink-900 text-brass-400 border-ink-900"
-                      : "bg-white border-line text-slate-600 group-hover:border-brass-500"
-                  }`}
-                >
-                  <ChevronDownIcon size={15} />
-                </span>
-              </div>
+              )}
+
+              <span
+                className={`w-9 h-9 sm:w-11 sm:h-11 border flex items-center justify-center shrink-0 transition-all duration-300 ${
+                  isExpanded
+                    ? "bg-ink-900 text-brass-400 border-ink-900"
+                    : "bg-white border-line text-slate-600 group-hover:border-brass-500"
+                }`}
+              >
+                {isExpanded ? <MinusIcon size={16} /> : <PlusIcon size={16} />}
+              </span>
             </button>
 
             {/* Expanded dossier */}
@@ -82,14 +95,14 @@ export default function EditorialServiceIndex() {
               }`}
             >
               <div className="overflow-hidden">
-                <div className="px-4 sm:px-6 pb-8 pt-4 grid grid-cols-1 lg:grid-cols-12 gap-8 border-t border-line">
+                <div className="px-4 sm:px-6 pb-8 pt-5 grid grid-cols-1 lg:grid-cols-12 gap-8 border-t border-line">
 
                   <div className="lg:col-span-7 space-y-4 text-right">
                     <div className="space-y-1.5">
                       <span className="text-[11px] font-bold text-brass-700 block">
                         نطاق الخدمة الهندسية
                       </span>
-                      <p className="text-sm text-slate-700 leading-[1.9]">
+                      <p className="text-sm text-slate-700 leading-[1.95]">
                         {service.problemIntro}
                       </p>
                     </div>
@@ -114,9 +127,9 @@ export default function EditorialServiceIndex() {
                       <span className="text-[11px] font-bold text-slate-400 block mb-1">المستندات الأولية المقترحة:</span>
                       <ul className="space-y-1.5 text-[13px] text-slate-600">
                         {service.preliminaryDocs.slice(0, 3).map((doc, dIdx) => (
-                          <li key={dIdx} className="flex items-center gap-2">
-                            <CheckIcon size={14} className="text-brass-600 shrink-0" />
-                            <span className="line-clamp-1">{doc}</span>
+                          <li key={dIdx} className="flex items-start gap-2">
+                            <CheckIcon size={14} className="text-brass-600 shrink-0 mt-1" />
+                            <span className="leading-relaxed">{doc}</span>
                           </li>
                         ))}
                       </ul>

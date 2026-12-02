@@ -107,6 +107,14 @@
   transform: translateY(-0.2em);
 }
 
+/* Kicker on ink backgrounds: lighter brass, quieter rule */
+.on-dark .doc-kicker {
+  color: var(--color-brass-300);
+}
+.on-dark .doc-kicker::after {
+  border-top-color: rgba(255, 255, 255, 0.18);
+}
+
 /* Double rule: the heavy document divider (thick line over hairline) */
 .rule-double {
   border-top: 3px solid var(--color-ink-900);

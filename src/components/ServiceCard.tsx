@@ -55,7 +55,7 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
             {service.officeScope.slice(0, 2).map((item, idx) => (
               <div key={idx} className="flex items-start gap-2">
                 <CheckIcon size={14} className="text-brass-600 shrink-0 mt-1" />
-                <span className="line-clamp-1">{item}</span>
+                <span className="leading-relaxed">{item}</span>
               </div>
             ))}
           </div>
