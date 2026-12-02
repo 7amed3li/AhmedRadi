@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { ParallaxImg } from "@/components/Parallax";
 import { getAllServices } from "@/data/servicesData";
 import { buildWhatsAppLink } from "@/config/officeConfig";
 import { serviceLeadPhoto, categoryPhoto } from "@/data/photos";
@@ -67,12 +67,12 @@ export default function EditorialServiceIndex() {
 
               {photo && (
                 <span className="relative hidden min-[420px]:block w-24 h-[4.2rem] sm:w-44 sm:h-28 lg:w-60 lg:h-36 shrink-0 overflow-hidden bg-ink-950 border border-line-strong">
-                  <Image
+                  <ParallaxImg
                     src={photo.src}
                     alt={photo.alt}
-                    fill
                     sizes="(max-width: 640px) 96px, (max-width: 1024px) 176px, 240px"
-                    className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.07]"
+                    className="absolute inset-0"
+                    imgClassName="transition-transform duration-[1200ms] ease-out group-hover:scale-[1.07]"
                   />
                 </span>
               )}

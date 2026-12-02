@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { ParallaxImg } from "@/components/Parallax";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { buildWhatsAppLink } from "@/config/officeConfig";
 import { photos, type SitePhoto } from "@/data/photos";
@@ -194,12 +194,12 @@ export default function CategoryShowcase() {
               transition={{ duration: reduce ? 0.15 : 0.8, ease: EASE }}
               onMouseEnter={() => setActive(i)}
             >
-              <Image
+              <ParallaxImg
                 src={card.photo.src}
                 alt={card.photo.alt}
-                fill
                 sizes={isActive ? "45vw" : "12vw"}
-                className={`object-cover transition-all duration-[1400ms] ease-out ${isActive ? "scale-100" : "scale-110 opacity-80"}`}
+                className="absolute inset-0"
+                imgClassName={`transition-all duration-[1400ms] ease-out ${isActive ? "scale-100" : "scale-110 opacity-80"}`}
               />
               <div className={`absolute inset-0 transition-colors duration-700 ${isActive ? "bg-ink-950/10" : "bg-ink-950/45"}`} />
 
@@ -258,12 +258,11 @@ export default function CategoryShowcase() {
               className="snap-center shrink-0 w-[86%] sm:w-[62%] bg-white border border-line-strong flex flex-col"
             >
               <div className="relative h-52 shrink-0 overflow-hidden bg-ink-950">
-                <Image
+                <ParallaxImg
                   src={card.photo.src}
                   alt={card.photo.alt}
-                  fill
                   sizes="86vw"
-                  className="object-cover"
+                  className="absolute inset-0"
                 />
                 <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 bg-paper px-2.5 py-1 text-[11px] font-bold text-ink-900">
                   <BadgeCheckIcon size={13} className="text-brass-700" />

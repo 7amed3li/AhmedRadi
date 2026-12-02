@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { ParallaxImg } from "@/components/Parallax";
 import { ServiceItem } from "@/data/servicesData";
 import { buildWhatsAppLink } from "@/config/officeConfig";
 import { categoryPhoto, serviceLeadPhoto } from "@/data/photos";
@@ -23,12 +23,12 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
           className="block relative aspect-[3/2] overflow-hidden bg-ink-950 focus:outline-none"
           aria-label={service.title}
         >
-          <Image
+          <ParallaxImg
             src={photo.src}
             alt={photo.alt}
-            fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.08]"
+            className="absolute inset-0"
+            imgClassName="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.08]"
           />
           <span className="absolute top-3 right-3 text-[11px] font-semibold text-ink-900 bg-paper/95 px-2 py-0.5">
             {service.categoryName}

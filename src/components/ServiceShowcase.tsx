@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { ParallaxImg } from "@/components/Parallax";
 import { photos, type SitePhoto } from "@/data/photos";
 import { buildWhatsAppLink } from "@/config/officeConfig";
 import { ArrowLeftIcon, WhatsAppIcon, CheckCircleIcon } from "@/components/Icons";
@@ -135,12 +135,12 @@ export default function ServiceShowcase() {
         <div className="lg:col-span-6 order-2 lg:order-1">
           <figure>
             <div className="relative border border-ink-900 overflow-hidden h-64 sm:h-80 group">
-              <Image
+              <ParallaxImg
                 src={activeTab.photo.src}
                 alt={activeTab.photo.alt}
-                fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"
+                className="absolute inset-0"
+                imgClassName="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"
               />
             </div>
             <figcaption className="flex items-baseline gap-3 border-b border-line pt-2.5 pb-2 text-[13px] text-slate-500">

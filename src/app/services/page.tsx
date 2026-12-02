@@ -5,7 +5,9 @@ import type { Metadata } from "next";
 import { serviceCategories, getAllServices } from "@/data/servicesData";
 import { officeConfig, buildWhatsAppLink, SITE_URL } from "@/config/officeConfig";
 import ServiceCard from "@/components/ServiceCard";
-import { Reveal } from "@/components/anim";
+import { Reveal, WordReveal } from "@/components/anim";
+import { ParallaxImg } from "@/components/Parallax";
+import LicenseComparison from "@/components/LicenseComparison";
 import { categoryPhoto, photos } from "@/data/photos";
 import { WhatsAppIcon } from "@/components/Icons";
 
@@ -88,7 +90,7 @@ export default function ServicesIndexPage() {
   };
 
   return (
-    <div className="bg-paper min-h-screen">
+    <div className="bg-paper paper-grain min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(listJsonLd) }}
@@ -150,7 +152,7 @@ export default function ServicesIndexPage() {
                 {(catIdx + 1).toString().padStart(2, "0")}
               </span>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.9rem] font-black text-white leading-[1.3] mt-3">
-                {cat.title}
+                <WordReveal text={cat.title} />
               </h2>
               <p className="text-sm sm:text-[15px] text-slate-200 leading-[1.95] mt-3 max-w-2xl">
                 {cat.description}
@@ -168,9 +170,7 @@ export default function ServicesIndexPage() {
                 <div className="relative overflow-hidden bg-ink-950 mb-8">
                   {catPhoto && (
                     <>
-                      <div className="absolute inset-0">
-                        <Image src={catPhoto.src} alt={catPhoto.alt} fill sizes="100vw" className="object-cover kenburns" />
-                      </div>
+                      <ParallaxImg src={catPhoto.src} alt={catPhoto.alt} sizes="100vw" className="absolute inset-0" />
                       <div className="absolute inset-0 bg-ink-950/68" />
                     </>
                   )}
@@ -185,7 +185,7 @@ export default function ServicesIndexPage() {
                   </div>
                   {catPhoto && (
                     <div className="relative lg:col-span-5 h-56 lg:h-auto overflow-hidden order-1 lg:order-2">
-                      <Image src={catPhoto.src} alt={catPhoto.alt} fill sizes="(max-width: 1024px) 100vw, 42vw" className="object-cover" />
+                      <ParallaxImg src={catPhoto.src} alt={catPhoto.alt} sizes="(max-width: 1024px) 100vw, 42vw" className="absolute inset-0" />
                     </div>
                   )}
                 </div>
@@ -204,6 +204,26 @@ export default function ServicesIndexPage() {
             </Reveal>
           );
         })}
+      </section>
+
+      {/* License comparison: the four license services side by side,
+          built only from their own data */}
+      <section id="license-comparison" className="py-14 sm:py-16 border-t border-line scroll-mt-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="max-w-3xl mb-10 text-right">
+              <div className="doc-kicker">
+                <span>جدول مقارنة</span>
+              </div>
+              <h2 className="text-[clamp(2rem,4.5vw,3.2rem)] font-black mt-4 leading-[1.25] text-ink-900">
+                <WordReveal text="مقارنة رخص البناء والإشغال" />
+              </h2>
+            </div>
+          </Reveal>
+          <Reveal>
+            <LicenseComparison />
+          </Reveal>
+        </div>
       </section>
 
       {/* Direct Contact Callout */}

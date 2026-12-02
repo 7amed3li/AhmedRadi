@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { getAllServices, getServiceBySlug } from "@/data/servicesData";
 import { buildWhatsAppLink } from "@/config/officeConfig";
@@ -34,6 +34,13 @@ export default function ChecklistGenerator() {
     const found = propertyCases.find((c) => c.id === id);
     if (found) pickService(found.slug);
   };
+
+  /* Arriving from the wizard's result view pre-selects its service. */
+  useEffect(() => {
+    const s = new URLSearchParams(window.location.search).get("service");
+    if (s && services.some((x) => x.slug === s)) pickService(s);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const whatsappText = useMemo(() => {
     const lines = docs.map((d, i) => `${checked[i] ? "✔" : "○"} ${d}`);
