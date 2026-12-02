@@ -41,13 +41,15 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
                 {item.question}
               </span>
               <span
-                className={`w-8 h-8 border flex items-center justify-center shrink-0 transition-all duration-300 ${
+                className={`w-8 h-8 border flex items-center justify-center shrink-0 transition-colors duration-300 ${
                   isOpen
-                    ? "rotate-45 bg-ink-900 text-brass-400 border-ink-900"
+                    ? "bg-ink-900 text-brass-400 border-ink-900"
                     : "bg-white text-slate-500 border-line"
                 }`}
               >
-                <PlusIcon size={16} />
+                <span className={`flex transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>
+                  <PlusIcon size={16} />
+                </span>
               </span>
             </button>
 

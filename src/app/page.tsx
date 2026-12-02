@@ -302,7 +302,7 @@ export default function HomePage() {
               >
                 <Counter
                   value={s.value}
-                  className="display-num block text-[clamp(3.4rem,7vw,5.8rem)] text-brass-400"
+                  className="display-num block whitespace-nowrap text-[clamp(3.1rem,6vw,5.1rem)] text-brass-400"
                 />
                 <span className="block text-[13px] text-slate-300 mt-3 leading-relaxed">{s.label}</span>
               </div>
