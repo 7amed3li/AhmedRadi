@@ -4,10 +4,10 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Amiri } from "next/font/google";
-import { officeConfig, buildWhatsAppLink, getPhoneLink } from "@/config/officeConfig";
+import { officeConfig, buildWhatsAppLink } from "@/config/officeConfig";
 import { getAllServices } from "@/data/servicesData";
 import { photos } from "@/data/photos";
-import { PhoneIcon, WhatsAppIcon, MapPinIcon, ClockIcon } from "@/components/Icons";
+import { WhatsAppIcon, MapPinIcon, ClockIcon } from "@/components/Icons";
 import { NajdiBand } from "@/components/Pattern";
 import { ParallaxImg } from "@/components/Parallax";
 import OfficeSeal from "@/components/OfficeSeal";
@@ -165,32 +165,19 @@ export default function Footer() {
             </h4>
 
             <div className="space-y-3">
-              <a href={getPhoneLink(0)} className="tap block group">
-                <span className="flex items-center gap-2 text-[12px] text-slate-400 mb-1">
-                  <PhoneIcon size={14} className="text-brass-400" />
-                  الاتصال الهاتفي المباشر
-                </span>
-                <span dir="ltr" className="display-num block text-[1.7rem] text-white group-hover:text-brass-300 transition-colors">
-                  {officeConfig.phone.display}
-                </span>
-              </a>
-
-              {officeConfig.secondaryPhone && (
-                <a href={getPhoneLink(1)} className="tap block group">
-                  <span dir="ltr" className="display-num block text-[1.7rem] text-white group-hover:text-brass-300 transition-colors">
-                    {officeConfig.secondaryPhone.display}
-                  </span>
-                </a>
-              )}
-
               <a
                 href={buildWhatsAppLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="tap flex items-center justify-center gap-2 py-3.5 px-4 text-[13px] font-bold bg-brass-500 text-ink-950 hover:bg-brass-400 transition-colors"
+                className="tap block group"
               >
-                <WhatsAppIcon size={16} />
-                <span>محادثة واتساب سريعة</span>
+                <span className="flex items-center gap-2 text-[12px] text-slate-400 mb-1">
+                  <WhatsAppIcon size={14} className="text-emerald-400" />
+                  تواصل واتساب
+                </span>
+                <span dir="ltr" className="display-num block text-[1.7rem] text-white group-hover:text-brass-300 transition-colors">
+                  {officeConfig.phone.display}
+                </span>
               </a>
 
               {officeConfig.location.city && (

@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { officeConfig, buildWhatsAppLink, getPhoneLink } from "@/config/officeConfig";
+import { officeConfig, buildWhatsAppLink } from "@/config/officeConfig";
 import EditorialServiceIndex from "@/components/EditorialServiceIndex";
 import ServiceShowcase from "@/components/ServiceShowcase";
 import PropertyFinder from "@/components/PropertyFinder";
@@ -24,7 +24,6 @@ import { photos } from "@/data/photos";
 import { getServiceBySlug } from "@/data/servicesData";
 import { generalFaqs } from "@/data/siteContent";
 import {
-  PhoneIcon,
   WhatsAppIcon,
   ArrowLeftIcon,
   CheckIcon,
@@ -249,17 +248,17 @@ export default function HomePage() {
                   <span>تواصل عبر واتساب</span>
                 </a>
 
-                <span className="inline-flex items-center gap-2 text-[13px] text-slate-300 sm:mr-2">
-                  <PhoneIcon size={14} className="text-brass-400" />
-                  <a href={getPhoneLink(0)} className="text-white hover:text-brass-300 transition-colors tnum font-bold" dir="ltr">
+                <a
+                  href={buildWhatsAppLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tap inline-flex items-center gap-2 text-[13px] text-slate-300 sm:mr-2"
+                >
+                  <WhatsAppIcon size={15} className="text-emerald-400" />
+                  <span className="text-white tnum font-bold" dir="ltr">
                     {officeConfig.phone.display}
-                  </a>
-                  {officeConfig.secondaryPhone && (
-                    <a href={getPhoneLink(1)} className="text-white hover:text-brass-300 transition-colors tnum font-bold" dir="ltr">
-                      {officeConfig.secondaryPhone.display}
-                    </a>
-                  )}
-                </span>
+                  </span>
+                </a>
               </div>
               <div className="pt-5">
                 <AvailabilityStatus dark />

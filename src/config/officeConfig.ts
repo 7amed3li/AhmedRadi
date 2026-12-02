@@ -24,14 +24,8 @@ export interface OfficeConfig {
     international: string;
     isConfirmed: boolean; // هل تم التحقق من استقبال المكالمات والرسائل؟
   };
-  secondaryPhone?: {
-    display: string;
-    raw: string;
-    international: string;
-    isConfirmed: boolean;
-  };
   whatsapp: {
-    number: string; // صيغة دولية بدون علامة + (مثال: 966563827520)
+    number: string; // صيغة دولية بدون علامة + (مثال: 966546059533)
     defaultMessage: string;
     isConfirmed: boolean;
   };
@@ -80,14 +74,9 @@ export const officeConfig: OfficeConfig = {
   // الاسم القانوني يترك فارغاً حتى تزويده
   legalOfficeName: "",
 
+  // رقم التواصل الوحيد للمكتب (واتساب فقط). أكد المهندس أحمد في
+  // 2026-12-03 أن الرقم السابق خارج الخدمة، فحُذف من الموقع بالكامل.
   phone: {
-    display: "056 382 7520",
-    raw: "0563827520",
-    international: "+966563827520",
-    isConfirmed: true, // مبدئي بحسب البطاقة الواردة
-  },
-
-  secondaryPhone: {
     display: "054 605 9533",
     raw: "0546059533",
     international: "+966546059533",
@@ -95,7 +84,7 @@ export const officeConfig: OfficeConfig = {
   },
 
   whatsapp: {
-    number: "966563827520",
+    number: "966546059533",
     defaultMessage: "السلام عليكم، أود الاستفسار عن الخدمات الهندسية والمساحية في مكتبكم الموقر.",
     isConfirmed: true,
   },
@@ -120,7 +109,7 @@ export const officeConfig: OfficeConfig = {
   workingHours: {
     days: "السبت - الخميس",
     hours: "9:00 ص - 9:00 م",
-    responseEstimate: "يتم الرد على استفسارات واتساب والاتصال خلال ساعات العمل",
+    responseEstimate: "يتم الرد على رسائل واتساب خلال ساعات العمل",
     showHoursOnSite: true,
   },
 
@@ -141,15 +130,5 @@ export function buildWhatsAppLink(customMessage?: string): string {
   const base = `https://wa.me/${officeConfig.whatsapp.number}`;
   const message = customMessage || officeConfig.whatsapp.defaultMessage;
   return `${base}?text=${encodeURIComponent(message)}`;
-}
-
-/**
- * دالة مساعدة لبناء رابط الاتصال المباشر
- */
-export function getPhoneLink(phoneIndex: number = 0): string {
-  if (phoneIndex === 1 && officeConfig.secondaryPhone) {
-    return `tel:${officeConfig.secondaryPhone.international}`;
-  }
-  return `tel:${officeConfig.phone.international}`;
 }
 

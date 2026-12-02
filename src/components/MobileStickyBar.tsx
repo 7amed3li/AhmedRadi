@@ -1,9 +1,15 @@
 "use client";
 
 import React from "react";
-import { officeConfig, buildWhatsAppLink, getPhoneLink } from "@/config/officeConfig";
-import { PhoneIcon, WhatsAppIcon } from "@/components/Icons";
+import Link from "next/link";
+import { buildWhatsAppLink } from "@/config/officeConfig";
+import { WhatsAppIcon, FileTextIcon } from "@/components/Icons";
 
+/**
+ * Mobile quick-contact bar. The office number is WhatsApp only, so the
+ * bar carries exactly two actions: the WhatsApp conversation (primary)
+ * and the inquiry form (secondary). No tap-to-call anywhere on the site.
+ */
 export default function MobileStickyBar() {
   return (
     <aside
@@ -15,19 +21,19 @@ export default function MobileStickyBar() {
           href={buildWhatsAppLink()}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 py-3 px-3 bg-paper text-ink-950 font-bold text-xs focus:outline-none"
+          className="tap flex items-center justify-center gap-2 py-3 px-3 bg-paper text-ink-950 font-bold text-xs focus:outline-none"
         >
           <WhatsAppIcon size={18} className="shrink-0 text-emerald-700" />
           <span>محادثة واتساب</span>
         </a>
 
-        <a
-          href={getPhoneLink()}
-          className="flex items-center justify-center gap-2 py-3 px-3 bg-white/[0.06] text-white border border-white/25 font-bold text-xs focus:outline-none"
+        <Link
+          href="/#contact-form"
+          className="tap flex items-center justify-center gap-2 py-3 px-3 bg-white/[0.06] text-white border border-white/25 font-bold text-xs focus:outline-none"
         >
-          <PhoneIcon size={16} className="text-brass-400 shrink-0" />
-          <span>اتصال هاتفي</span>
-        </a>
+          <FileTextIcon size={16} className="text-brass-400 shrink-0" />
+          <span>طلب استشارة</span>
+        </Link>
       </div>
     </aside>
   );

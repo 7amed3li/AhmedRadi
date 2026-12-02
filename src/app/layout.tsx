@@ -152,10 +152,7 @@ export default function RootLayout({
         "url": baseUrl,
         "logo": `${baseUrl}/logo-clean.webp`,
         "image": `${baseUrl}/logo-clean.webp`,
-        "telephone": [
-          officeConfig.phone.international,
-          officeConfig.secondaryPhone?.international || ""
-        ].filter(Boolean),
+        "telephone": officeConfig.phone.international,
         "priceRange": "$$",
         "address": {
           "@type": "PostalAddress",
