@@ -9,9 +9,7 @@ interface VisualProps {
  */
 export function BuildingLicenseVisual({ className = "w-full h-44" }: VisualProps) {
   return (
-    <div className={`relative bg-ink-950 rounded-3xl overflow-hidden p-4 flex items-center justify-center border border-ink-800 shadow-lift ${className}`}>
-      {/* Blueprint background grid */}
-      <div className="absolute inset-0 blueprint-grid-dark opacity-40 pointer-events-none" />
+    <div className={`relative overflow-hidden flex items-center justify-center ${className}`}>
       
       <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full relative z-10">
         {/* Ground level */}
@@ -60,8 +58,7 @@ export function BuildingLicenseVisual({ className = "w-full h-44" }: VisualProps
  */
 export function SurveyingVisual({ className = "w-full h-44" }: VisualProps) {
   return (
-    <div className={`relative bg-ink-950 rounded-3xl overflow-hidden p-4 flex items-center justify-center border border-ink-800 shadow-lift ${className}`}>
-      <div className="absolute inset-0 blueprint-grid-dark opacity-40 pointer-events-none" />
+    <div className={`relative overflow-hidden flex items-center justify-center ${className}`}>
       
       <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full relative z-10">
         {/* Topographic Contour Lines (خطوط الكنتور) */}
@@ -107,8 +104,7 @@ export function SurveyingVisual({ className = "w-full h-44" }: VisualProps) {
  */
 export function FencingVisual({ className = "w-full h-44" }: VisualProps) {
   return (
-    <div className={`relative bg-ink-950 rounded-3xl overflow-hidden p-4 flex items-center justify-center border border-ink-800 shadow-lift ${className}`}>
-      <div className="absolute inset-0 blueprint-grid-dark opacity-40 pointer-events-none" />
+    <div className={`relative overflow-hidden flex items-center justify-center ${className}`}>
       
       <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full relative z-10">
         {/* Street line (الشارع التجاري/الرئيسي) */}
@@ -150,8 +146,7 @@ export function FencingVisual({ className = "w-full h-44" }: VisualProps) {
  */
 export function OccupancyVisual({ className = "w-full h-44" }: VisualProps) {
   return (
-    <div className={`relative bg-ink-950 rounded-3xl overflow-hidden p-4 flex items-center justify-center border border-ink-800 shadow-lift ${className}`}>
-      <div className="absolute inset-0 blueprint-grid-dark opacity-40 pointer-events-none" />
+    <div className={`relative overflow-hidden flex items-center justify-center ${className}`}>
       
       <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full relative z-10">
         {/* Completed Building silhouette */}
@@ -199,8 +194,7 @@ export function OccupancyVisual({ className = "w-full h-44" }: VisualProps) {
  */
 export function DeedUpdateVisual({ className = "w-full h-44" }: VisualProps) {
   return (
-    <div className={`relative bg-ink-950 rounded-3xl overflow-hidden p-4 flex items-center justify-center border border-ink-800 shadow-lift ${className}`}>
-      <div className="absolute inset-0 blueprint-grid-dark opacity-40 pointer-events-none" />
+    <div className={`relative overflow-hidden flex items-center justify-center ${className}`}>
       
       <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full relative z-10">
         {/* Old Paper Deed representation */}
@@ -244,8 +238,7 @@ export function DeedUpdateVisual({ className = "w-full h-44" }: VisualProps) {
  */
 export function CivilDefenseVisual({ className = "w-full h-44" }: VisualProps) {
   return (
-    <div className={`relative bg-ink-950 rounded-3xl overflow-hidden p-4 flex items-center justify-center border border-ink-800 shadow-lift ${className}`}>
-      <div className="absolute inset-0 blueprint-grid-dark opacity-40 pointer-events-none" />
+    <div className={`relative overflow-hidden flex items-center justify-center ${className}`}>
       
       <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full relative z-10">
         {/* Commercial Building Floor Plan */}

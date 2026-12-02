@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cairo, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Cairo, Readex_Pro } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -8,15 +8,13 @@ import { officeConfig, SITE_URL } from "@/config/officeConfig";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
   variable: "--font-cairo",
   display: "swap",
 });
 
-const plex = IBM_Plex_Sans_Arabic({
+const readex = Readex_Pro({
   subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-plex",
+  variable: "--font-readex",
   display: "swap",
 });
 
@@ -201,7 +199,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="ar" dir="rtl" className={`scroll-smooth ${cairo.variable} ${plex.variable}`}>
+    <html lang="ar" dir="rtl" className={`scroll-smooth ${cairo.variable} ${readex.variable}`}>
       <head>
         <script
           type="application/ld+json"
