@@ -46,7 +46,7 @@ const cards: ShowcaseCard[] = [
     description: "رفع إحداثيات ومناسيب الأرض بأحدث أجهزة RTK ومحطات الرصد وتوثيق الحدود بدقة متناهية بالمليمتر.",
     firstStep: "صك إلكتروني وتفويض المكتب الهندسي عبر منصة بلدي.",
     slug: "cadastral-report",
-    badge: "دقة RTK ±٢mm",
+    badge: "دقة RTK ±٢ مم",
     photo: photos.compoundAerial,
   },
   {
