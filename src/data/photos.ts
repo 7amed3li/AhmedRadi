@@ -36,7 +36,7 @@ export const photos = {
   },
   hamedPortrait: {
     src: "/images/hamed-mohamed.webp",
-    alt: "حامد محمد، مبرمج ومصمم هذا الموقع، في حفل تخرجه في هندسة الحاسوب",
+    alt: "حامد محمد، مبرمج ومصمم مواقع وأنظمة ويب",
   },
   towersDark: {
     src: "/images/towers-dark.webp",
