@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Amiri } from "next/font/google";
 import { officeConfig, buildWhatsAppLink } from "@/config/officeConfig";
 import { getAllServices } from "@/data/servicesData";
 import { photos } from "@/data/photos";
@@ -13,14 +12,10 @@ import { ParallaxImg } from "@/components/Parallax";
 import OfficeSeal from "@/components/OfficeSeal";
 import AvailabilityStatus from "@/components/AvailabilityStatus";
 
-/* Signature hand: Amiri (Arabic subset, one weight, ~106 KB woff2,
-   loaded once for this component) so the engineer's name above the
-   wordmark reads as a person signing his own letterhead. */
-const amiri = Amiri({
-  subsets: ["arabic"],
-  weight: "400",
-  display: "swap",
-});
+/* The signature above the wordmark is set in Aref Ruqaa (the
+   --font-ruqaa face loaded in the root layout) so the engineer's
+   name reads as a hand signing his own letterhead. Ruqaa appears
+   nowhere else except the margin notes. */
 
 const footerLinkClass =
   "tap text-slate-400 transition-colors hover:text-white link-draw";
@@ -65,8 +60,7 @@ export default function Footer() {
           <div>
             <p
               aria-hidden="true"
-              className="text-brass-300 text-4xl sm:text-5xl leading-none -rotate-2 origin-bottom-right mb-4 select-none"
-              style={{ fontFamily: amiri.style.fontFamily }}
+              className="font-hand text-brass-300 text-5xl sm:text-6xl leading-none -rotate-2 origin-bottom-right mb-4 select-none"
             >
               {officeConfig.engineerName}
             </p>

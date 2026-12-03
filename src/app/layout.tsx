@@ -1,20 +1,37 @@
 import type { Metadata, Viewport } from "next";
-import { Cairo, Readex_Pro } from "next/font/google";
+import {
+  Noto_Naskh_Arabic,
+  IBM_Plex_Sans_Arabic,
+  Aref_Ruqaa,
+} from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import { officeConfig, SITE_URL } from "@/config/officeConfig";
 
-const cairo = Cairo({
-  subsets: ["arabic", "latin"],
-  variable: "--font-cairo",
+/* Type system (pairing C, chosen from rendered specimens):
+   Noto Naskh Arabic variable (400–700) carries display and body;
+   IBM Plex Sans Arabic carries data: kickers, caption bars, tables,
+   tabular numerals; Aref Ruqaa is handwriting only (signature and
+   margin notes). */
+const naskh = Noto_Naskh_Arabic({
+  subsets: ["arabic"],
+  variable: "--font-naskh",
   display: "swap",
 });
 
-const readex = Readex_Pro({
-  subsets: ["arabic", "latin"],
-  variable: "--font-readex",
+const plex = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "600", "700"],
+  variable: "--font-plex",
+  display: "swap",
+});
+
+const ruqaa = Aref_Ruqaa({
+  subsets: ["arabic"],
+  weight: ["400", "700"],
+  variable: "--font-ruqaa",
   display: "swap",
 });
 
@@ -196,7 +213,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="ar" dir="rtl" className={`scroll-smooth ${cairo.variable} ${readex.variable}`}>
+    <html lang="ar" dir="rtl" className={`scroll-smooth ${naskh.variable} ${plex.variable} ${ruqaa.variable}`}>
       <head>
         <script
           type="application/ld+json"

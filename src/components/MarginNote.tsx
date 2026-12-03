@@ -12,10 +12,12 @@ export default function MarginNote({ text }: { text: string }) {
   return (
     <Reveal>
       <aside className="relative bg-brass-50 border border-brass-600/35 p-4 sm:p-5 lg:-rotate-[1.3deg] shadow-[0_14px_28px_-18px_rgba(125,95,39,0.55)]">
-        <span className="text-[11px] font-black tracking-wide text-brass-700 block mb-1.5">
+        <span className="font-data text-[11px] font-bold tracking-wide text-brass-700 block mb-1.5">
           ملحوظة
         </span>
-        <p className="text-[13px] text-slate-700 leading-[1.95]">{text}</p>
+        {/* The note itself is handwriting: Aref Ruqaa, run larger than
+            print because Ruqaa letterforms read small. */}
+        <p className="font-hand text-[1.22rem] text-slate-700 leading-[1.9]">{text}</p>
         <svg
           viewBox="0 0 240 12"
           preserveAspectRatio="none"

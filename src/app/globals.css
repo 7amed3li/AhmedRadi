@@ -1,11 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  /* Typography: Cairo (display) + Readex Pro (text), both variable */
-  --font-sans: var(--font-readex), "Readex Pro", -apple-system,
-    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-cairo), "Cairo", "Readex Pro",
-    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Typography: Noto Naskh Arabic (display + body), IBM Plex Sans
+     Arabic (data: labels, tables, numerals), Aref Ruqaa (handwriting
+     accents only: signature, margin notes) */
+  --font-sans: var(--font-naskh), "Noto Naskh Arabic", Georgia,
+    "Times New Roman", serif;
+  --font-display: var(--font-naskh), "Noto Naskh Arabic", Georgia,
+    "Times New Roman", serif;
+  --font-data: var(--font-plex), "IBM Plex Sans Arabic", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-hand: var(--font-ruqaa), "Aref Ruqaa", "Noto Naskh Arabic", serif;
 
   /* Ink: deep architectural navy, the document ink */
   --color-ink-950: #060a13;
@@ -55,7 +60,9 @@
 
   body {
     font-family: var(--font-sans);
-    font-size: 1.125rem;
+    /* Naskh reads one size smaller than a sans at the same px, so the
+       base text runs at 19px with a tall Arabic line-height. */
+    font-size: 1.1875rem;
     line-height: 1.9;
     background-color: var(--color-paper);
     color: #232a35;
@@ -71,7 +78,8 @@
   h4 {
     font-family: var(--font-display);
     letter-spacing: 0;
-    line-height: 1.35;
+    /* Naskh letterforms are tall; headings need the extra air. */
+    line-height: 1.45;
   }
 
   ::selection {
@@ -85,8 +93,10 @@
   }
 }
 
-/* Tabular figures for stats, tables and document data */
+/* Tabular figures for stats, tables and document data.
+   All numerals render in Plex, the data face, never in Naskh. */
 .tnum {
+  font-family: var(--font-data);
   font-variant-numeric: tabular-nums lining-nums;
 }
 
@@ -96,6 +106,7 @@
   display: flex;
   align-items: baseline;
   gap: 0.75rem;
+  font-family: var(--font-data);
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--color-brass-700);
@@ -161,11 +172,12 @@
 }
 
 /* Display numerals: stats, section numbers, ledger figures.
-   Cairo's heaviest weight, tabular, set large against quiet text. */
+   Plex at its heaviest real weight, tabular, set large against
+   quiet Naskh text. */
 .display-num {
-  font-family: var(--font-display);
+  font-family: var(--font-data);
   font-variant-numeric: tabular-nums lining-nums;
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1;
 }
 
@@ -243,7 +255,7 @@ html {
 .initial-cap {
   float: right;
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 700;
   color: currentColor;
   border: 1.5px solid var(--color-brass-600);
   background: var(--color-paper);

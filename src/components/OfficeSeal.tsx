@@ -39,7 +39,7 @@ export default function OfficeSeal({
         fontWeight="700"
         fill="currentColor"
         letterSpacing="0.5"
-        style={{ fontFamily: "var(--font-cairo), sans-serif" }}
+        style={{ fontFamily: "var(--font-plex), sans-serif" }}
       >
         <textPath href={`#${pathId}`} startOffset="2%">
           أحمد راضي للاستشارات الهندسية والمساحية
@@ -53,9 +53,9 @@ export default function OfficeSeal({
         y="98"
         textAnchor="middle"
         fontSize="33"
-        fontWeight="900"
+        fontWeight="700"
         fill="currentColor"
-        style={{ fontFamily: "var(--font-cairo), sans-serif", letterSpacing: "1px" }}
+        style={{ fontFamily: "var(--font-plex), sans-serif", letterSpacing: "1px" }}
       >
         SBC
       </text>
@@ -67,7 +67,7 @@ export default function OfficeSeal({
         fontSize="13.5"
         fontWeight="700"
         fill="currentColor"
-        style={{ fontFamily: "var(--font-cairo), sans-serif" }}
+        style={{ fontFamily: "var(--font-plex), sans-serif" }}
       >
         كود البناء السعودي
       </text>
