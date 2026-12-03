@@ -132,13 +132,13 @@ function SectionHead({
   dropCap?: boolean;
 }) {
   return (
-    <div className={`max-w-3xl mb-12 text-right ${dark ? "on-dark" : ""}`}>
+    <div className={`max-w-3xl mb-9 sm:mb-11 text-right ${dark ? "on-dark" : ""}`}>
       <div className="doc-kicker">
         <span className="tnum font-display">{number}</span>
         <span>{kicker}</span>
       </div>
       <h2
-        className={`text-[clamp(2.4rem,5vw,3.9rem)] font-black mt-4 leading-[1.2] ${
+        className={`text-[clamp(2.4rem,5vw,3.9rem)] font-black mt-4 leading-[1.32] ${
           dark ? "text-white" : "text-ink-900"
         }`}
       >
@@ -148,10 +148,10 @@ function SectionHead({
         (dropCap ? (
           <DropCapText
             text={intro}
-            className={`text-base leading-[1.95] mt-4 ${dark ? "text-slate-300" : "text-slate-600"}`}
+            className={`text-lg leading-[1.95] mt-4 ${dark ? "text-slate-300" : "text-slate-600"}`}
           />
         ) : (
-          <p className={`text-base leading-[1.95] mt-4 ${dark ? "text-slate-300" : "text-slate-600"}`}>
+          <p className={`text-lg leading-[1.95] mt-4 ${dark ? "text-slate-300" : "text-slate-600"}`}>
             {intro}
           </p>
         ))}
@@ -198,22 +198,16 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-ink-950/70" />
         <HeroCurtain />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col min-h-[calc(100svh-4.7rem)]">
-          {/* Document register line */}
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/20 py-3.5 text-[13px] text-slate-300">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:min-h-[calc(100svh-4.7rem)]">
+          {/* Document register line: the office name and its certified
+              standing in one row, stated once. */}
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-white/20 py-3 text-[13px] text-slate-300">
             <span className="font-bold text-white">{officeConfig.brandName}</span>
-            <span>المملكة العربية السعودية</span>
+            <span>مكتب هندسي معتمد في جميع أنحاء المملكة العربية السعودية</span>
           </div>
 
-          <div className="flex-1 flex flex-col justify-end pb-12 pt-16 max-w-4xl">
-            <Entrance delay={0.3}>
-              <p className="flex items-center gap-2.5 text-[13px] font-bold text-white">
-                <span className="w-2 h-2 bg-white shrink-0" />
-                مكتب هندسي معتمد في جميع أنحاء المملكة العربية السعودية
-              </p>
-            </Entrance>
-
-            <h1 className="text-[2.6rem] sm:text-6xl lg:text-[5.2rem] font-black text-white leading-[1.22] mt-6">
+          <div className="flex-1 flex flex-col justify-end pb-8 pt-10 sm:pb-12 sm:pt-14 max-w-4xl">
+            <h1 className="text-[2.75rem] sm:text-6xl lg:text-[5.4rem] font-black text-white leading-[1.3]">
               <Entrance delay={0.45} className="block">
                 <span className="block">من صك العقار إلى المخططات والرخصة،</span>
               </Entrance>
@@ -223,7 +217,7 @@ export default function HomePage() {
             </h1>
 
             <Entrance delay={0.75}>
-              <p className="text-base sm:text-lg text-slate-200 leading-[1.95] max-w-2xl mt-6">
+              <p className="text-lg text-slate-200 leading-[1.95] max-w-2xl mt-6">
                 بإشراف المهندس الاستشاري <strong className="font-bold">{officeConfig.engineerName}</strong>. إعداد وتدقيق المخططات الإنشائية والمعمارية، رخص الإنشاء والتسوير، الرفع المساحي والتقارير المعتمدة، وتصحيح أوضاع المباني وفق كود البناء السعودي ومنصة بلدي.
               </p>
             </Entrance>
@@ -232,7 +226,7 @@ export default function HomePage() {
               <div className="pt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <a
                   href="#property-finder"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-4 text-sm font-bold bg-brass-500 text-ink-950 hover:bg-brass-400 transition-colors group"
+                  className="font-data inline-flex items-center justify-center gap-2 px-8 py-4 text-sm font-bold bg-brass-500 text-ink-950 hover:bg-brass-400 transition-colors group"
                 >
                   <span>حدّد حالة عقارك الآن</span>
                   <ArrowLeftIcon size={14} className="transition-transform group-hover:-translate-x-1" />
@@ -242,7 +236,7 @@ export default function HomePage() {
                   href={buildWhatsAppLink()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm font-bold bg-white/10 text-white hover:bg-white/20 border border-white/30 backdrop-blur-sm transition-colors"
+                  className="font-data inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm font-bold bg-white/10 text-white hover:bg-white/20 border border-white/30 backdrop-blur-sm transition-colors"
                 >
                   <WhatsAppIcon size={16} />
                   <span>تواصل عبر واتساب</span>
@@ -257,17 +251,17 @@ export default function HomePage() {
 
           {/* Caption bar: the data sheet, as one ruled strip over the photo */}
           <Entrance delay={1.0}>
-            <dl className="grid grid-cols-1 sm:grid-cols-3 border-t border-white/25 text-sm">
-              <div className="flex items-baseline justify-between sm:justify-start gap-3 py-4 sm:pl-6 border-b sm:border-b-0 border-white/15">
-                <dt className="text-slate-400 shrink-0">المهندس المشرف</dt>
+            <dl className="font-data grid grid-cols-1 sm:grid-cols-3 border-t border-white/25 text-sm">
+              <div className="flex items-baseline justify-between sm:justify-start gap-3 py-3 sm:py-4 sm:pl-6 border-b sm:border-b-0 border-white/15">
+                <dt className="font-semibold text-slate-400 shrink-0">المهندس المشرف</dt>
                 <dd className="font-bold text-white">{officeConfig.engineerName}، {officeConfig.engineerTitle}</dd>
               </div>
-              <div className="flex items-baseline justify-between sm:justify-start gap-3 py-4 sm:px-6 border-b sm:border-b-0 sm:border-r border-white/15">
-                <dt className="text-slate-400 shrink-0">الاعتماد الفني</dt>
+              <div className="flex items-baseline justify-between sm:justify-start gap-3 py-3 sm:py-4 sm:px-6 border-b sm:border-b-0 sm:border-r border-white/15">
+                <dt className="font-semibold text-slate-400 shrink-0">الاعتماد الفني</dt>
                 <dd className="font-bold text-white">كود البناء السعودي SBC معتمد</dd>
               </div>
-              <div className="flex items-baseline justify-between sm:justify-start gap-3 py-4 sm:px-6 sm:border-r border-white/15">
-                <dt className="text-slate-400 shrink-0">منصات التقديم</dt>
+              <div className="flex items-baseline justify-between sm:justify-start gap-3 py-3 sm:py-4 sm:px-6 sm:border-r border-white/15">
+                <dt className="font-semibold text-slate-400 shrink-0">منصات التقديم</dt>
                 <dd className="font-bold text-white">بلدي، ناجز، سلامة</dd>
               </div>
             </dl>
@@ -285,17 +279,17 @@ export default function HomePage() {
           imgClassName="opacity-25"
         />
         <div className="absolute inset-0 bg-ink-950/60" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <Reveal>
-            <p className="font-display text-2xl sm:text-4xl font-extrabold leading-[1.5] max-w-4xl">
+            <p className="font-display text-2xl sm:text-4xl font-extrabold leading-[1.55] max-w-4xl">
               إيضاح الواقع النظامي للمعاملة البلدية دون وعود غير واقعية أو تقديرات تخمينية
             </p>
           </Reveal>
-          <div className="grid grid-cols-2 lg:grid-cols-4 mt-12 border-t border-white/15">
+          <div className="grid grid-cols-2 lg:grid-cols-4 mt-9 border-t border-white/15">
             {stats.map((s, i) => (
               <div
                 key={i}
-                className="pt-8 px-4 sm:px-6 border-white/10 odd:border-l lg:border-l lg:last:border-l-0 text-right"
+                className="pt-6 px-4 sm:px-6 border-white/10 odd:border-l lg:border-l lg:last:border-l-0 text-right"
               >
                 <Counter
                   value={s.value}
@@ -309,15 +303,15 @@ export default function HomePage() {
       </section>
 
       {/* ============ 3. CLAIMS LEDGER ============ */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-        <div className="doc-kicker mb-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="doc-kicker mb-6">
           <span className="tnum font-display">02</span>
           <span>سجل الخدمات</span>
         </div>
         <Stagger className="grid grid-cols-1 md:grid-cols-2 gap-x-14" gap={0.07}>
           {claimsRegister.map((text, i) => (
             <Item key={i}>
-              <div className="flex items-start gap-5 border-b border-line py-6 text-right">
+              <div className="flex items-start gap-5 border-b border-line py-5 text-right">
                 <span className="display-num text-4xl sm:text-5xl text-brass-600 shrink-0 w-16">
                   {(i + 1).toString().padStart(2, "0")}
                 </span>
@@ -331,14 +325,14 @@ export default function HomePage() {
       </section>
 
       {/* ============ 4. EXPANDING PANELS SHOWCASE ============ */}
-      <section className="py-6 sm:py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-4 sm:py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <CategoryShowcase />
         </Reveal>
       </section>
 
       {/* ============ 5. PHOTO BREAK BAND + GALLERY + MASONRY WALL ============ */}
-      <section className="mt-10">
+      <section className="mt-6">
         <div className="relative h-[400px] sm:h-[520px] overflow-hidden bg-ink-950">
           <ParallaxLayer amount={48}>
             <Image
@@ -396,7 +390,7 @@ export default function HomePage() {
           {/* Masonry wall (below lg): the same graded set, uncaptioned.
               Photographs are never narrated; the alt text stays in the
               markup only, for accessibility and search. */}
-          <div className="columns-2 gap-4 mt-10 [column-fill:balance] lg:hidden">
+          <div className="columns-2 gap-4 mt-6 [column-fill:balance] lg:hidden">
             {masonryWall.map(({ photo }, i) => (
               <Reveal key={photo.src} delay={(i % 2) * 0.06} className="mb-4 break-inside-avoid">
                 <figure className="relative overflow-hidden border border-ink-900 bg-ink-950">
@@ -424,21 +418,21 @@ export default function HomePage() {
       </section>
 
       {/* ============ 6. PROPERTY FINDER ============ */}
-      <section id="property-finder" className="py-14 sm:py-20 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <section id="property-finder" className="py-12 sm:py-16 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <Reveal>
           <PropertyFinder />
         </Reveal>
       </section>
 
       {/* ============ 6b. DOCUMENT CHECKLIST TOOL ============ */}
-      <section id="checklist" className="pb-14 sm:pb-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-28">
+      <section id="checklist" className="pb-12 sm:pb-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-28">
         <Reveal>
           <ChecklistGenerator />
         </Reveal>
       </section>
 
       {/* ============ 7. SERVICE INDEX ============ */}
-      <section className="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHead
             number="03"
@@ -451,7 +445,7 @@ export default function HomePage() {
       </section>
 
       {/* ============ 8. OUTPUT SPECIMENS ============ */}
-      <section className="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-line">
+      <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-line">
         <Reveal>
           <SectionHead
             number="04"
@@ -466,17 +460,17 @@ export default function HomePage() {
       </section>
 
       {/* ============ 9. DOCUMENT SPECIMENS: printed matter on ink ============ */}
-      <section className="relative py-16 sm:py-24 bg-ink-950 border-t border-ink-900 overflow-visible md:overflow-hidden">
+      <section className="relative py-12 sm:py-20 bg-ink-950 border-t border-ink-900 overflow-visible md:overflow-hidden">
         {/* The office seal, stamped on the section like on a file cover */}
         <OfficeSeal className="absolute top-8 left-5 sm:left-10 w-24 h-24 sm:w-32 sm:h-32 text-brass-500/45 -rotate-[10deg] pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="max-w-3xl mb-12 text-right on-dark">
+            <div className="max-w-3xl mb-9 sm:mb-11 text-right on-dark">
               <div className="doc-kicker">
                 <span className="tnum font-display">05</span>
                 <span>دليل الخدمات الهندسية والمساحية</span>
               </div>
-              <h2 className="text-[clamp(2.4rem,5vw,3.9rem)] font-black mt-4 leading-[1.2] text-white">
+              <h2 className="text-[clamp(2.4rem,5vw,3.9rem)] font-black mt-4 leading-[1.32] text-white">
                 <WordReveal text="المستندات الأولية المطلوبة" />
               </h2>
             </div>
@@ -531,7 +525,7 @@ export default function HomePage() {
           </div>
 
           <Reveal delay={0.1}>
-            <p className="text-[13px] text-slate-300 mt-10 bg-white/[0.05] border-r-2 border-brass-500 p-4 leading-[1.9] max-w-3xl">
+            <p className="text-[13px] text-slate-300 mt-8 bg-white/[0.05] border-r-2 border-brass-500 p-4 leading-[1.9] max-w-3xl">
               <strong>ملاحظة استرشادية: </strong>
               المستندات المذكورة مبدئية، وقد تطلب الأمانة أو الجهة المنظمة مستندات إضافية بحسب موقع العقار ونوع المعاملة.
             </p>
@@ -551,7 +545,7 @@ export default function HomePage() {
           />
         </ParallaxLayer>
         <div className="absolute inset-0 bg-ink-950/55" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
           <Reveal>
             <SectionHead
               dark
@@ -569,7 +563,7 @@ export default function HomePage() {
             {phases.map((phase, i) => (
               <div
                 key={phase.n}
-                className="lg:sticky mb-5 last:mb-0"
+                className="lg:sticky mb-4 last:mb-0"
                 style={{ top: `calc(6.2rem + ${i * 1.35}rem)` }}
               >
                 <Reveal y={24}>
@@ -589,7 +583,7 @@ export default function HomePage() {
 
       {/* ============ 11. PROFESSIONAL STANDARDS: full-bleed ink ============ */}
       <section id="trust" className="bg-ink-950 text-white border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
           <Reveal>
             <SectionHead
               dark
@@ -599,7 +593,7 @@ export default function HomePage() {
             />
           </Reveal>
 
-          <Stagger className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-12 text-right" gap={0.12}>
+          <Stagger className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-9 text-right" gap={0.12}>
             {standards.map((item, i) => (
               <Item key={item.n}>
                 <div className="border-t border-white/15 pt-6">
@@ -620,7 +614,7 @@ export default function HomePage() {
 
           {/* One sentence from the office's own FAQ, set as it deserves:
               the honesty the whole section stands on. */}
-          <Reveal className="mt-20 max-w-4xl">
+          <Reveal className="mt-12 max-w-4xl">
             <PullQuote
               dark
               text="أما اعتماد المعاملة النهائي ورسومها فمن صلاحيات الجهة البلدية، ولا يستطيع أي مكتب أن يضمن مدة أو قراراً حكومياً."
@@ -639,7 +633,7 @@ export default function HomePage() {
           imgClassName="opacity-40"
         />
         <div className="absolute inset-0 bg-ink-950/45" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <Reveal>
             <span className="text-[13px] font-bold text-brass-300 block mb-3">نطاق الخدمة</span>
             <p className="font-display text-3xl sm:text-5xl font-black leading-[1.35] max-w-3xl">
@@ -660,7 +654,7 @@ export default function HomePage() {
       </section>
 
       {/* ============ 12. FAQ ============ */}
-      <section id="faq" className="py-14 sm:py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="faq" className="py-12 sm:py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHead
             number="08"
@@ -672,7 +666,7 @@ export default function HomePage() {
       </section>
 
       {/* ============ 13. INQUIRY FORM ============ */}
-      <section className="py-14 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-line">
+      <section className="py-12 sm:py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-line">
         <Reveal>
           <InquiryForm />
         </Reveal>
