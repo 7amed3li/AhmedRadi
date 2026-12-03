@@ -8,6 +8,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MobileStickyBar from "@/components/MobileStickyBar";
+import PageMain from "@/components/PageMain";
 import { officeConfig, SITE_URL } from "@/config/officeConfig";
 
 /* Type system (pairing C, chosen from rendered specimens):
@@ -222,7 +223,7 @@ export default function RootLayout({
       </head>
       <body className="font-sans min-h-screen flex flex-col bg-paper text-slate-800 antialiased">
         <Navbar />
-        <main className="flex-1 pb-16 md:pb-0">{children}</main>
+        <PageMain>{children}</PageMain>
         <MobileStickyBar />
         <Footer />
       </body>

@@ -8,7 +8,7 @@ import { EASE } from "@/components/anim";
 
 interface FaqItem {
   question: string;
-  answer: string;
+  answer: React.ReactNode;
 }
 
 interface FaqAccordionProps {

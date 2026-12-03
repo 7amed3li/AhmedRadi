@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { buildWhatsAppLink } from "@/config/officeConfig";
 import { WhatsAppIcon, FileTextIcon } from "@/components/Icons";
 
@@ -9,8 +10,12 @@ import { WhatsAppIcon, FileTextIcon } from "@/components/Icons";
  * Mobile quick-contact bar. The office number is WhatsApp only, so the
  * bar carries exactly two actions: the WhatsApp conversation (primary)
  * and the inquiry form (secondary). No tap-to-call anywhere on the site.
+ * Hidden on /hamed-mohamed: that page is the developer's own, and every
+ * contact action on it belongs to him, not to the office.
  */
 export default function MobileStickyBar() {
+  const pathname = usePathname();
+  if (pathname === "/hamed-mohamed") return null;
   return (
     <aside
       aria-label="شريط التواصل السريع"
