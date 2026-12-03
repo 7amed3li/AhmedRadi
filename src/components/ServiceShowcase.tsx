@@ -144,7 +144,7 @@ export default function ServiceShowcase() {
                 imgClassName="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"
               />
             </div>
-            <figcaption className="flex items-baseline gap-3 border-b border-line pt-2.5 pb-2 text-[13px] text-slate-500">
+            <figcaption className="flex items-baseline gap-3 border-b border-line pt-2.5 pb-2 text-[13px] text-slate-600">
               <span className="font-display font-bold tnum">
                 {arNum((activeIndex + 1).toString().padStart(2, "0"))}
               </span>

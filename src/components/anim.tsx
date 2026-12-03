@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   motion,
   useReducedMotion,
@@ -11,7 +11,39 @@ import { arNum } from "@/lib/utils";
 
 export const EASE = [0.16, 1, 0.3, 1] as const;
 
-/** Scroll-triggered reveal: rises and fades in once, when it enters view. */
+const useIsoLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+/**
+ * Arms the hidden state for a scroll reveal, client-side only.
+ * Server-rendered HTML and the first paint are always fully visible;
+ * only after mount, and only when the element sits entirely outside
+ * the viewport, may it hide and wait for its scroll reveal. Under
+ * reduced motion it never hides, so content is simply there.
+ */
+export function useArmHidden(ref: React.RefObject<HTMLElement | null>) {
+  const reduce = useReducedMotion();
+  const [hidden, setHidden] = useState(false);
+  useIsoLayoutEffect(() => {
+    if (reduce === null) return;
+    if (reduce) {
+      setHidden(false);
+      return;
+    }
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.width === 0 && rect.height === 0) return;
+    if (rect.top >= window.innerHeight || rect.bottom <= 0) {
+      setHidden(true);
+    }
+  }, [ref, reduce]);
+  return hidden;
+}
+
+/** Scroll-triggered reveal: rises and fades in once, when it enters view.
+ *  Visible by default; the hidden state is an enhancement armed after
+ *  mount for off-screen elements only (see useArmHidden). */
 export function Reveal({
   children,
   className,
@@ -25,22 +57,28 @@ export function Reveal({
   y?: number;
   style?: React.CSSProperties;
 }) {
-  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const hidden = useArmHidden(ref);
+  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const show = !hidden || inView;
   return (
     <motion.div
+      ref={ref}
       className={className}
       style={style}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.75, delay, ease: EASE }}
+      initial={false}
+      animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y }}
+      transition={{ duration: 0.75, delay: show ? delay : 0, ease: EASE }}
     >
       {children}
     </motion.div>
   );
 }
 
-/** Entrance choreography for above-the-fold content (runs on mount). */
+/** Entrance choreography for above-the-fold content (runs on mount).
+ *  SSR renders it visible; on the client the hidden frame is applied
+ *  in a layout effect (before paint, zero duration) and the entrance
+ *  then plays as a pure enhancement. Static under reduced motion. */
 export function Entrance({
   children,
   className,
@@ -53,19 +91,37 @@ export function Entrance({
   y?: number;
 }) {
   const reduce = useReducedMotion();
+  const [phase, setPhase] = useState<0 | 1 | 2>(0);
+  useIsoLayoutEffect(() => {
+    if (reduce === null || reduce) return;
+    setPhase(1);
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => setPhase(2));
+    });
+    return () => {
+      cancelAnimationFrame(raf1);
+      if (raf2) cancelAnimationFrame(raf2);
+    };
+  }, [reduce]);
   return (
     <motion.div
       className={className}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.85, delay, ease: EASE }}
+      initial={false}
+      animate={phase === 1 ? { opacity: 0, y } : { opacity: 1, y: 0 }}
+      transition={
+        phase === 1
+          ? { duration: 0 }
+          : { duration: 0.85, delay, ease: EASE }
+      }
     >
       {children}
     </motion.div>
   );
 }
 
-/** Stagger container: children wrapped in <Item> rise one after another. */
+/** Stagger container: children wrapped in <Item> rise one after another.
+ *  Same visible-by-default contract as Reveal. */
 export function Stagger({
   children,
   className,
@@ -75,12 +131,15 @@ export function Stagger({
   className?: string;
   gap?: number;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const hidden = useArmHidden(ref);
+  const inView = useInView(ref, { once: true, margin: "-40px" });
   return (
     <motion.div
+      ref={ref}
       className={className}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-40px" }}
+      initial={false}
+      animate={!hidden || inView ? "show" : "hidden"}
       variants={{
         hidden: {},
         show: { transition: { staggerChildren: gap } },

@@ -433,7 +433,7 @@ export default function HamedMohamedPage() {
                   <ExternalLinkIcon size={13} />
                 </a>
               </div>
-              <div className="border-t border-line mt-8 pt-4 flex flex-wrap gap-x-6 gap-y-2 font-data text-xs text-slate-500">
+              <div className="border-t border-line mt-8 pt-4 flex flex-wrap gap-x-6 gap-y-2 font-data text-xs text-slate-600">
                 <span>مهندس حاسوب</span>
                 <span>أعمل عن بعد من تركيا</span>
                 <span>أخدم عملاء في السعودية وخارجها</span>
@@ -452,7 +452,7 @@ export default function HamedMohamedPage() {
               <span className="doc-kicker">
                 <span>إجابة سريعة</span>
               </span>
-              <span className="font-data text-xs text-slate-500">
+              <span className="font-data text-xs text-slate-600">
                 أربع أسئلة قبل أن تكمل القراءة
               </span>
             </div>
@@ -603,7 +603,7 @@ export default function HamedMohamedPage() {
               <span className="sm:col-span-5 text-slate-600 leading-[1.9]">
                 {w.line}
               </span>
-              <span className="sm:col-span-3 font-data text-[13px] font-bold text-slate-500 group-hover:text-ink-900 transition-colors flex items-center gap-1.5 sm:justify-end">
+              <span className="sm:col-span-3 font-data text-[13px] font-bold text-slate-600 group-hover:text-ink-900 transition-colors flex items-center gap-1.5 sm:justify-end">
                 {w.domain}
                 <ExternalLinkIcon size={13} />
               </span>
@@ -612,7 +612,7 @@ export default function HamedMohamedPage() {
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mt-8">
           <QuoteButton />
-          <span className="font-data text-xs text-slate-500">
+          <span className="font-data text-xs text-slate-600">
             أرد عليك بنفسي في نفس اليوم
           </span>
         </div>
@@ -691,7 +691,7 @@ export default function HamedMohamedPage() {
                 <p className="text-slate-600 leading-[1.95] mt-2 text-[15px]">
                   {s.body}
                 </p>
-                <p className="font-data text-[13px] text-slate-500 border-t border-line mt-4 pt-3">
+                <p className="font-data text-[13px] text-slate-600 border-t border-line mt-4 pt-3">
                   <span className="font-bold text-ink-900">تستلم: </span>
                   {s.deliverable}
                 </p>

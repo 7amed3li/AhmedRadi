@@ -57,11 +57,11 @@ export default function EditorialServiceIndex() {
                   <span className="font-display text-[1.45rem] sm:text-[2.1rem] font-black text-ink-900 leading-[1.3]">
                     {service.title}
                   </span>
-                  <span className="text-[10px] sm:text-[11px] font-semibold text-slate-500 border border-line px-2 py-0.5">
+                  <span className="text-[10px] sm:text-[11px] font-semibold text-slate-600 border border-line px-2 py-0.5">
                     {service.categoryName}
                   </span>
                 </span>
-                <span className="block text-[13px] sm:text-sm text-slate-500 line-clamp-2 sm:line-clamp-1 max-w-2xl leading-[1.85]">
+                <span className="block text-[13px] sm:text-sm text-slate-600 line-clamp-2 sm:line-clamp-1 max-w-2xl leading-[1.85]">
                   {service.shortDescription}
                 </span>
               </span>

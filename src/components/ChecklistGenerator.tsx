@@ -65,7 +65,7 @@ export default function ChecklistGenerator() {
       <div className="p-5 sm:p-8 space-y-6">
         <div className="no-print grid grid-cols-1 sm:grid-cols-2 gap-4">
           <label className="block">
-            <span className="text-[12px] font-bold text-slate-500 block mb-1.5">الخدمة</span>
+            <span className="text-[12px] font-bold text-slate-600 block mb-1.5">الخدمة</span>
             <select
               value={slug}
               onChange={(e) => {
@@ -82,7 +82,7 @@ export default function ChecklistGenerator() {
             </select>
           </label>
           <label className="block">
-            <span className="text-[12px] font-bold text-slate-500 block mb-1.5">حالة العقار (اختياري)</span>
+            <span className="text-[12px] font-bold text-slate-600 block mb-1.5">حالة العقار (اختياري)</span>
             <select
               value={caseId}
               onChange={(e) => pickCase(e.target.value)}

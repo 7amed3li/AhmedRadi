@@ -69,7 +69,7 @@ export default function BeforeAfter({ photo }: { photo: SitePhoto }) {
           className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize"
         />
       </div>
-      <figcaption className="border-b border-line pt-3 pb-2.5 text-[13px] text-slate-500">
+      <figcaption className="border-b border-line pt-3 pb-2.5 text-[13px] text-slate-600">
         الصورة نفسها بمعالجتين لونيتين: الأصلية، ومعالجة زرقاء بلون الحبر
       </figcaption>
     </figure>

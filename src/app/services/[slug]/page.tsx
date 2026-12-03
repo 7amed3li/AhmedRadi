@@ -548,7 +548,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   );
 
   const breadcrumb = (dark: boolean) => (
-    <nav aria-label="مسار التنقل" className={`flex items-center gap-2 text-[13px] mb-8 ${dark ? "text-slate-300" : "text-slate-500"}`}>
+    <nav aria-label="مسار التنقل" className={`flex items-center gap-2 text-[13px] mb-8 ${dark ? "text-slate-300" : "text-slate-600"}`}>
       <Link href="/" className={dark ? "hover:text-white transition-colors" : "hover:text-ink-900 transition-colors"}>الرئيسية</Link>
       <span>/</span>
       <Link href="/services" className={dark ? "hover:text-white transition-colors" : "hover:text-ink-900 transition-colors"}>دليل الخدمات</Link>
@@ -853,7 +853,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 <h3 className="font-extrabold text-ink-900 text-lg border-b-2 border-ink-900 pb-3">
                   التواصل المباشر مع المكتب
                 </h3>
-                <p className="text-[13px] text-slate-500 leading-[1.9]">
+                <p className="text-[13px] text-slate-600 leading-[1.9]">
                   أرسل صورة الصك أو رقم المخطط عبر واتساب لمراجعة المسار الفني والبلدي المناسب.
                 </p>
 
@@ -899,7 +899,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   <h2 className="text-xl sm:text-[1.4rem] font-extrabold text-ink-900">
                     خدمات هندسية ومساحية مرتبطة
                   </h2>
-                  <p className="text-[13px] text-slate-500 mt-1">
+                  <p className="text-[13px] text-slate-600 mt-1">
                     معاملات وإجراءات تكميلية قد تحتاج إليها:
                   </p>
                 </div>

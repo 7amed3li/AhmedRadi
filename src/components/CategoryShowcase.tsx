@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { arNum } from "@/lib/utils";
 import Link from "next/link";
 import { ParallaxImg } from "@/components/Parallax";
@@ -160,6 +160,11 @@ export default function CategoryShowcase() {
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
+  // The first plate is part of the server-rendered page and must ship
+  // visible; its entrance animation only applies to plates mounted
+  // after hydration (card switches).
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
   const railRef = useRef<HTMLDivElement>(null);
 
   const onRailScroll = () => {
@@ -231,7 +236,9 @@ export default function CategoryShowcase() {
                 {isActive && (
                   <motion.div
                     key="plate"
-                    initial={{ opacity: 0, y: reduce ? 0 : 26 }}
+                    initial={
+                      hydrated ? { opacity: 0, y: reduce ? 0 : 26 } : false
+                    }
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: reduce ? 0.12 : 0.55, delay: reduce ? 0 : 0.22, ease: EASE }}

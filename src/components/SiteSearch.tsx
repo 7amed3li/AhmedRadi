@@ -156,7 +156,7 @@ export default function SiteSearch() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="بحث في الموقع"
-        className="tap inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-bold text-slate-600 hover:text-ink-900 bg-white ring-1 ring-line hover:ring-line-strong transition-colors"
+        className="tap inline-flex items-center gap-2 px-3.5 h-11 text-xs font-bold text-slate-600 hover:text-ink-900 bg-white ring-1 ring-line hover:ring-line-strong transition-colors"
       >
         <SearchIcon size={15} />
         <span className="hidden md:inline">بحث</span>
@@ -221,7 +221,7 @@ export default function SiteSearch() {
                         <span className="block font-bold text-ink-900 text-[15px] leading-snug">
                           {entry.title}
                         </span>
-                        <span className="block text-[12.5px] text-slate-500 leading-relaxed mt-0.5 line-clamp-1">
+                        <span className="block text-[12.5px] text-slate-600 leading-relaxed mt-0.5 line-clamp-1">
                           {entry.snippet}
                         </span>
                       </span>

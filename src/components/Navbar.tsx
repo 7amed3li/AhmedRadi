@@ -46,7 +46,7 @@ export default function Navbar() {
               <span className="font-display font-extrabold text-base sm:text-lg text-ink-900 leading-none">
                 أحمد راضي
               </span>
-              <span className="text-[11px] sm:text-xs text-slate-500 font-normal mt-1">
+              <span className="text-[11px] sm:text-xs text-slate-600 font-normal mt-1">
                 استشارات هندسية ومساحية
               </span>
             </div>
@@ -97,7 +97,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="tap p-2 text-slate-700 hover:text-slate-900 hover:bg-mist transition-colors focus:outline-none"
+              className="tap h-11 w-11 inline-flex items-center justify-center text-slate-700 hover:text-slate-900 hover:bg-mist transition-colors focus:outline-none"
               aria-label={mobileMenuOpen ? "إغلاق القائمة" : "فتح القائمة"}
             >
               {mobileMenuOpen ? <CloseIcon size={22} /> : <MenuIcon size={22} />}
