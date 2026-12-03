@@ -390,7 +390,7 @@ export default function HamedMohamedPage() {
       {/* Hero: name and role, then his photo, then one paragraph and
           one action. On desktop the photo takes the side column. */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-10 sm:pb-12">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
           <div className="lg:col-span-7 lg:row-start-1">
             <Entrance>
               <div className="doc-kicker">
@@ -406,8 +406,8 @@ export default function HamedMohamedPage() {
           </div>
 
           <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2">
-            <Entrance delay={0.1}>
-              <div className="relative aspect-[4/5] lg:aspect-auto lg:h-full lg:max-h-[600px] w-full max-w-sm mx-auto lg:max-w-none ring-1 ring-line overflow-hidden">
+            <Entrance delay={0.1} className="lg:h-full lg:flex lg:flex-col">
+              <div className="relative aspect-[4/5] lg:aspect-auto lg:flex-1 lg:min-h-0 lg:max-h-[600px] w-full max-w-sm mx-auto lg:max-w-none ring-1 ring-line overflow-hidden">
                 <ParallaxImg
                   src={photos.hamedPortrait.src}
                   alt={photos.hamedPortrait.alt}
