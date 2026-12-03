@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <div className="min-h-[70vh] flex items-center justify-center bg-paper px-4 py-16 text-center">
       <div className="max-w-md mx-auto space-y-6">
-        <span className="tnum font-display text-7xl font-black text-ink-900 block">404</span>
+        <span className="tnum font-display text-7xl font-black text-ink-900 block">٤٠٤</span>
         <div className="border-t-2 border-ink-900 w-16 mx-auto" />
         <h1 className="text-2xl sm:text-3xl font-extrabold text-ink-900">
           الصفحة المطلوبة غير موجودة

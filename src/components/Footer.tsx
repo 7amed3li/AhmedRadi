@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { arNum } from "@/lib/utils";
 import Link from "next/link";
 import Image from "next/image";
 import { officeConfig, buildWhatsAppLink } from "@/config/officeConfig";
@@ -54,9 +55,9 @@ export default function Footer() {
       </div>
       <NajdiBand tone="rgba(176,141,70,0.55)" className="opacity-70" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
         {/* Oversized wordmark: the letterhead, signed and sealed */}
-        <div className="border-b border-white/12 pb-10 flex items-end justify-between gap-6">
+        <div className="border-b border-white/12 pb-8 flex items-end justify-between gap-6">
           <div>
             <p
               aria-hidden="true"
@@ -74,7 +75,7 @@ export default function Footer() {
           <OfficeSeal className="hidden sm:block w-28 h-28 lg:w-36 lg:h-36 shrink-0 text-brass-500/60 -rotate-[8deg] mb-1" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pt-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pt-10">
 
           {/* Col 1: Office Profile */}
           <div className="space-y-4 lg:col-span-3">
@@ -116,7 +117,7 @@ export default function Footer() {
 
           {/* Col 2: The twelve services as a text index */}
           <div className="lg:col-span-4">
-            <h4 className="text-[13px] font-bold text-white mb-5 pb-2 border-b border-white/15">
+            <h4 className="font-data text-[13px] font-bold text-white mb-5 pb-2 border-b border-white/15">
               دليل الخدمات
             </h4>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-[13px]">
@@ -132,7 +133,7 @@ export default function Footer() {
 
           {/* Col 3: Platforms, as a text list */}
           <div className="lg:col-span-2">
-            <h4 className="text-[13px] font-bold text-white mb-5 pb-2 border-b border-white/15">
+            <h4 className="font-data text-[13px] font-bold text-white mb-5 pb-2 border-b border-white/15">
               منصات التقديم
             </h4>
             <ul className="space-y-2.5 text-[13px]">
@@ -154,7 +155,7 @@ export default function Footer() {
 
           {/* Col 4: Contact, at scale */}
           <div className="space-y-4 lg:col-span-3">
-            <h4 className="text-[13px] font-bold text-white mb-5 pb-2 border-b border-white/15">
+            <h4 className="font-data text-[13px] font-bold text-white mb-5 pb-2 border-b border-white/15">
               قنوات التواصل المباشر
             </h4>
 
@@ -203,7 +204,7 @@ export default function Footer() {
         </div>
 
         {/* Disclaimer */}
-        <div className="mt-12 pt-6 border-t border-white/10 text-[13px] text-slate-400 space-y-3 font-normal">
+        <div className="mt-10 pt-6 border-t border-white/10 text-[13px] text-slate-400 space-y-3 font-normal">
           <p className="leading-[1.95] border-r-2 border-brass-600 pr-4">
             <strong>إشعار نظامي وشفافية: </strong>
             هذا الموقع يمثل مكتب {officeConfig.engineerName} للاستشارات الهندسية وهو كيان هندسي مهني مستقل وليس موقعاً تابعاً لوزارة البلديات والإسكان أو منصة بلدي أو أي جهة حكومية. جميع الرسوم والاشتراطات والمدد المذكورة تخضع للتنظيمات البلدية الرسمية السارية واكتمال المستندات وتُراجع دائماً من المصادر الحكومية المعتمدة وقت تقديم المعاملة.
@@ -211,7 +212,7 @@ export default function Footer() {
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 pt-2 text-xs">
             <p>
-              جميع الحقوق محفوظة © {currentYear} مكتب {officeConfig.engineerName} للاستشارات الهندسية.
+              جميع الحقوق محفوظة © {arNum(currentYear)} مكتب {officeConfig.engineerName} للاستشارات الهندسية.
             </p>
             <div className="flex items-center gap-4">
               <Link href="/services" className="tap hover:text-slate-200 transition-colors">

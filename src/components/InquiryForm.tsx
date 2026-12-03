@@ -35,7 +35,7 @@ export default function InquiryForm({ defaultServiceSlug = "" }: InquiryFormProp
       return;
     }
     if (!formData.phone.trim() || formData.phone.length < 9) {
-      setErrorMsg("يرجى إدخال رقم هاتف صحيح للتواصل (مثال: 05xxxxxxxx).");
+      setErrorMsg("يرجى إدخال رقم هاتف صحيح للتواصل (مثال: ٠٥xxxxxxxx).");
       return;
     }
 
@@ -54,7 +54,7 @@ export default function InquiryForm({ defaultServiceSlug = "" }: InquiryFormProp
   return (
     <div id="contact-form" className="bg-white border border-line-strong p-6 sm:p-10">
       <div className="mb-8 text-right border-b-2 border-ink-900 pb-5">
-        <span className="text-[13px] font-semibold text-brass-700 block mb-1.5">
+        <span className="font-data text-[13px] font-semibold text-brass-700 block mb-1.5">
           استفسار مباشر
         </span>
         <h3 className="text-2xl sm:text-[1.7rem] font-extrabold text-ink-900">
@@ -117,7 +117,7 @@ export default function InquiryForm({ defaultServiceSlug = "" }: InquiryFormProp
               id="phone"
               required
               dir="ltr"
-              placeholder="05xxxxxxxx"
+              placeholder="٠٥xxxxxxxx"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
               className={`${inputClass} text-right`}
@@ -177,7 +177,7 @@ export default function InquiryForm({ defaultServiceSlug = "" }: InquiryFormProp
 
           <button
             type="submit"
-            className="w-full py-4 px-6 font-bold text-sm bg-ink-900 text-white hover:bg-ink-800 transition-colors inline-flex items-center justify-center gap-2"
+            className="font-data w-full py-4 px-6 font-bold text-sm bg-ink-900 text-white hover:bg-ink-800 transition-colors inline-flex items-center justify-center gap-2"
           >
             <WhatsAppIcon size={17} />
             إرسال ومتابعة عبر واتساب

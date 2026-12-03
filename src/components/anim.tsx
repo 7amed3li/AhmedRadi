@@ -7,6 +7,7 @@ import {
   useInView,
   animate,
 } from "motion/react";
+import { arNum } from "@/lib/utils";
 
 export const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -135,22 +136,22 @@ export function Counter({
     const node = ref.current;
     if (!node) return;
     if (reduce) {
-      node.textContent = value;
+      node.textContent = arNum(value);
       return;
     }
-    node.textContent = value.replace(/\d+/g, (m) => "0".repeat(m.length));
+    node.textContent = arNum(value.replace(/\d+/g, (m) => "0".repeat(m.length)));
     if (!inView) return;
     const controls = animate(0, 1, {
       duration: 1.6,
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (t) => {
         if (!ref.current) return;
-        ref.current.textContent = value.replace(/\d+/g, (m) => {
+        ref.current.textContent = arNum(value.replace(/\d+/g, (m) => {
           const target = parseInt(m, 10);
           return Math.round(target * t)
             .toString()
             .padStart(m.length, "0");
-        });
+        }));
       },
     });
     return () => controls.stop();
@@ -158,7 +159,7 @@ export function Counter({
 
   return (
     <span ref={ref} dir="ltr" className={className}>
-      {value}
+      {arNum(value)}
     </span>
   );
 }

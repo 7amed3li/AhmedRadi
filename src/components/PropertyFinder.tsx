@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { arNum } from "@/lib/utils";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { buildWhatsAppLink } from "@/config/officeConfig";
@@ -235,7 +236,7 @@ export default function PropertyFinder() {
                         ))}
                       </ul>
                       <p className="text-[12px] text-slate-400 mt-3">
-                        إجمالي المستندات الأولية: {matchedService.preliminaryDocs.length}
+                        إجمالي المستندات الأولية: {arNum(matchedService.preliminaryDocs.length)}
                       </p>
                       <Link
                         href={`/#checklist?service=${selectedCase.slug}`}

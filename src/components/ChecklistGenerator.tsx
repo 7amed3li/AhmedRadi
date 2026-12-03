@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import { arNum } from "@/lib/utils";
 import Link from "next/link";
 import { getAllServices, getServiceBySlug } from "@/data/servicesData";
 import { buildWhatsAppLink } from "@/config/officeConfig";
@@ -102,7 +103,7 @@ export default function ChecklistGenerator() {
             {service.title}
           </h4>
           <span className="text-[12px] font-bold text-brass-700 tnum" role="status">
-            جهزت {doneCount} من {docs.length}
+            جهزت {arNum(doneCount)} من {arNum(docs.length)}
           </span>
         </div>
 

@@ -77,7 +77,7 @@ export const officeConfig: OfficeConfig = {
   // رقم التواصل الوحيد للمكتب (واتساب فقط). أكد المهندس أحمد في
   // 2026-12-03 أن الرقم السابق خارج الخدمة، فحُذف من الموقع بالكامل.
   phone: {
-    display: "054 605 9533",
+    display: "٠٥٤ ٦٠٥ ٩٥٣٣",
     raw: "0546059533",
     international: "+966546059533",
     isConfirmed: true,
@@ -108,7 +108,7 @@ export const officeConfig: OfficeConfig = {
 
   workingHours: {
     days: "السبت - الخميس",
-    hours: "9:00 ص - 9:00 م",
+    hours: "٩:٠٠ ص - ٩:٠٠ م",
     responseEstimate: "يتم الرد على رسائل واتساب خلال ساعات العمل",
     showHoursOnSite: true,
   },

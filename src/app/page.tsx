@@ -10,6 +10,7 @@ import InquiryForm from "@/components/InquiryForm";
 import CategoryShowcase from "@/components/CategoryShowcase";
 import { NajdiBand } from "@/components/Pattern";
 import { Reveal, Entrance, Stagger, Item, Counter, WordReveal } from "@/components/anim";
+import { arNum } from "@/lib/utils";
 import { ParallaxLayer, ParallaxImg } from "@/components/Parallax";
 import HeroCurtain from "@/components/HeroCurtain";
 import HeroVideo from "@/components/HeroVideo";
@@ -134,7 +135,7 @@ function SectionHead({
   return (
     <div className={`max-w-3xl mb-9 sm:mb-11 text-right ${dark ? "on-dark" : ""}`}>
       <div className="doc-kicker">
-        <span className="tnum font-display">{number}</span>
+        <span className="tnum font-display">{arNum(number)}</span>
         <span>{kicker}</span>
       </div>
       <h2
@@ -305,7 +306,7 @@ export default function HomePage() {
       {/* ============ 3. CLAIMS LEDGER ============ */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="doc-kicker mb-6">
-          <span className="tnum font-display">02</span>
+          <span className="tnum font-display">٠٢</span>
           <span>سجل الخدمات</span>
         </div>
         <Stagger className="grid grid-cols-1 md:grid-cols-2 gap-x-14" gap={0.07}>
@@ -313,7 +314,7 @@ export default function HomePage() {
             <Item key={i}>
               <div className="flex items-start gap-5 border-b border-line py-5 text-right">
                 <span className="display-num text-4xl sm:text-5xl text-brass-600 shrink-0 w-16">
-                  {(i + 1).toString().padStart(2, "0")}
+                  {arNum((i + 1).toString().padStart(2, "0"))}
                 </span>
                 <span className="text-xl sm:text-2xl font-bold text-ink-900 leading-[1.55] pt-1.5">
                   {text}
@@ -467,7 +468,7 @@ export default function HomePage() {
           <Reveal>
             <div className="max-w-3xl mb-9 sm:mb-11 text-right on-dark">
               <div className="doc-kicker">
-                <span className="tnum font-display">05</span>
+                <span className="tnum font-display">٠٥</span>
                 <span>دليل الخدمات الهندسية والمساحية</span>
               </div>
               <h2 className="text-[clamp(2.4rem,5vw,3.9rem)] font-black mt-4 leading-[1.32] text-white">
@@ -568,7 +569,7 @@ export default function HomePage() {
               >
                 <Reveal y={24}>
                   <div className="bg-ink-900 border-t-2 border-brass-500 shadow-[0_30px_50px_-25px_rgba(0,0,0,0.8)] p-6 sm:p-8 flex flex-col sm:flex-row gap-4 sm:gap-8 items-start text-right">
-                    <span className="display-num text-6xl sm:text-7xl text-brass-400 shrink-0">{phase.n}</span>
+                    <span className="display-num text-6xl sm:text-7xl text-brass-400 shrink-0">{arNum(phase.n)}</span>
                     <div>
                       <h3 className="text-lg font-bold text-white">{phase.t}</h3>
                       <p className="text-sm text-slate-300 leading-[1.95] mt-2">{phase.d}</p>
@@ -597,7 +598,7 @@ export default function HomePage() {
             {standards.map((item, i) => (
               <Item key={item.n}>
                 <div className="border-t border-white/15 pt-6">
-                  <span className="display-num text-6xl text-brass-500/85 block">{item.n}</span>
+                  <span className="display-num text-6xl text-brass-500/85 block">{arNum(item.n)}</span>
                   <h3 className="text-xl sm:text-2xl font-extrabold text-white mt-5 leading-snug">{item.t}</h3>
                   {i === 0 ? (
                     <DropCapText
