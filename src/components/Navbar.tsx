@@ -72,6 +72,9 @@ export default function Navbar() {
             <Link href="/#faq" className={navLinkClass}>
               الأسئلة الشائعة
             </Link>
+            <Link href="/hamed-mohamed" className={navLinkClass}>
+              المبرمج والمصمم
+            </Link>
           </nav>
 
           {/* Search + Prominent Action Button */}
@@ -125,6 +128,9 @@ export default function Navbar() {
             </Link>
             <Link href="/#faq" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-ink-900 transition-colors">
               الأسئلة الشائعة
+            </Link>
+            <Link href="/hamed-mohamed" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-ink-900 transition-colors">
+              المبرمج والمصمم
             </Link>
           </nav>
 

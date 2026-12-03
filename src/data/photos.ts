@@ -34,6 +34,10 @@ export const photos = {
     src: "/images/signing.webp",
     alt: "يد توقع على مستند رسمي بقلم حبر",
   },
+  hamedPortrait: {
+    src: "/images/hamed-mohamed.webp",
+    alt: "حامد محمد، مبرمج ومصمم هذا الموقع، في حفل تخرجه في هندسة الحاسوب",
+  },
   towersDark: {
     src: "/images/towers-dark.webp",
     alt: "أبراج مكتبية زجاجية داكنة من زاوية منخفضة",

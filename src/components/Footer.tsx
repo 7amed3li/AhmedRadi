@@ -215,6 +215,9 @@ export default function Footer() {
               جميع الحقوق محفوظة © {arNum(currentYear)} مكتب {officeConfig.engineerName} للاستشارات الهندسية.
             </p>
             <div className="flex items-center gap-4">
+              <Link href="/hamed-mohamed" className="tap hover:text-slate-200 transition-colors">
+                المبرمج والمصمم
+              </Link>
               <Link href="/services" className="tap hover:text-slate-200 transition-colors">
                 دليل الخدمات
               </Link>
