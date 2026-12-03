@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { arNum } from "@/lib/utils";
 import Link from "next/link";
 import { ParallaxImg } from "@/components/Parallax";
 import { getAllServices } from "@/data/servicesData";
@@ -25,7 +26,7 @@ export default function EditorialServiceIndex() {
     <div id="services-index" className="border-t-2 border-ink-900">
       {services.map((service, idx) => {
         const isExpanded = expandedSlug === service.slug;
-        const numberStr = (idx + 1).toString().padStart(2, "0");
+        const numberStr = arNum((idx + 1).toString().padStart(2, "0"));
         const whatsappUrl = buildWhatsAppLink(service.whatsappMessage);
         const photo = serviceLeadPhoto[service.slug] || categoryPhoto[service.category];
 

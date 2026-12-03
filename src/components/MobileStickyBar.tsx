@@ -21,7 +21,7 @@ export default function MobileStickyBar() {
           href={buildWhatsAppLink()}
           target="_blank"
           rel="noopener noreferrer"
-          className="tap flex items-center justify-center gap-2 py-3 px-3 bg-paper text-ink-950 font-bold text-xs focus:outline-none"
+          className="font-data tap flex items-center justify-center gap-2 py-3 px-3 bg-paper text-ink-950 font-bold text-xs focus:outline-none"
         >
           <WhatsAppIcon size={18} className="shrink-0" />
           <span>محادثة واتساب</span>
@@ -29,7 +29,7 @@ export default function MobileStickyBar() {
 
         <Link
           href="/#contact-form"
-          className="tap flex items-center justify-center gap-2 py-3 px-3 bg-white/[0.06] text-white border border-white/25 font-bold text-xs focus:outline-none"
+          className="font-data tap flex items-center justify-center gap-2 py-3 px-3 bg-white/[0.06] text-white border border-white/25 font-bold text-xs focus:outline-none"
         >
           <FileTextIcon size={16} className="shrink-0" />
           <span>طلب استشارة</span>

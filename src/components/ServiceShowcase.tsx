@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { arNum } from "@/lib/utils";
 import Link from "next/link";
 import { ParallaxImg } from "@/components/Parallax";
 import { photos, type SitePhoto } from "@/data/photos";
@@ -121,7 +122,7 @@ export default function ServiceShowcase() {
               }`}
             >
               <span className="tnum font-display ml-2">
-                {(i + 1).toString().padStart(2, "0")}
+                {arNum((i + 1).toString().padStart(2, "0"))}
               </span>
               {tab.label}
             </button>
@@ -145,7 +146,7 @@ export default function ServiceShowcase() {
             </div>
             <figcaption className="flex items-baseline gap-3 border-b border-line pt-2.5 pb-2 text-[13px] text-slate-500">
               <span className="font-display font-bold tnum">
-                {(activeIndex + 1).toString().padStart(2, "0")}
+                {arNum((activeIndex + 1).toString().padStart(2, "0"))}
               </span>
               <span>{activeTab.label}</span>
             </figcaption>

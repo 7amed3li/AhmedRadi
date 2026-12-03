@@ -1,4 +1,5 @@
 import React from "react";
+import { arNum } from "@/lib/utils";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -109,7 +110,7 @@ export default function ServicesIndexPage() {
           />
           <div className="absolute inset-0 bg-ink-950/72" />
         </div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10">
           <nav aria-label="مسار التنقل" className="flex items-center gap-2 text-[13px] text-slate-300 mb-8">
             <Link href="/" className="hover:text-white transition-colors">الرئيسية</Link>
             <span>/</span>
@@ -118,7 +119,7 @@ export default function ServicesIndexPage() {
 
           <div className="max-w-3xl">
             <span className="text-[13px] font-semibold text-brass-300 block mb-3">
-              الدليل الشامل للخدمات (12 خدمة بلدية ومساحية)
+              الدليل الشامل للخدمات (١٢ خدمة بلدية ومساحية)
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.25]">
               الخدمات الهندسية والمساحية في السعودية
@@ -131,7 +132,7 @@ export default function ServicesIndexPage() {
       </section>
 
       {/* Services by category: alternating chapter covers */}
-      <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {serviceCategories.map((cat, catIdx) => {
           const catServices = cat.serviceSlugs
             .map((slug) => allServices.find((s) => s.slug === slug))
@@ -143,13 +144,13 @@ export default function ServicesIndexPage() {
               ? "خدمة واحدة"
               : catServices.length === 2
                 ? "خدمتان"
-                : `${catServices.length} خدمات`;
+                : `${arNum(catServices.length)} خدمات`;
           const even = catIdx % 2 === 0;
 
           const coverText = (
             <>
               <span className="display-num text-3xl sm:text-4xl text-brass-400">
-                {(catIdx + 1).toString().padStart(2, "0")}
+                {arNum((catIdx + 1).toString().padStart(2, "0"))}
               </span>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.9rem] font-black text-white leading-[1.3] mt-3">
                 <WordReveal text={cat.title} />
@@ -164,23 +165,23 @@ export default function ServicesIndexPage() {
           );
 
           return (
-            <Reveal key={cat.id} className="mb-16 last:mb-0">
+            <Reveal key={cat.id} className="mb-12 last:mb-0">
             <div id={cat.id}>
               {even ? (
-                <div className="relative overflow-hidden bg-ink-950 mb-8">
+                <div className="relative overflow-hidden bg-ink-950 mb-6">
                   {catPhoto && (
                     <>
                       <ParallaxImg src={catPhoto.src} alt={catPhoto.alt} sizes="100vw" className="absolute inset-0" />
                       <div className="absolute inset-0 bg-ink-950/68" />
                     </>
                   )}
-                  <div className="relative px-5 sm:px-8 py-10 sm:py-14 lg:py-16 max-w-3xl">
+                  <div className="relative px-5 sm:px-8 py-8 sm:py-11 lg:py-12 max-w-3xl">
                     {coverText}
                   </div>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 lg:grid-cols-12 bg-ink-950 mb-8 overflow-hidden">
-                  <div className="lg:col-span-7 px-5 sm:px-8 py-10 sm:py-14 order-2 lg:order-1">
+                <div className="grid grid-cols-1 lg:grid-cols-12 bg-ink-950 mb-6 overflow-hidden">
+                  <div className="lg:col-span-7 px-5 sm:px-8 py-8 sm:py-11 order-2 lg:order-1">
                     {coverText}
                   </div>
                   {catPhoto && (
@@ -208,10 +209,10 @@ export default function ServicesIndexPage() {
 
       {/* License comparison: the four license services side by side,
           built only from their own data */}
-      <section id="license-comparison" className="py-14 sm:py-16 border-t border-line scroll-mt-28">
+      <section id="license-comparison" className="py-12 sm:py-14 border-t border-line scroll-mt-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="max-w-3xl mb-10 text-right">
+            <div className="max-w-3xl mb-8 text-right">
               <div className="doc-kicker">
                 <span>جدول مقارنة</span>
               </div>
@@ -227,7 +228,7 @@ export default function ServicesIndexPage() {
       </section>
 
       {/* Direct Contact Callout */}
-      <section className="py-12 bg-white border-t border-line">
+      <section className="py-10 bg-white border-t border-line">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-right space-y-3">
           <h2 className="text-xl sm:text-2xl font-extrabold text-ink-900">
             هل تبحث عن معاملة مخصصة لموقعك؟
@@ -240,7 +241,7 @@ export default function ServicesIndexPage() {
               href={buildWhatsAppLink("السلام عليكم مهندس أحمد، لدي استفسار عن معاملة خاصة.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-7 py-3.5 text-[13px] font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors"
+              className="font-data inline-flex items-center gap-2 px-7 py-3.5 text-[13px] font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors"
             >
               <WhatsAppIcon size={16} />
               <span>محادثة واتساب مباشرة</span>

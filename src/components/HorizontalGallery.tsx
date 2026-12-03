@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { arNum } from "@/lib/utils";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ParallaxImg } from "@/components/Parallax";
 import type { SitePhoto } from "@/data/photos";
@@ -69,7 +70,7 @@ export default function HorizontalGallery({ items }: { items: GalleryItem[] }) {
               />
               <figcaption className="absolute bottom-4 right-4 flex items-center gap-3 bg-ink-950/85 text-white px-3.5 py-2">
                 <span className="display-num text-lg">
-                  {(i + 1).toString().padStart(2, "0")}
+                  {arNum((i + 1).toString().padStart(2, "0"))}
                 </span>
                 <span className="text-[13px] font-bold">{item.label}</span>
               </figcaption>

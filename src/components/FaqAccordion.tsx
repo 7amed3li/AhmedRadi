@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { arNum } from "@/lib/utils";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { PlusIcon } from "@/components/Icons";
 import { EASE } from "@/components/anim";
@@ -36,7 +37,7 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
             >
               <span className="leading-relaxed flex items-baseline gap-3">
                 <span className="tnum font-display text-brass-700 text-sm shrink-0">
-                  {(idx + 1).toString().padStart(2, "0")}
+                  {arNum((idx + 1).toString().padStart(2, "0"))}
                 </span>
                 {item.question}
               </span>

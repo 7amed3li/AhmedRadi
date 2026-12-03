@@ -1,4 +1,5 @@
 import React from "react";
+import { arNum } from "@/lib/utils";
 import Link from "next/link";
 import { ParallaxImg } from "@/components/Parallax";
 import { ServiceItem } from "@/data/servicesData";
@@ -35,7 +36,7 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
           </span>
           {typeof index === "number" && (
             <span className="tnum font-display absolute bottom-2 left-3 text-3xl font-black text-white/85 drop-shadow-[0_1px_6px_rgba(0,0,0,0.55)]">
-              {(index + 1).toString().padStart(2, "0")}
+              {arNum((index + 1).toString().padStart(2, "0"))}
             </span>
           )}
         </Link>

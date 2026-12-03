@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { arNum } from "@/lib/utils";
 import Link from "next/link";
 import { ParallaxImg } from "@/components/Parallax";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -45,7 +46,7 @@ const cards: ShowcaseCard[] = [
     description: "رفع إحداثيات ومناسيب الأرض بأحدث أجهزة RTK ومحطات الرصد وتوثيق الحدود بدقة متناهية بالمليمتر.",
     firstStep: "صك إلكتروني وتفويض المكتب الهندسي عبر منصة بلدي.",
     slug: "cadastral-report",
-    badge: "دقة RTK ±2mm",
+    badge: "دقة RTK ±٢mm",
     photo: photos.compoundAerial,
   },
   {
@@ -207,7 +208,7 @@ export default function CategoryShowcase() {
               {!isActive && (
                 <>
                   <span className="display-num absolute top-5 inset-x-0 text-center text-2xl text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]">
-                    {(i + 1).toString().padStart(2, "0")}
+                    {arNum((i + 1).toString().padStart(2, "0"))}
                   </span>
                   <span className="absolute bottom-6 inset-x-0 flex justify-center">
                     <span className="[writing-mode:vertical-rl] text-[15px] font-bold text-white tracking-wide drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">

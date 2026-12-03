@@ -1,4 +1,5 @@
 import React from "react";
+import { arNum } from "@/lib/utils";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -250,12 +251,12 @@ function DocSection({
     <section id={id} className="scroll-mt-36">
       <Reveal>
         <div className="border-t-2 border-ink-900 pt-4 mb-5 flex items-baseline gap-4">
-          <span className="tnum font-display text-xl font-black text-brass-600 shrink-0">{number}</span>
+          <span className="tnum text-xl font-bold text-brass-600 shrink-0">{arNum(number)}</span>
           <div>
-            <h2 className="text-lg sm:text-xl font-extrabold text-ink-900">
+            <h2 className="text-xl sm:text-[1.4rem] font-extrabold text-ink-900">
               <WordReveal text={title} />
             </h2>
-            {intro && <p className="text-[13px] text-slate-500 mt-1 leading-[1.9]">{intro}</p>}
+            {intro && <p className="text-sm text-slate-500 mt-1.5 leading-[1.9]">{intro}</p>}
           </div>
         </div>
         {children}
@@ -329,7 +330,7 @@ function PhotoGallery({
 const pullQuotes: Record<string, string> = {
   "building-license": "أي مشروع بناء يبدأ برخصة نظامية تحمي المالك من المخالفات وتضمن سلامة المنشأة.",
   "land-fencing-license": "فرضت وزارة البلديات والإسكان تسوير الأراضي الفضاء في المحاور والمناطق المستهدفة، تجنباً للغرامات وتحسيناً للمشهد الحضري.",
-  "renew-building-license": "صلاحية رخصة البناء تنتهي عادة بعد 3 سنوات من إصدارها إذا لم تكتمل الأعمال، وعندها لا يمكن استكمال البناء ولا التقديم على شهادة الإشغال.",
+  "renew-building-license": "صلاحية رخصة البناء تنتهي عادة بعد ٣ سنوات من إصدارها إذا لم تكتمل الأعمال، وعندها لا يمكن استكمال البناء ولا التقديم على شهادة الإشغال.",
   "modify-building-license": "أثناء التنفيذ يقرر كثير من الملاك تعديل تقسيم الفراغات، أو إضافة ملحق، أو تغيير الواجهات أو النظام الإنشائي.",
   "occupancy-certificate": "شهادة إتمام البناء (شهادة الإشغال) هي الوثيقة الرسمية الإلزامية التي تثبت اكتمال المبنى ومطابقته لرخصة البناء وكود البناء السعودي، وبدونها لا يمكن إيصال التيار الكهربائي والمياه أو إشغال المبنى نظامياً.",
   "residential-to-commercial": "تسمح الأمانات بتحويل المباني الواقعة على شوارع معتمدة تجارياً من الاستخدام السكني إلى سكني تجاري أو تجاري، وفق الضوابط البلدية، وبما يرفع العائد الاستثماري للعقار.",
@@ -351,7 +352,7 @@ const marginNotes: Record<string, string> = {
   "occupancy-certificate": "الأنظمة البلدية الحالية تشترط صدور شهادة إشغال رسمية لإطلاق الخدمات والكهرباء لجميع المباني الحديثة.",
   "residential-to-commercial": "نعم، تتطلب الأنشطة التجارية والمباني السكنية التجارية دراسة متطلبات السلامة ومخارج الطوارئ وفق كود البناء واشتراطات الدفاع المدني.",
   "correct-building-status": "الشرط الأساسي في أي تصحيح هو ألا يمس المبنى خطوط التنظيم أو السلامة الإنشائية أو حقوق الجوار المقررة نظاماً، ويخضع القبول لتقدير الأنظمة البلدية واللجان المختصة.",
-  "cadastral-report": "النزول الميداني يكون عادة خلال 24 إلى 48 ساعة من الاتفاق واستكمال التفويض، وتُرفع البيانات على منصة بلدي فور معالجة الإحداثيات مساحياً.",
+  "cadastral-report": "النزول الميداني يكون عادة خلال ٢٤ إلى ٤٨ ساعة من الاتفاق واستكمال التفويض، وتُرفع البيانات على منصة بلدي فور معالجة الإحداثيات مساحياً.",
   "deed-update": "المكتب الهندسي يختص بالجانب الفني والمساحي وإصدار التقرير المساحي ومطابقة الأبعاد، بينما يصدر الصك الإلكتروني رسمياً عبر بوابة وزارة العدل (ناجز / البورصة العقارية).",
   "civil-defense-services": "يقدم المكتب الاستشارات الهندسية ومراجعة المخططات ومطابقتها لكود البناء السعودي ومتطلبات السلامة، ويتم تحديد النطاق التنفيذي النهائي المعتمد بحسب تفاصيل المعاملة وتأكيد المهندس أحمد راضي.",
   "land-surveying": "الخطأ المساحي في بداية المشروع يكلّف صاحبه كثيراً لاحقاً: تعديلات، أو تعدٍّ على الجيران أو على حرم الشارع.",
@@ -490,7 +491,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         href={serviceWhatsAppLink}
         target="_blank"
         rel="noopener noreferrer"
-        className={`inline-flex items-center gap-2 px-6 py-3 text-[13px] font-bold transition-colors ${
+        className={`font-data inline-flex items-center gap-2 px-6 py-3 text-[13px] font-bold transition-colors ${
           dark
             ? "bg-brass-500 text-ink-950 hover:bg-brass-400"
             : "bg-ink-900 text-white hover:bg-ink-800"
@@ -507,7 +508,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
    *  reference body. Sits directly beneath every header variant. */
   const summaryStrip = (dark: boolean) => (
     <div
-      className={`grid grid-cols-1 md:grid-cols-12 border text-right ${
+      className={`font-data grid grid-cols-1 md:grid-cols-12 border text-right ${
         dark ? "border-white/20 bg-white/[0.05]" : "border-line-strong bg-white"
       }`}
     >
@@ -578,7 +579,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               />
               <div className="absolute inset-0 bg-ink-950/62" />
             </div>
-            <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 min-h-[30rem] sm:min-h-[34rem] flex flex-col justify-end">
+            <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 min-h-[26rem] sm:min-h-[32rem] flex flex-col justify-end">
               {breadcrumb(true)}
               <Entrance>
                 <span className="inline-block px-3 py-1 text-xs font-semibold bg-brass-500 text-ink-950">
@@ -589,13 +590,13 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 </h1>
                 <DropCapText
                   text={service.problemIntro}
-                  className="text-[15px] sm:text-base text-slate-200 leading-[1.95] max-w-3xl mt-4"
+                  className="text-base sm:text-lg text-slate-200 leading-[1.95] max-w-3xl mt-4"
                 />
                 {ctaRow(true)}
               </Entrance>
             </div>
           </section>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-px pt-6">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-px pt-5">
             {summaryStrip(false)}
           </div>
         </>
@@ -604,9 +605,9 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       {/* ===== Header, variant 1: split, photo panel beside the text ===== */}
       {variant === 1 && (
         <section className="border-b border-line">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10">
             {breadcrumb(false)}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               <div className="lg:col-span-7">
                 <Entrance>
                   <span className="inline-block px-3 py-1 text-xs font-semibold bg-ink-900 text-white">
@@ -617,7 +618,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   </h1>
                   <DropCapText
                     text={service.problemIntro}
-                    className="text-[15px] sm:text-base text-slate-600 leading-[1.95] max-w-3xl mt-4"
+                    className="text-base sm:text-lg text-slate-600 leading-[1.95] max-w-3xl mt-4"
                   />
                   {ctaRow(false)}
                 </Entrance>
@@ -638,7 +639,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 </figure>
               </Entrance>
             </div>
-            <div className="mt-10">{summaryStrip(false)}</div>
+            <div className="mt-8">{summaryStrip(false)}</div>
           </div>
         </section>
       )}
@@ -646,9 +647,9 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       {/* ===== Header, variant 2: ink band with the photo inside it ===== */}
       {variant === 2 && (
         <section className="relative overflow-hidden bg-ink-950 text-white">
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12">
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10">
             {breadcrumb(true)}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7">
                 <Entrance>
                   <span className="inline-block px-3 py-1 text-xs font-semibold bg-brass-500 text-ink-950">
@@ -659,7 +660,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   </h1>
                   <DropCapText
                     text={service.problemIntro}
-                    className="text-[15px] sm:text-base text-slate-200 leading-[1.95] max-w-3xl mt-4"
+                    className="text-base sm:text-lg text-slate-200 leading-[1.95] max-w-3xl mt-4"
                   />
                   {ctaRow(true)}
                 </Entrance>
@@ -676,7 +677,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 </figure>
               </Entrance>
             </div>
-            <div className="mt-10">{summaryStrip(true)}</div>
+            <div className="mt-8">{summaryStrip(true)}</div>
           </div>
         </section>
       )}
@@ -684,11 +685,11 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       <ServiceNav items={navItems} />
 
       {/* Document body */}
-      <section className="py-12 lg:py-14">
+      <section className="py-9 lg:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-            <div className="lg:col-span-8 space-y-12">
+            <div className="lg:col-span-8 space-y-9">
 
               {variant === 0 && (
                 <PhotoGallery items={gallery} layout={galleryLayout} categoryName={service.categoryName} />
@@ -697,14 +698,14 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               {beforeAfterBlock}
 
               <DocSection id="scope" number="01" title="نطاق عمل المكتب الهندسي">
-                <p className="text-sm text-slate-600 mb-5 leading-[1.9]">
+                <p className="text-base text-slate-600 mb-5 leading-[1.9]">
                   يقوم المكتب بإجراء الفحص الهندسي والمساحي الميداني، إعداد وتدقيق المخططات، والرفع عبر المنصات المعتمدة وفق كود البناء السعودي:
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {service.officeScope.map((item, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start gap-3 p-4 bg-white border border-line-strong text-sm text-slate-700 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-20px_rgba(10,17,32,0.4)]"
+                      className="flex items-start gap-3 p-4 bg-white border border-line-strong text-[0.95rem] text-slate-700 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-20px_rgba(10,17,32,0.4)]"
                     >
                       <span className="w-6 h-6 bg-ink-900 flex items-center justify-center shrink-0 mt-0.5">
                         <CheckCircleIcon size={13} className="text-brass-400" />
@@ -728,7 +729,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   {service.targetAudience.map((aud, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center gap-4 py-4 border-b border-line text-[15px] sm:text-base font-semibold text-ink-900"
+                      className="flex items-center gap-4 py-4 border-b border-line text-base sm:text-lg font-semibold text-ink-900"
                     >
                       <span className="w-7 h-7 bg-brass-500/15 border border-brass-600/40 flex items-center justify-center shrink-0">
                         <CheckIcon size={14} className="text-brass-700" />
@@ -755,7 +756,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               {beforeAfterBlock}
 
               <DocSection id="docs" number="04" title="المستندات الأولية المطلوبة">
-                <p className="text-[13px] text-slate-600 mb-4 bg-brass-50 border-r-2 border-brass-600 p-4 leading-[1.9]">
+                <p className="text-sm text-slate-600 mb-4 bg-brass-50 border-r-2 border-brass-600 p-4 leading-[1.9]">
                   <strong>ملاحظة استرشادية: </strong>
                   المستندات المذكورة مبدئية، وقد تطلب الأمانة أو الجهة المنظمة مستندات إضافية بحسب موقع العقار ونوع المعاملة.
                 </p>
@@ -763,14 +764,14 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   {service.preliminaryDocs.map((doc, idx) => (
                     <div
                       key={idx}
-                      className="relative bg-white border border-line-strong border-t-2 border-t-ink-900 p-4 pt-3.5 text-sm text-slate-700 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-20px_rgba(10,17,32,0.4)]"
+                      className="relative bg-white border border-line-strong border-t-2 border-t-ink-900 p-4 pt-3.5 text-[0.95rem] text-slate-700 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-20px_rgba(10,17,32,0.4)]"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <span className="w-5 h-5 border border-line-strong bg-paper flex items-center justify-center shrink-0 mt-0.5">
                           <CheckIcon size={12} className="text-brass-700" />
                         </span>
                         <span className="display-num text-lg text-slate-300">
-                          {(idx + 1).toString().padStart(2, "0")}
+                          {arNum((idx + 1).toString().padStart(2, "0"))}
                         </span>
                       </div>
                       <p className="leading-[1.9] mt-2">{doc}</p>
@@ -788,7 +789,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               <DocSection id="factors" number="05" title="العوامل المحددة للمدة والتكلفة">
                 <div className="border-t border-line">
                   {service.costAndTimeFactors.map((factor, idx) => (
-                    <div key={idx} className="flex items-start gap-2.5 py-3 border-b border-line text-sm text-slate-600">
+                    <div key={idx} className="flex items-start gap-2.5 py-3 border-b border-line text-[0.95rem] text-slate-600">
                       <MinusIcon size={14} className="shrink-0 mt-1.5" />
                       <span className="leading-[1.9]">{factor}</span>
                     </div>
@@ -819,7 +820,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                       href={service.officialSource.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/[0.06] text-white text-xs font-bold hover:bg-white/[0.12] border border-white/20 transition-colors shrink-0"
+                      className="font-data inline-flex items-center gap-2 px-5 py-2.5 bg-white/[0.06] text-white text-xs font-bold hover:bg-white/[0.12] border border-white/20 transition-colors shrink-0"
                     >
                       <span>زيارة المنصة الرسمية</span>
                       <ExternalLinkIcon size={14} />
@@ -837,7 +838,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             </div>
 
             {/* Sidebar */}
-            <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-36">
+            <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-36">
 
               {marginNotes[slug] && (
                 <div className="hidden lg:block">
@@ -861,7 +862,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     href={serviceWhatsAppLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 py-3 px-4 text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors"
+                    className="font-data w-full flex items-center justify-center gap-2 py-3 px-4 text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors"
                   >
                     <WhatsAppIcon size={16} />
                     <span>واتساب عن {service.title}</span>
@@ -871,7 +872,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     href={serviceWhatsAppLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="tap w-full flex items-center justify-center gap-2 py-3 px-4 text-xs font-bold bg-white text-ink-900 hover:bg-mist border border-line-strong transition-colors"
+                    className="font-data tap w-full flex items-center justify-center gap-2 py-3 px-4 text-xs font-bold bg-white text-ink-900 hover:bg-mist border border-line-strong transition-colors"
                   >
                     <WhatsAppIcon size={15} />
                     <span dir="ltr" className="tnum">{officeConfig.phone.display}</span>
@@ -889,13 +890,13 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
           {/* Related Services */}
           {relatedServices.length > 0 && (
-            <div id="related" className="mt-16 scroll-mt-36">
-              <div className="border-t-2 border-ink-900 pt-4 mb-7 flex items-baseline gap-4">
-                <span className="tnum font-display text-xl font-black text-brass-600 shrink-0">
-                  {relatedNumber}
+            <div id="related" className="mt-12 scroll-mt-36">
+              <div className="border-t-2 border-ink-900 pt-4 mb-6 flex items-baseline gap-4">
+                <span className="tnum text-xl font-bold text-brass-600 shrink-0">
+                  {arNum(relatedNumber)}
                 </span>
                 <div>
-                  <h2 className="text-lg sm:text-xl font-extrabold text-ink-900">
+                  <h2 className="text-xl sm:text-[1.4rem] font-extrabold text-ink-900">
                     خدمات هندسية ومساحية مرتبطة
                   </h2>
                   <p className="text-[13px] text-slate-500 mt-1">
@@ -921,7 +922,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
       {/* License comparison link, only on the four compared pages */}
       {comparedLicenseSlugs.includes(slug) && (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
           <Reveal>
             <div className="bg-brass-50 border border-brass-600/40 border-r-4 border-r-brass-600 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
@@ -984,7 +985,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
       {/* Closing band: every service page ends with weight, not a tail */}
       <section className="bg-ink-950 text-white border-t-2 border-brass-600">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
           <Reveal>
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
               <div className="max-w-2xl">
@@ -1003,7 +1004,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   className="tap inline-flex items-center gap-3 text-white hover:text-brass-300 transition-colors"
                 >
                   <WhatsAppIcon size={26} className="shrink-0" />
-                  <span className="tnum font-display text-2xl sm:text-3xl font-black" dir="ltr">
+                  <span className="tnum text-2xl sm:text-3xl font-bold" dir="ltr">
                     {officeConfig.phone.display}
                   </span>
                 </a>
@@ -1011,7 +1012,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   href={serviceWhatsAppLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 text-[13px] font-bold bg-brass-500 text-ink-950 hover:bg-brass-400 transition-colors"
+                  className="font-data inline-flex items-center gap-2 px-7 py-3.5 text-[13px] font-bold bg-brass-500 text-ink-950 hover:bg-brass-400 transition-colors"
                 >
                   <WhatsAppIcon size={16} />
                   <span>استفسار واتساب عن المعاملة</span>

@@ -79,7 +79,7 @@ export default function Navbar() {
             <SiteSearch />
             <a
               href="/#contact-form"
-              className="tap inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors group"
+              className="font-data tap inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors group"
             >
               <span>اطلب استشارة</span>
               <ArrowLeftIcon size={13} className="transition-transform group-hover:-translate-x-1" />
@@ -132,7 +132,7 @@ export default function Navbar() {
             <Link
               href="/#contact-form"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full py-3 text-center text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors"
+              className="font-data w-full py-3 text-center text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors"
             >
               اطلب استشارة المعاملة
             </Link>

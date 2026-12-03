@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
+import { arNum } from "@/lib/utils";
 import {
   motion,
   useReducedMotion,
@@ -53,21 +54,21 @@ export default function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
           {steps.map((step, i) => (
             <motion.li
               key={step.stepNumber}
-              className="relative flex gap-6 pb-9 last:pb-1"
+              className="relative flex gap-6 pb-7 last:pb-1"
               initial={reduce ? { opacity: 0 } : { opacity: 0, x: 32 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-70px" }}
               transition={{ duration: 0.65, delay: i * 0.05, ease: EASE }}
             >
-              <span className="tnum font-display relative z-10 w-14 h-14 shrink-0 bg-paper border-2 border-ink-900 flex items-center justify-center text-lg font-black text-brass-700">
-                {step.stepNumber.toString().padStart(2, "0")}
+              <span className="tnum relative z-10 w-14 h-14 shrink-0 bg-paper border-2 border-ink-900 flex items-center justify-center text-lg font-bold text-brass-700">
+                {arNum(step.stepNumber.toString().padStart(2, "0"))}
               </span>
               <div className="pt-1.5">
                 <div className="flex flex-wrap items-center gap-3">
                   <h3 className="font-bold text-ink-900 text-[15px]">{step.title}</h3>
                   {actorChip(step.actor)}
                 </div>
-                <p className="text-sm text-slate-600 leading-[1.9] mt-1.5 max-w-2xl">
+                <p className="text-[0.95rem] text-slate-600 leading-[1.9] mt-1.5 max-w-2xl">
                   {step.description}
                 </p>
               </div>
@@ -78,7 +79,7 @@ export default function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
 
       {/* Table (small screens): same steps, document presentation.
           No minimum width: every cell wraps inside the phone's width. */}
-      <div className="md:hidden border border-line-strong bg-white">
+      <div className="font-data md:hidden border border-line-strong bg-white">
         <table className="w-full text-sm table-fixed">
           <thead>
             <tr className="bg-ink-900 text-white text-right">
@@ -91,8 +92,8 @@ export default function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
             {steps.map((step) => (
               <tr key={step.stepNumber} id={`step-${step.stepNumber}`} className="border-t border-line align-top">
                 <td className="px-3 py-4">
-                  <span className="tnum font-display text-xl font-black text-brass-600">
-                    {step.stepNumber.toString().padStart(2, "0")}
+                  <span className="tnum text-xl font-bold text-brass-600">
+                    {arNum(step.stepNumber.toString().padStart(2, "0"))}
                   </span>
                 </td>
                 <td className="px-3 py-4">

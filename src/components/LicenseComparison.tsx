@@ -28,13 +28,13 @@ export default function LicenseComparison() {
   return (
     <div>
       {/* Desktop / tablet: a true table */}
-      <div className="hidden md:block border border-line-strong bg-white overflow-hidden">
+      <div className="font-data hidden md:block border border-line-strong bg-white overflow-hidden">
         <table className="w-full text-sm table-fixed">
           <thead>
             <tr className="bg-ink-950 text-white text-right align-top">
               <th className="w-[13rem] px-5 py-4 font-bold text-slate-300 text-[12px]">وجه المقارنة</th>
               {services.map((svc) => (
-                <th key={svc.slug} className="px-5 py-4 font-extrabold text-[15px] leading-snug border-r border-white/10">
+                <th key={svc.slug} className="px-5 py-4 font-bold text-[15px] leading-snug border-r border-white/10">
                   {svc.title}
                 </th>
               ))}
@@ -91,10 +91,10 @@ export default function LicenseComparison() {
       </div>
 
       {/* Mobile: the same comparison, stacked per service */}
-      <div className="md:hidden space-y-5">
+      <div className="font-data md:hidden space-y-5">
         {services.map((svc) => (
           <article key={svc.slug} className="border border-line-strong bg-white">
-            <h3 className="bg-ink-950 text-white font-extrabold text-[15px] px-4 py-3.5 leading-snug">
+            <h3 className="bg-ink-950 text-white font-bold text-[15px] px-4 py-3.5 leading-snug">
               {svc.title}
             </h3>
             <div className="p-4 space-y-4">
