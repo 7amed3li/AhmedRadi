@@ -2,9 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { arNum } from "@/lib/utils";
 import { SITE_URL } from "@/config/officeConfig";
-import { photos } from "@/data/photos";
 import { Reveal, Entrance, WordReveal } from "@/components/anim";
-import { ParallaxImg } from "@/components/Parallax";
 import FaqAccordion from "@/components/FaqAccordion";
 import {
   WhatsAppIcon,
@@ -387,43 +385,29 @@ export default function HamedMohamedPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      {/* Hero: name and role, then his photo, then one paragraph and
-          one action. On desktop the photo takes the side column. */}
+      {/* Hero: typographic, no photo (Hamed's order). Name and role at
+          display size across the full width, one paragraph, one action,
+          then the register row. */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-10 sm:pb-12">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
-          <div className="lg:col-span-7 lg:row-start-1">
+        <div>
+          <div>
             <Entrance>
               <div className="doc-kicker">
                 <span>المبرمج والمصمم</span>
               </div>
-              <h1 className="font-display font-black text-ink-900 leading-[1.3] text-[2.75rem] sm:text-6xl lg:text-[5.4rem] mt-4">
+              <h1 className="font-display font-black text-ink-900 leading-[1.25] text-[3.25rem] sm:text-7xl lg:text-[7.5rem] mt-5">
                 حامد محمد
               </h1>
-              <p className="font-data font-bold text-slate-700 text-base sm:text-lg mt-3">
+              <p className="font-data font-bold text-slate-700 text-lg sm:text-xl lg:text-2xl mt-4">
                 مصمم ومبرمج مواقع للمكاتب الهندسية والشركات في السعودية
               </p>
+              <div className="h-[3px] bg-brass-600 w-24 mt-7" aria-hidden="true" />
             </Entrance>
           </div>
 
-          <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2">
-            <Entrance delay={0.1} className="lg:h-full lg:flex lg:flex-col">
-              <div className="relative aspect-[4/5] lg:aspect-auto lg:flex-1 lg:min-h-0 lg:max-h-[600px] w-full max-w-sm mx-auto lg:max-w-none ring-1 ring-line overflow-hidden">
-                <ParallaxImg
-                  src={photos.hamedPortrait.src}
-                  alt={photos.hamedPortrait.alt}
-                  sizes="(max-width: 1024px) 90vw, 40vw"
-                  priority
-                  className="absolute inset-0"
-                  imgClassName="object-top"
-                />
-              </div>
-              <div className="h-[3px] bg-brass-600 w-1/3 mt-4" aria-hidden="true" />
-            </Entrance>
-          </div>
-
-          <div className="lg:col-span-7 lg:row-start-2">
+          <div className="mt-9">
             <Entrance delay={0.16}>
-              <p className="text-lg leading-[1.95] text-slate-600 max-w-2xl">
+              <p className="text-lg sm:text-xl leading-[1.95] text-slate-600 max-w-3xl">
                 الموقع الذي تتصفحه الآن من تصميمي وبرمجتي وكتابتي، من أول
                 سطر في الكود إلى آخر جملة تقرأها، فاعتبره عينة حية لما
                 أقدمه: ما تراه هنا هو مستوى العمل نفسه الذي سيصلك في
