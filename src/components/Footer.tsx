@@ -170,7 +170,7 @@ export default function Footer() {
                   <WhatsAppIcon size={14} />
                   تواصل واتساب
                 </span>
-                <span dir="ltr" className="display-num block text-[1.7rem] text-white group-hover:text-brass-300 transition-colors">
+                <span className="display-num block text-[1.7rem] text-white group-hover:text-brass-300 transition-colors">
                   {officeConfig.phone.display}
                 </span>
               </a>

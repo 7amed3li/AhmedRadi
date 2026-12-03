@@ -875,7 +875,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     className="font-data tap w-full flex items-center justify-center gap-2 py-3 px-4 text-xs font-bold bg-white text-ink-900 hover:bg-mist border border-line-strong transition-colors"
                   >
                     <WhatsAppIcon size={15} />
-                    <span dir="ltr" className="tnum">{officeConfig.phone.display}</span>
+                    <span className="tnum">{officeConfig.phone.display}</span>
                   </a>
 
                   <PrintButton label="اطبع ملخص الخدمة" />
@@ -975,7 +975,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
         <div style={{ borderTop: "1.5px solid #0a1120", marginTop: "20px", paddingTop: "10px", fontSize: "12px", lineHeight: 2 }}>
           <p>
-            واتساب: <span dir="ltr">{officeConfig.phone.display}</span>
+            واتساب: <span>{officeConfig.phone.display}</span>
             {officeConfig.workingHours?.showHoursOnSite &&
               ` | أوقات العمل: ${officeConfig.workingHours.days}، ${officeConfig.workingHours.hours}`}
           </p>
@@ -1004,7 +1004,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   className="tap inline-flex items-center gap-3 text-white hover:text-brass-300 transition-colors"
                 >
                   <WhatsAppIcon size={26} className="shrink-0" />
-                  <span className="tnum text-2xl sm:text-3xl font-bold" dir="ltr">
+                  <span className="tnum text-2xl sm:text-3xl font-bold">
                     {officeConfig.phone.display}
                   </span>
                 </a>

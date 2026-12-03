@@ -158,7 +158,7 @@ export function Counter({
   }, [inView, reduce, value]);
 
   return (
-    <span ref={ref} dir="ltr" className={className}>
+    <span ref={ref} className={className}>
       {arNum(value)}
     </span>
   );
