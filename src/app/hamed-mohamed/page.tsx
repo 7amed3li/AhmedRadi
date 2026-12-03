@@ -433,12 +433,9 @@ export default function HamedMohamedPage() {
                   <ExternalLinkIcon size={13} />
                 </a>
               </div>
-              <div className="border-t border-line mt-8 pt-4 flex flex-wrap gap-x-6 gap-y-2 font-data text-xs text-slate-600">
-                <span>مهندس حاسوب</span>
-                <span>أعمل عن بعد من تركيا</span>
-                <span>أخدم عملاء في السعودية وخارجها</span>
-                <span>أرد في نفس اليوم</span>
-              </div>
+              <p className="font-data text-xs text-slate-600 mt-4">
+                أرد عليك بنفسي في نفس اليوم
+              </p>
             </Entrance>
           </div>
         </div>
@@ -612,9 +609,6 @@ export default function HamedMohamedPage() {
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mt-8">
           <QuoteButton />
-          <span className="font-data text-xs text-slate-600">
-            أرد عليك بنفسي في نفس اليوم
-          </span>
         </div>
       </section>
 
@@ -811,7 +805,7 @@ export default function HamedMohamedPage() {
               عندك مشروع موقع أو نظام؟
             </h2>
             <p className="text-lg leading-[1.95] text-slate-300 mt-4 max-w-3xl">
-              اكتب لي على واتساب وأرد عليك بنفسي في نفس اليوم. نحدد من أول
+              اكتب لي على واتساب، ونتكلم عن مشروعك من غير أي التزام. نحدد من أول
               محادثة ما يحتاجه مشروعك فعلاً وما لا يحتاجه، ويصلك عرض سعر
               مكتوب ثابت قبل أن نبدأ. أعمل عن بعد من تركيا، وأخدم عملاء في
               السعودية وخارجها.
