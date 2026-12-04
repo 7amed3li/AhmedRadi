@@ -624,10 +624,12 @@ export default function HamedMohamedPage() {
           {offerings.map((o, i) => (
             <Reveal key={o.title} delay={i * 0.06}>
               <div className="h-full bg-white ring-1 ring-line p-6 sm:p-7">
-                <span className="w-11 h-11 flex items-center justify-center bg-paper ring-1 ring-line text-ink-900">
-                  <o.icon size={20} />
-                </span>
-                <h3 className="font-bold text-ink-900 text-xl mt-4">{o.title}</h3>
+                <div className="flex items-center gap-3">
+                  <span className="w-11 h-11 shrink-0 flex items-center justify-center bg-paper ring-1 ring-line text-ink-900">
+                    <o.icon size={20} />
+                  </span>
+                  <h3 className="font-bold text-ink-900 text-xl">{o.title}</h3>
+                </div>
                 <p className="text-slate-600 leading-[1.95] mt-2">{o.body}</p>
                 <p className="font-data text-[13px] font-bold text-ink-900 mt-5 mb-2.5">
                   ستستلم
