@@ -690,7 +690,7 @@ export default function HamedMohamedPage() {
                   {s.body}
                 </p>
                 <p className="font-data text-[13px] text-slate-600 border-t border-line mt-4 pt-3">
-                  <span className="font-bold text-ink-900">تستلم: </span>
+                  <span className="font-bold">تستلم: </span>
                   {s.deliverable}
                 </p>
               </div>
