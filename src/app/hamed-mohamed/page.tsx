@@ -680,10 +680,12 @@ export default function HamedMohamedPage() {
           {steps.map((s, i) => (
             <Reveal key={s.n} delay={i * 0.06}>
               <div className="h-full bg-white ring-1 ring-line p-6">
-                <span className="tnum font-display block text-4xl text-ink-900">
-                  {arNum(s.n)}
-                </span>
-                <h3 className="font-bold text-ink-900 text-lg mt-3">{s.title}</h3>
+                <div className="flex items-baseline gap-3">
+                  <span className="tnum font-display text-3xl text-ink-900 shrink-0">
+                    {arNum(s.n)}
+                  </span>
+                  <h3 className="font-bold text-ink-900 text-lg">{s.title}</h3>
+                </div>
                 <p className="text-slate-600 leading-[1.95] mt-2 text-[15px]">
                   {s.body}
                 </p>

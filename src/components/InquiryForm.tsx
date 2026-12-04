@@ -66,15 +66,17 @@ export default function InquiryForm({ defaultServiceSlug = "" }: InquiryFormProp
       </div>
 
       {submitted ? (
-        <div className="bg-paper border border-line p-8 text-center space-y-3">
-          <div className="w-12 h-12 mx-auto bg-ink-900 flex items-center justify-center text-brass-400">
-            <CheckCircleIcon size={24} />
+        <div className="bg-paper border border-line p-8 text-right">
+          <div className="flex items-center gap-3">
+            <div className="w-11 h-11 shrink-0 bg-ink-900 flex items-center justify-center text-brass-400">
+              <CheckCircleIcon size={22} />
+            </div>
+            <h4 className="text-lg font-bold text-ink-900">تم استلام استفسارك بنجاح</h4>
           </div>
-          <h4 className="text-lg font-bold text-ink-900">تم استلام استفسارك بنجاح</h4>
-          <p className="text-sm text-slate-600 leading-[1.9]">
+          <p className="text-sm text-slate-600 leading-[1.9] mt-3">
             شكراً لتواصلك يا أستاذ {formData.fullName}. جاري فتح محادثة واتساب لتأكيد الاستفسار وإرفاق صورة الصك.
           </p>
-          <div className="pt-2">
+          <div className="pt-3">
             <button
               type="button"
               onClick={() => setSubmitted(false)}

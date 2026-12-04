@@ -598,8 +598,10 @@ export default function HomePage() {
             {standards.map((item, i) => (
               <Item key={item.n}>
                 <div className="border-t border-white/15 pt-6">
-                  <span className="display-num text-6xl text-brass-500/85 block">{arNum(item.n)}</span>
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-white mt-5 leading-snug">{item.t}</h3>
+                  <div className="flex items-baseline gap-4">
+                    <span className="display-num text-4xl text-brass-500/85 shrink-0">{arNum(item.n)}</span>
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-white leading-snug">{item.t}</h3>
+                  </div>
                   {i === 0 ? (
                     <DropCapText
                       text={item.d}
