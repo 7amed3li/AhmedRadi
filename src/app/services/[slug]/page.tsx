@@ -404,17 +404,17 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const relatedNumber = service.officialSource ? "08" : "07";
 
   const navItems = [
-    { id: "scope", label: "نطاق عمل المكتب الهندسي" },
-    { id: "audience", label: "الفئات المستفيدة من الخدمة" },
-    { id: "steps", label: "خطوات المعاملة والأدوار المتبادلة" },
-    { id: "docs", label: "المستندات الأولية المطلوبة" },
-    { id: "factors", label: "العوامل المحددة للمدة والتكلفة" },
-    ...(service.officialSource ? [{ id: "source", label: "المرجع الحكومي المعتمد" }] : []),
+    { id: "scope", label: "نطاق العمل" },
+    { id: "audience", label: "الفئات المستفيدة" },
+    { id: "steps", label: "خطوات المعاملة" },
+    { id: "docs", label: "المستندات المطلوبة" },
+    { id: "factors", label: "المدة والتكلفة" },
+    ...(service.officialSource ? [{ id: "source", label: "المرجع الحكومي" }] : []),
     ...(service.faqs && service.faqs.length > 0
-      ? [{ id: "faq", label: `الأسئلة الشائعة حول ${service.title}` }]
+      ? [{ id: "faq", label: "الأسئلة الشائعة" }]
       : []),
     ...(relatedServices.length > 0
-      ? [{ id: "related", label: "خدمات هندسية ومساحية مرتبطة" }]
+      ? [{ id: "related", label: "خدمات مرتبطة" }]
       : []),
   ];
 
