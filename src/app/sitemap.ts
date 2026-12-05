@@ -9,20 +9,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 2026-12-03: every page was rebuilt in the 2-3 Dec redesign, font pass
   // and polish round. 2026-12-05: the occupancy-certificate and
   // land-fencing-license pages gained verified Balady figures (fees, fines,
-  // durations, specs). Those two carry the newer date; the rest keep 2026-12-03.
+  // durations, specs). 2026-12-06: the building-license page gained the
+  // verified Balady fee table and the developer page fixed two stale
+  // language counts. Those pages carry the newer dates; the rest keep
+  // 2026-12-03.
   const rebuildDate = "2026-12-03";
   const guideUpdateDate = "2026-12-05";
   const guideUpdatedSlugs = new Set([
     "occupancy-certificate",
     "land-fencing-license",
   ]);
+  const secondUpdateDate = "2026-12-06";
+  const secondUpdatedSlugs = new Set(["building-license"]);
   const services = getAllServices();
 
   const serviceUrls = services.map((service) => ({
     url: `${baseUrl}/services/${service.slug}`,
-    lastModified: guideUpdatedSlugs.has(service.slug)
-      ? guideUpdateDate
-      : rebuildDate,
+    lastModified: secondUpdatedSlugs.has(service.slug)
+      ? secondUpdateDate
+      : guideUpdatedSlugs.has(service.slug)
+        ? guideUpdateDate
+        : rebuildDate,
     changeFrequency: "weekly" as const,
     priority: 0.85,
   }));
@@ -41,9 +48,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      // The developer's page: created 2026-12-03, its own honest lastmod.
+      // The developer's page: created 2026-12-03, last content change
+      // 2026-12-06 (two stale language counts fixed).
       url: `${baseUrl}/hamed-mohamed`,
-      lastModified: "2026-12-03",
+      lastModified: "2026-12-06",
       changeFrequency: "monthly" as const,
       priority: 0.7,
     },
