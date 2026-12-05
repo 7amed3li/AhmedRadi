@@ -6,12 +6,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL.replace(/\/+$/, "");
   // Honest, stable lastmod: bump ONLY when page content actually changes.
   // Stamping "today" on every build teaches Google to distrust the sitemap.
-  const currentDate = "2026-11-21";
+  // 2026-12-03: every page was rebuilt in the 2-3 Dec redesign, font pass
+  // and polish round. 2026-12-05: the occupancy-certificate and
+  // land-fencing-license pages gained verified Balady figures (fees, fines,
+  // durations, specs). Those two carry the newer date; the rest keep 2026-12-03.
+  const rebuildDate = "2026-12-03";
+  const guideUpdateDate = "2026-12-05";
+  const guideUpdatedSlugs = new Set([
+    "occupancy-certificate",
+    "land-fencing-license",
+  ]);
   const services = getAllServices();
 
   const serviceUrls = services.map((service) => ({
     url: `${baseUrl}/services/${service.slug}`,
-    lastModified: currentDate,
+    lastModified: guideUpdatedSlugs.has(service.slug)
+      ? guideUpdateDate
+      : rebuildDate,
     changeFrequency: "weekly" as const,
     priority: 0.85,
   }));
@@ -19,14 +30,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: `${baseUrl}/`,
-      lastModified: currentDate,
-      changeFrequency: "daily" as const,
+      lastModified: rebuildDate,
+      changeFrequency: "weekly" as const,
       priority: 1.0,
     },
     {
       url: `${baseUrl}/services`,
-      lastModified: currentDate,
-      changeFrequency: "daily" as const,
+      lastModified: rebuildDate,
+      changeFrequency: "weekly" as const,
       priority: 0.9,
     },
     {
