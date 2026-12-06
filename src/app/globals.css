@@ -256,7 +256,10 @@ html {
   float: right;
   font-family: var(--font-display);
   font-weight: 700;
-  color: currentColor;
+  /* Always ink on paper: the cap sits on a paper background in every
+     header variant, so it must not inherit the paragraph colour, which
+     is pale slate on the dark heroes and nearly unreadable on paper. */
+  color: var(--color-ink-900);
   border: 1.5px solid var(--color-brass-600);
   background: var(--color-paper);
   font-size: 2.6rem;
