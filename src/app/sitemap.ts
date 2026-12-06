@@ -11,8 +11,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // land-fencing-license pages gained verified Balady figures (fees, fines,
   // durations, specs). 2026-12-06: the building-license page gained the
   // verified Balady fee table and the developer page fixed two stale
-  // language counts. Those pages carry the newer dates; the rest keep
-  // 2026-12-03.
+  // language counts, and the renew-building-license page gained the
+  // verified Balady renewal fee table. Those pages carry the newer dates;
+  // the rest keep 2026-12-03.
   const rebuildDate = "2026-12-03";
   const guideUpdateDate = "2026-12-05";
   const guideUpdatedSlugs = new Set([
@@ -20,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "land-fencing-license",
   ]);
   const secondUpdateDate = "2026-12-06";
-  const secondUpdatedSlugs = new Set(["building-license"]);
+  const secondUpdatedSlugs = new Set(["building-license", "renew-building-license"]);
   const services = getAllServices();
 
   const serviceUrls = services.map((service) => ({
