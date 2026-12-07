@@ -12,8 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // durations, specs). 2026-12-06: the building-license page gained the
   // verified Balady fee table and the developer page fixed two stale
   // language counts, and the renew-building-license page gained the
-  // verified Balady renewal fee table. Those pages carry the newer dates;
-  // the rest keep 2026-12-03.
+  // verified Balady renewal fee table. 2026-12-07: the
+  // modify-building-license page gained the verified Balady modification
+  // facts (service name, fee truth, 10-day duration, requirements).
+  // Those pages carry the newer dates; the rest keep 2026-12-03.
   const rebuildDate = "2026-12-03";
   const guideUpdateDate = "2026-12-05";
   const guideUpdatedSlugs = new Set([
@@ -22,15 +24,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]);
   const secondUpdateDate = "2026-12-06";
   const secondUpdatedSlugs = new Set(["building-license", "renew-building-license"]);
+  const thirdUpdateDate = "2026-12-07";
+  const thirdUpdatedSlugs = new Set(["modify-building-license"]);
   const services = getAllServices();
 
   const serviceUrls = services.map((service) => ({
     url: `${baseUrl}/services/${service.slug}`,
-    lastModified: secondUpdatedSlugs.has(service.slug)
-      ? secondUpdateDate
-      : guideUpdatedSlugs.has(service.slug)
-        ? guideUpdateDate
-        : rebuildDate,
+    lastModified: thirdUpdatedSlugs.has(service.slug)
+      ? thirdUpdateDate
+      : secondUpdatedSlugs.has(service.slug)
+        ? secondUpdateDate
+        : guideUpdatedSlugs.has(service.slug)
+          ? guideUpdateDate
+          : rebuildDate,
     changeFrequency: "weekly" as const,
     priority: 0.85,
   }));
