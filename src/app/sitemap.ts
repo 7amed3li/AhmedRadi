@@ -31,11 +31,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const thirdUpdatedSlugs = new Set(["modify-building-license"]);
   const fourthUpdateDate = "2026-12-10";
   const fourthUpdatedSlugs = new Set(["residential-to-commercial"]);
+  // 2026-12-11: the deed-update page gained the verified Ministry of
+  // Justice facts (service name, 3 request types, 6 steps, 4
+  // requirements, 3 working days, fee honesty).
+  const fifthUpdateDate = "2026-12-11";
+  const fifthUpdatedSlugs = new Set(["deed-update"]);
   const services = getAllServices();
 
   const serviceUrls = services.map((service) => ({
     url: `${baseUrl}/services/${service.slug}`,
-    lastModified: fourthUpdatedSlugs.has(service.slug)
+    lastModified: fifthUpdatedSlugs.has(service.slug)
+      ? fifthUpdateDate
+      : fourthUpdatedSlugs.has(service.slug)
       ? fourthUpdateDate
       : thirdUpdatedSlugs.has(service.slug)
       ? thirdUpdateDate
