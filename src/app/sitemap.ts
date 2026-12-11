@@ -33,9 +33,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const fourthUpdatedSlugs = new Set(["residential-to-commercial"]);
   // 2026-12-11: the deed-update page gained the verified Ministry of
   // Justice facts (service name, 3 request types, 6 steps, 4
-  // requirements, 3 working days, fee honesty).
+  // requirements, 3 working days, fee honesty). Same day, the
+  // cadastral-report page gained the verified Balady facts (3
+  // requirements, 10-day stage, fee calculator, 3-year validity).
   const fifthUpdateDate = "2026-12-11";
-  const fifthUpdatedSlugs = new Set(["deed-update"]);
+  const fifthUpdatedSlugs = new Set(["deed-update", "cadastral-report"]);
   const services = getAllServices();
 
   const serviceUrls = services.map((service) => ({
