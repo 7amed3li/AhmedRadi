@@ -15,14 +15,14 @@ export default function NotFound() {
           عذراً، قد يكون الرابط الذي طلبته قد تغير أو تم نقله. يمكنك العودة للصفحة الرئيسية أو تصفح دليل الخدمات الهندسية.
         </p>
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <Link
+          <Link prefetch={false}
             href="/"
             className="inline-flex items-center gap-2 px-6 py-3 bg-ink-900 text-white text-xs font-bold hover:bg-ink-800 transition-colors group"
           >
             <span>الصفحة الرئيسية</span>
             <ArrowLeftIcon size={14} className="transition-transform group-hover:-translate-x-1" />
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/services"
             className="inline-flex items-center gap-2 px-6 py-3 bg-white border border-line-strong text-slate-800 text-xs font-bold hover:bg-mist transition-colors"
           >

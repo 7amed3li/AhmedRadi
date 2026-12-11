@@ -2,8 +2,6 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { getAllServices } from "@/data/servicesData";
-import { generalFaqs } from "@/data/siteContent";
 import { SearchIcon, CloseIcon, ArrowLeftIcon } from "@/components/Icons";
 
 interface SearchEntry {
@@ -13,44 +11,6 @@ interface SearchEntry {
   href: string;
 }
 
-const pageEntries: SearchEntry[] = [
-  { type: "قسم", title: "الرئيسية", snippet: "مكتب أحمد راضي للاستشارات الهندسية والمساحية", href: "/" },
-  { type: "قسم", title: "دليل الخدمات", snippet: "الخدمات الهندسية والمساحية في السعودية", href: "/services" },
-  { type: "قسم", title: "حدد حالة عقارك", snippet: "مساعد توجيه المعاملة الهندسية", href: "/#property-finder" },
-  { type: "قسم", title: "قائمة تجهيز مستندات المعاملة", snippet: "أداة تجهيز المستندات الأولية المطلوبة لأي خدمة", href: "/#checklist" },
-  { type: "قسم", title: "آلية العمل", snippet: "مسار إنجاز المعاملة من الصك إلى الاعتماد", href: "/#process" },
-  { type: "قسم", title: "المعايير المهنية", snippet: "النزاهة الفنية والشفافية مع العميل", href: "/#trust" },
-  { type: "قسم", title: "الأسئلة الشائعة", snippet: "إجابات واضحة ومسؤولة حول المعاملات الهندسية", href: "/#faq" },
-];
-
-function buildIndex(): SearchEntry[] {
-  const services = getAllServices();
-  const entries: SearchEntry[] = [...pageEntries];
-  for (const svc of services) {
-    entries.push({
-      type: "خدمة",
-      title: svc.title,
-      snippet: svc.shortDescription,
-      href: `/services/${svc.slug}`,
-    });
-  }
-  for (const faq of generalFaqs) {
-    entries.push({ type: "سؤال شائع", title: faq.question, snippet: faq.answer, href: "/#faq" });
-  }
-  for (const svc of services) {
-    for (const faq of svc.faqs ?? []) {
-      entries.push({
-        type: "سؤال شائع",
-        title: faq.question,
-        snippet: svc.title,
-        href: `/services/${svc.slug}#faq`,
-      });
-    }
-  }
-  return entries;
-}
-
-const INDEX = buildIndex();
 
 /** Arabic-insensitive matching: hamza/taa/yaa variants and diacritics
  *  all fold to one form, so typing finds the text however it is written. */
@@ -67,12 +27,12 @@ function normalize(text: string): string {
     .trim();
 }
 
-function search(query: string): SearchEntry[] {
+function search(index: SearchEntry[], query: string): SearchEntry[] {
   const q = normalize(query);
-  if (!q) return INDEX.filter((e) => e.type !== "سؤال شائع").slice(0, 12);
+  if (!q) return index.filter((e) => e.type !== "سؤال شائع").slice(0, 12);
   const tokens = q.split(" ");
   const scored: { entry: SearchEntry; score: number }[] = [];
-  for (const entry of INDEX) {
+  for (const entry of index) {
     const title = normalize(entry.title);
     const body = normalize(`${entry.title} ${entry.snippet}`);
     if (!tokens.every((t) => body.includes(t))) continue;
@@ -96,7 +56,24 @@ export default function SiteSearch() {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
-  const results = useMemo(() => search(query), [query]);
+  const [index, setIndex] = useState<SearchEntry[]>([]);
+  const results = useMemo(() => search(index, query), [index, query]);
+
+  /* The search index is a static JSON built from the same service
+     data; it downloads on first open, not with every page. */
+  useEffect(() => {
+    if (!open || index.length) return;
+    let cancelled = false;
+    fetch("/search-index.json")
+      .then((r) => r.json())
+      .then((data: SearchEntry[]) => {
+        if (!cancelled) setIndex(data);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [open, index.length]);
 
   useEffect(() => {
     setActive(0);

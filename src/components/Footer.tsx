@@ -1,6 +1,4 @@
-"use client";
-
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { arNum } from "@/lib/utils";
 import Link from "next/link";
 import Image from "next/image";
@@ -33,13 +31,14 @@ const platforms = [
   { name: "البورصة العقارية", url: "https://srem.moj.gov.sa" },
 ];
 
-export default function Footer() {
-  const [currentYear, setCurrentYear] = useState(2026);
-  const services = getAllServices();
+async function currentYear() {
+  "use cache";
+  return new Date().getFullYear();
+}
 
-  useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
-  }, []);
+export default async function Footer() {
+  const year = await currentYear();
+  const services = getAllServices();
 
   return (
     <footer className="relative bg-ink-950 text-slate-300 pb-24 md:pb-10">
@@ -48,7 +47,7 @@ export default function Footer() {
         <ParallaxImg
           src={photos.facadeGlass.src}
           alt={photos.facadeGlass.alt}
-          sizes="100vw"
+          sizes="(max-width: 768px) 100vw, 1200px"
           className="absolute inset-0"
         />
         <div className="absolute inset-0 bg-ink-950/55" />
@@ -123,7 +122,7 @@ export default function Footer() {
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-[13px]">
               {services.map((svc) => (
                 <li key={svc.slug}>
-                  <Link href={`/services/${svc.slug}`} className={footerLinkClass}>
+                  <Link prefetch={false} href={`/services/${svc.slug}`} className={footerLinkClass}>
                     {svc.title}
                   </Link>
                 </li>
@@ -210,9 +209,9 @@ export default function Footer() {
             هذا الموقع يمثل مكتب {officeConfig.engineerName} للاستشارات الهندسية وهو كيان هندسي مهني مستقل وليس موقعاً تابعاً لوزارة البلديات والإسكان أو منصة بلدي أو أي جهة حكومية. جميع الرسوم والاشتراطات والمدد المذكورة تخضع للتنظيمات البلدية الرسمية السارية واكتمال المستندات وتُراجع دائماً من المصادر الحكومية المعتمدة وقت تقديم المعاملة.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 pt-2 text-xs">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-400 pt-2 text-xs">
             <p>
-              جميع الحقوق محفوظة © {arNum(currentYear)} مكتب {officeConfig.engineerName} للاستشارات الهندسية.
+              جميع الحقوق محفوظة © {arNum(year)} مكتب {officeConfig.engineerName} للاستشارات الهندسية.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
               <span>
@@ -226,7 +225,7 @@ export default function Footer() {
                   حامد محمد
                 </a>
               </span>
-              <Link href="/services" className="tap hover:text-slate-200 transition-colors">
+              <Link prefetch={false} href="/services" className="tap hover:text-slate-200 transition-colors">
                 دليل الخدمات
               </Link>
               <a href="/#contact-form" className="tap hover:text-slate-200 transition-colors">

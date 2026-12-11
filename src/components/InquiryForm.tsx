@@ -1,19 +1,18 @@
 "use client";
 
 import React, { useState } from "react";
-import { getAllServices } from "@/data/servicesData";
 import { officeConfig, buildWhatsAppLink } from "@/config/officeConfig";
 import { WhatsAppIcon, CheckCircleIcon, AlertCircleIcon } from "@/components/Icons";
 
 interface InquiryFormProps {
+  services: { slug: string; title: string }[];
   defaultServiceSlug?: string;
 }
 
 const inputClass =
   "w-full px-3.5 py-3 border border-line-strong bg-white text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-brass-600 focus:ring-2 focus:ring-brass-500/20 transition-colors";
 
-export default function InquiryForm({ defaultServiceSlug = "" }: InquiryFormProps) {
-  const services = getAllServices();
+export default function InquiryForm({ services, defaultServiceSlug = "" }: InquiryFormProps) {
 
   const [formData, setFormData] = useState({
     fullName: "",

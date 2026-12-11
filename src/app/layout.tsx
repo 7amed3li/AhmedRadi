@@ -24,16 +24,18 @@ const naskh = Noto_Naskh_Arabic({
 
 const plex = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
-  weight: ["400", "600", "700"],
+  weight: ["400", "700"],
   variable: "--font-plex",
   display: "swap",
+  preload: false,
 });
 
 const ruqaa = Aref_Ruqaa({
   subsets: ["arabic"],
-  weight: ["400", "700"],
+  weight: ["400"],
   variable: "--font-ruqaa",
-  display: "swap",
+  display: "optional",
+  preload: false,
 });
 
 export const viewport: Viewport = {

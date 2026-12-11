@@ -1,14 +1,55 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 
-/**
- * Parallax layer for full-bleed photo bands: the layer is taller than
- * its frame and drifts against the scroll. Static under reduced motion.
- * Place inside a relative, overflow-hidden parent.
- */
+/* Scroll drift without a library: one rAF-throttled scroll listener
+ * per layer, direct style writes, no re-renders. Static under
+ * reduced motion. */
+
+/* One shared scroll listener for every parallax layer on the page. */
+const parallaxJobs = new Set<() => void>();
+let parallaxRaf = 0;
+function parallaxTick() {
+  if (parallaxRaf) return;
+  parallaxRaf = requestAnimationFrame(() => {
+    parallaxRaf = 0;
+    parallaxJobs.forEach((job) => job());
+  });
+}
+
+function useParallax<T extends HTMLElement>(
+  ref: React.RefObject<T | null>,
+  apply: (el: T, progress: number) => void,
+) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const update = () => {
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (rect.bottom < 0 || rect.top > vh) return;
+      const progress = (vh - rect.top) / (vh + rect.height);
+      apply(el, Math.min(1, Math.max(0, progress)));
+    };
+    parallaxJobs.add(update);
+    if (parallaxJobs.size === 1) {
+      window.addEventListener("scroll", parallaxTick, { passive: true });
+      window.addEventListener("resize", parallaxTick);
+    }
+    update();
+    return () => {
+      parallaxJobs.delete(update);
+      if (parallaxJobs.size === 0) {
+        window.removeEventListener("scroll", parallaxTick);
+        window.removeEventListener("resize", parallaxTick);
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ref]);
+}
+
 export function ParallaxLayer({
   children,
   amount = 44,
@@ -17,33 +58,21 @@ export function ParallaxLayer({
   amount?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
+  const innerRef = useRef<HTMLDivElement>(null);
+  useParallax(ref, (_el, p) => {
+    if (innerRef.current) {
+      innerRef.current.style.transform = `translateY(${(-amount + p * amount * 2).toFixed(1)}px)`;
+    }
   });
-  const y = useTransform(scrollYProgress, [0, 1], [-amount, amount]);
-
   return (
-    <div ref={ref} className="absolute inset-0 overflow-hidden" aria-hidden={false}>
-      <motion.div
-        className="absolute inset-x-0 -top-16 -bottom-16"
-        style={{ y: reduce ? 0 : y }}
-      >
+    <div ref={ref} className="absolute inset-0 overflow-hidden">
+      <div ref={innerRef} className="absolute inset-x-0 -top-16 -bottom-16">
         {children}
-      </motion.div>
+      </div>
     </div>
   );
 }
 
-/**
- * Inner parallax for a single photograph: the frame stays put while the
- * image itself drifts inside it as the frame crosses the viewport.
- * The image layer is taller than the frame (9% bleed on each side) and
- * translates by `amount` percent of its own height in each direction.
- * Static under reduced motion. The component renders its own frame, so
- * give it the frame's sizing classes (aspect, height, absolute inset).
- */
 export function ParallaxImg({
   src,
   alt,
@@ -62,28 +91,25 @@ export function ParallaxImg({
   imgClassName?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
+  const innerRef = useRef<HTMLDivElement>(null);
+  useParallax(ref, (_el, p) => {
+    if (innerRef.current) {
+      innerRef.current.style.transform = `translateY(${(-amount + p * amount * 2).toFixed(2)}%)`;
+    }
   });
-  const y = useTransform(scrollYProgress, [0, 1], [`-${amount}%`, `${amount}%`]);
-
   return (
     <div ref={ref} className={`overflow-hidden ${className}`}>
-      <motion.div
-        className="absolute inset-x-0 -inset-y-[9%]"
-        style={{ y: reduce ? "0%" : y }}
-      >
+      <div ref={innerRef} className="absolute inset-x-0 -inset-y-[9%]">
         <Image
           src={src}
           alt={alt}
           fill
           sizes={sizes}
           priority={priority}
+          quality={68}
           className={`object-cover ${imgClassName}`}
         />
-      </motion.div>
+      </div>
     </div>
   );
 }

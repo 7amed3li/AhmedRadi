@@ -3,12 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { officeConfig, buildWhatsAppLink } from "@/config/officeConfig";
 import EditorialServiceIndex from "@/components/EditorialServiceIndex";
-import ServiceShowcase from "@/components/ServiceShowcase";
-import PropertyFinder from "@/components/PropertyFinder";
 import FaqAccordion from "@/components/FaqAccordion";
-import InquiryForm from "@/components/InquiryForm";
-import CategoryShowcase from "@/components/CategoryShowcase";
 import { NajdiBand } from "@/components/Pattern";
+import LazySection from "@/components/LazySection";
 import { Reveal, Entrance, Stagger, Item, Counter, WordReveal } from "@/components/anim";
 import { arNum } from "@/lib/utils";
 import { ParallaxLayer, ParallaxImg } from "@/components/Parallax";
@@ -18,11 +15,9 @@ import OfficeSeal from "@/components/OfficeSeal";
 import AvailabilityStatus from "@/components/AvailabilityStatus";
 import DropCapText from "@/components/DropCap";
 import { PullQuote } from "@/components/MarginNote";
-import ChecklistGenerator from "@/components/ChecklistGenerator";
-import HorizontalGallery from "@/components/HorizontalGallery";
 import { serviceCategories } from "@/data/servicesData";
 import { photos } from "@/data/photos";
-import { getServiceBySlug } from "@/data/servicesData";
+import { getAllServices, getServiceBySlug } from "@/data/servicesData";
 import { generalFaqs } from "@/data/siteContent";
 import {
   WhatsAppIcon,
@@ -189,13 +184,14 @@ export default function HomePage() {
             alt={photos.heroRiyadh.alt}
             fill
             priority
-            sizes="100vw"
+            quality={60}
+            sizes="(max-width: 768px) 100vw, 1200px"
             className="object-cover kenburns"
           />
         </div>
         {/* The hero film (desktop only, graded like the photographs);
             the Riyadh photograph above stays as poster and fallback. */}
-        <HeroVideo poster={photos.heroRiyadh.src} />
+        <HeroVideo />
         <div className="absolute inset-0 bg-ink-950/70" />
         <HeroCurtain />
 
@@ -209,21 +205,21 @@ export default function HomePage() {
 
           <div className="flex-1 flex flex-col justify-end pb-8 pt-10 sm:pb-12 sm:pt-14 max-w-4xl">
             <h1 className="text-[2.75rem] sm:text-6xl lg:text-[5.4rem] font-black text-white leading-[1.3]">
-              <Entrance delay={0.45} className="block">
+              <Entrance delay={0.15} className="block">
                 <span className="block">من صك العقار إلى المخططات والرخصة،</span>
               </Entrance>
-              <Entrance delay={0.6} className="block">
+              <Entrance delay={0.25} className="block">
                 <span className="block">بخطوات هندسية واضحة وموثوقة</span>
               </Entrance>
             </h1>
 
-            <Entrance delay={0.75}>
+            <Entrance delay={0.35}>
               <p className="text-lg text-slate-200 leading-[1.95] max-w-2xl mt-6">
                 بإشراف المهندس الاستشاري <strong className="font-bold">{officeConfig.engineerName}</strong>. إعداد وتدقيق المخططات الإنشائية والمعمارية، رخص الإنشاء والتسوير، الرفع المساحي والتقارير المعتمدة، وتصحيح أوضاع المباني وفق كود البناء السعودي ومنصة بلدي.
               </p>
             </Entrance>
 
-            <Entrance delay={0.88}>
+            <Entrance delay={0.45}>
               <div className="pt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <a
                   href="#property-finder"
@@ -251,7 +247,7 @@ export default function HomePage() {
           </div>
 
           {/* Caption bar: the data sheet, as one ruled strip over the photo */}
-          <Entrance delay={1.0}>
+          <Entrance delay={0.55}>
             <dl className="font-data grid grid-cols-1 sm:grid-cols-3 border-t border-white/25 text-sm">
               <div className="flex items-baseline justify-between sm:justify-start gap-3 py-3 sm:py-4 sm:pl-6 border-b sm:border-b-0 border-white/15">
                 <dt className="font-semibold text-slate-400 shrink-0">المهندس المشرف</dt>
@@ -275,7 +271,7 @@ export default function HomePage() {
         <ParallaxImg
           src={photos.towersDark.src}
           alt={photos.towersDark.alt}
-          sizes="100vw"
+          sizes="(max-width: 768px) 100vw, 1200px"
           className="absolute inset-0"
           imgClassName="opacity-25"
         />
@@ -328,7 +324,7 @@ export default function HomePage() {
       {/* ============ 4. EXPANDING PANELS SHOWCASE ============ */}
       <section className="py-4 sm:py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <CategoryShowcase />
+          <LazySection name="category" heading="أبرز الخدمات الهندسية والمساحية في منصة بلدي" />
         </Reveal>
       </section>
 
@@ -340,7 +336,7 @@ export default function HomePage() {
               src={photos.siteFoundation.src}
               alt={photos.siteFoundation.alt}
               fill
-              sizes="100vw"
+              sizes="(max-width: 768px) 100vw, 1200px"
               className="object-cover"
             />
           </ParallaxLayer>
@@ -366,7 +362,7 @@ export default function HomePage() {
               return (
                 <Reveal key={slug} delay={i * 0.08}>
                   <figure>
-                    <Link
+                    <Link prefetch={false}
                       href={`/services/${slug}`}
                       className="group block relative aspect-[3/2] overflow-hidden border border-ink-900 bg-ink-950 focus:outline-none"
                     >
@@ -409,26 +405,43 @@ export default function HomePage() {
 
         {/* Horizontal gallery (lg and up): vertical scroll drives the
             track sideways. Labels are category names only. */}
-        <HorizontalGallery
-          items={masonryWall.map(({ photo, category }, i) => ({
+        <LazySection name="gallery" items={masonryWall.map(({ photo, category }, i) => ({
             photo,
             label: categoryTitle(category),
             tall: i % 2 === 1,
-          }))}
-        />
+          }))} />
       </section>
 
       {/* ============ 6. PROPERTY FINDER ============ */}
       <section id="property-finder" className="py-12 sm:py-16 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <Reveal>
-          <PropertyFinder />
+          <LazySection
+            name="finder"
+            heading="حدد حالة عقارك لمعرفة المسار الفني الصحيح"
+            services={getAllServices().map((svc) => ({
+              slug: svc.slug,
+              whatsappMessage: svc.whatsappMessage,
+              preliminaryDocs: svc.preliminaryDocs,
+              firstStepTitle: svc.processSteps[0]?.title ?? "",
+              firstStepDescription: svc.processSteps[0]?.description ?? "",
+            }))}
+          />
         </Reveal>
       </section>
 
       {/* ============ 6b. DOCUMENT CHECKLIST TOOL ============ */}
       <section id="checklist" className="pb-12 sm:pb-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-28">
         <Reveal>
-          <ChecklistGenerator />
+          <LazySection
+            name="checklist"
+            heading="قائمة تجهيز مستندات المعاملة"
+            services={getAllServices().map((svc) => ({
+              slug: svc.slug,
+              title: svc.title,
+              whatsappMessage: svc.whatsappMessage,
+              preliminaryDocs: svc.preliminaryDocs,
+            }))}
+          />
         </Reveal>
       </section>
 
@@ -456,7 +469,7 @@ export default function HomePage() {
           />
         </Reveal>
         <Reveal>
-          <ServiceShowcase />
+          <LazySection name="showcase" heading="نماذج المخرجات الهندسية والمساحية" />
         </Reveal>
       </section>
 
@@ -511,7 +524,7 @@ export default function HomePage() {
                           </div>
                         ))}
                       </div>
-                      <Link
+                      <Link prefetch={false}
                         href={`/services/${slug}`}
                         className="inline-flex items-center gap-1.5 mt-4 text-xs font-bold text-ink-900 hover:text-brass-700 transition-colors group"
                       >
@@ -541,7 +554,7 @@ export default function HomePage() {
             src={photos.engineersPlans.src}
             alt={photos.engineersPlans.alt}
             fill
-            sizes="100vw"
+            sizes="(max-width: 768px) 100vw, 1200px"
             className="object-cover opacity-30"
           />
         </ParallaxLayer>
@@ -599,7 +612,7 @@ export default function HomePage() {
               <Item key={item.n}>
                 <div className="border-t border-white/15 pt-6">
                   <div className="flex items-baseline gap-4">
-                    <span className="display-num text-4xl text-brass-500/85 shrink-0">{arNum(item.n)}</span>
+                    <span className="display-num text-4xl text-brass-600 shrink-0">{arNum(item.n)}</span>
                     <h3 className="text-xl sm:text-2xl font-extrabold text-white leading-snug">{item.t}</h3>
                   </div>
                   {i === 0 ? (
@@ -631,7 +644,7 @@ export default function HomePage() {
         <ParallaxImg
           src={photos.compoundAerial.src}
           alt={photos.compoundAerial.alt}
-          sizes="100vw"
+          sizes="(max-width: 768px) 100vw, 1200px"
           className="absolute inset-0"
           imgClassName="opacity-40"
         />
@@ -671,7 +684,14 @@ export default function HomePage() {
       {/* ============ 13. INQUIRY FORM ============ */}
       <section className="py-12 sm:py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-line">
         <Reveal>
-          <InquiryForm />
+          <LazySection
+            name="inquiry"
+            heading="طلب مراجعة معاملة هندسية"
+            services={getAllServices().map((svc) => ({
+              slug: svc.slug,
+              title: svc.title,
+            }))}
+          />
         </Reveal>
       </section>
 

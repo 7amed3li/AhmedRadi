@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { officeConfig, buildWhatsAppLink } from "@/config/officeConfig";
 import { WhatsAppIcon, MenuIcon, CloseIcon, ArrowLeftIcon } from "@/components/Icons";
 import SiteSearch from "@/components/SiteSearch";
@@ -13,25 +12,21 @@ const navLinkClass =
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
 
   return (
-    <header className="sticky top-0 z-50 bg-paper/95 backdrop-blur-md text-slate-900 border-b border-line">
+    <header className="sticky top-0 z-50 bg-paper text-slate-900 border-b border-line">
       {/* Reading progress: a thin brass rule riding the header's foot,
           on every page of the site. */}
-      <motion.span
+      <span
         aria-hidden="true"
-        className="absolute bottom-0 right-0 h-[2px] w-full bg-brass-600 origin-right z-10"
-        style={{ scaleX: reduce ? 1 : progress }}
+        className="scroll-progress absolute bottom-0 right-0 h-[2px] w-full bg-brass-600 z-10"
       />
       <div className="h-[3px] bg-ink-900" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-[4.5rem]">
 
           {/* Logo & Brand Identity */}
-          <Link href="/" className="flex items-center gap-3 group focus:outline-none">
+          <Link prefetch={false} href="/" className="flex items-center gap-3 group focus:outline-none">
             <div className="relative w-11 h-11 sm:w-12 sm:h-12 shrink-0 flex items-center justify-center bg-white ring-1 ring-line p-1.5">
               <Image
                 src="/logo-clean.webp"
@@ -54,25 +49,25 @@ export default function Navbar() {
 
           {/* Navigation Links */}
           <nav className="hidden lg:flex items-center gap-8 text-[13px] font-bold">
-            <Link href="/" className={`${navLinkClass} text-ink-900`}>
+            <Link prefetch={false} href="/" className={`${navLinkClass} text-ink-900`}>
               الرئيسية
             </Link>
-            <Link href="/#services-index" className={navLinkClass}>
+            <Link prefetch={false} href="/#services-index" className={navLinkClass}>
               الخدمات الهندسية
             </Link>
-            <Link href="/#property-finder" className={navLinkClass}>
+            <Link prefetch={false} href="/#property-finder" className={navLinkClass}>
               مساعد العقار
             </Link>
-            <Link href="/#process" className={navLinkClass}>
+            <Link prefetch={false} href="/#process" className={navLinkClass}>
               آلية العمل
             </Link>
-            <Link href="/#trust" className={navLinkClass}>
+            <Link prefetch={false} href="/#trust" className={navLinkClass}>
               المعايير والاشتراطات
             </Link>
-            <Link href="/#faq" className={navLinkClass}>
+            <Link prefetch={false} href="/#faq" className={navLinkClass}>
               الأسئلة الشائعة
             </Link>
-            <Link href="/hamed-mohamed" className={navLinkClass}>
+            <Link prefetch={false} href="/hamed-mohamed" className={navLinkClass}>
               المبرمج والمصمم
             </Link>
           </nav>
@@ -111,31 +106,31 @@ export default function Navbar() {
       {mobileMenuOpen && (
         <div className="lg:hidden border-t border-line bg-paper px-4 pt-2 pb-6 animate-slide-in">
           <nav className="flex flex-col text-sm font-bold text-slate-700 text-right divide-y divide-line">
-            <Link href="/" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-ink-900 transition-colors">
+            <Link prefetch={false} href="/" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-ink-900 transition-colors">
               الرئيسية
             </Link>
-            <Link href="/#services-index" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-ink-900 transition-colors">
+            <Link prefetch={false} href="/#services-index" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-ink-900 transition-colors">
               الخدمات الهندسية
             </Link>
-            <Link href="/#property-finder" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-ink-900 transition-colors">
+            <Link prefetch={false} href="/#property-finder" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-ink-900 transition-colors">
               مساعد حالة العقار
             </Link>
-            <Link href="/#process" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-ink-900 transition-colors">
+            <Link prefetch={false} href="/#process" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-ink-900 transition-colors">
               آلية العمل
             </Link>
-            <Link href="/#trust" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-ink-900 transition-colors">
+            <Link prefetch={false} href="/#trust" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-ink-900 transition-colors">
               المعايير المهنية
             </Link>
-            <Link href="/#faq" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-ink-900 transition-colors">
+            <Link prefetch={false} href="/#faq" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-ink-900 transition-colors">
               الأسئلة الشائعة
             </Link>
-            <Link href="/hamed-mohamed" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-ink-900 transition-colors">
+            <Link prefetch={false} href="/hamed-mohamed" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-ink-900 transition-colors">
               المبرمج والمصمم
             </Link>
           </nav>
 
           <div className="pt-4 flex flex-col gap-2">
-            <Link
+            <Link prefetch={false}
               href="/#contact-form"
               onClick={() => setMobileMenuOpen(false)}
               className="font-data w-full py-3 text-center text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors"

@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import { getAllServices, getServiceBySlug } from "@/data/servicesData";
 import { officeConfig, buildWhatsAppLink, SITE_URL } from "@/config/officeConfig";
 import Image from "next/image";
-import InquiryForm from "@/components/InquiryForm";
+import LazySection from "@/components/LazySection";
 import FaqAccordion from "@/components/FaqAccordion";
 import ServiceCard from "@/components/ServiceCard";
 import ServiceNav from "@/components/ServiceNav";
@@ -549,9 +549,9 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
   const breadcrumb = (dark: boolean) => (
     <nav aria-label="مسار التنقل" className={`flex items-center gap-2 text-[13px] mb-8 ${dark ? "text-slate-300" : "text-slate-600"}`}>
-      <Link href="/" className={dark ? "hover:text-white transition-colors" : "hover:text-ink-900 transition-colors"}>الرئيسية</Link>
+      <Link prefetch={false} href="/" className={dark ? "hover:text-white transition-colors" : "hover:text-ink-900 transition-colors"}>الرئيسية</Link>
       <span>/</span>
-      <Link href="/services" className={dark ? "hover:text-white transition-colors" : "hover:text-ink-900 transition-colors"}>دليل الخدمات</Link>
+      <Link prefetch={false} href="/services" className={dark ? "hover:text-white transition-colors" : "hover:text-ink-900 transition-colors"}>دليل الخدمات</Link>
       <span>/</span>
       <span className="font-semibold">{service.title}</span>
     </nav>
@@ -574,7 +574,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 alt={leadPhoto.alt}
                 fill
                 priority
-                sizes="100vw"
+                sizes="(max-width: 768px) 100vw, 1200px"
                 className="object-cover kenburns"
               />
               <div className="absolute inset-0 bg-ink-950/62" />
@@ -882,7 +882,15 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 </div>
               </div>
 
-              <InquiryForm defaultServiceSlug={service.slug} />
+              <LazySection
+                name="inquiry"
+                heading="طلب مراجعة معاملة هندسية"
+                services={getAllServices().map((svc) => ({
+                  slug: svc.slug,
+                  title: svc.title,
+                }))}
+                defaultServiceSlug={service.slug}
+              />
 
             </aside>
 
@@ -931,7 +939,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   قارن رخصة البناء والتعديل والتجديد وشهادة الإشغال جنباً إلى جنب: الغرض والمستندات والجهة المرجعية.
                 </p>
               </div>
-              <Link
+              <Link prefetch={false}
                 href="/services#license-comparison"
                 className="tap inline-flex items-center gap-2 px-5 py-3 bg-ink-900 text-white text-xs font-bold hover:bg-ink-800 transition-colors shrink-0"
               >

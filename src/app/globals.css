@@ -152,7 +152,6 @@
 }
 .kenburns {
   animation: kenburns 28s ease-in-out infinite alternate;
-  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -279,7 +278,7 @@ html {
   }
 }
 .hero-curtain {
-  animation: curtain-lift 0.8s cubic-bezier(0.7, 0, 0.2, 1) 0.15s both;
+  animation: curtain-lift 0.45s cubic-bezier(0.7, 0, 0.2, 1) both;
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-curtain {
@@ -346,4 +345,73 @@ html {
     color: #111 !important;
     padding: 0;
   }
+}
+
+/* Entrance choreography (hero): CSS only, plays at first paint. */
+@keyframes entrance-rise {
+  from { opacity: 0; transform: translateY(var(--entrance-y, 34px)); }
+  to { opacity: 1; transform: none; }
+}
+.entrance { animation: entrance-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Scroll reveal: rises once when the element enters view. */
+@keyframes reveal-rise {
+  from { opacity: 0; transform: translateY(var(--reveal-y, 30px)); }
+  to { opacity: 1; transform: none; }
+}
+.reveal-in { animation: reveal-rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Stagger children rise one after another once the group shows. */
+.stagger-show .stagger-item {
+  animation: reveal-rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --reveal-y: 26px;
+}
+.stagger-show .stagger-item:nth-child(2) { animation-delay: calc(var(--stagger-gap, 0.1s) * 1); }
+.stagger-show .stagger-item:nth-child(3) { animation-delay: calc(var(--stagger-gap, 0.1s) * 2); }
+.stagger-show .stagger-item:nth-child(4) { animation-delay: calc(var(--stagger-gap, 0.1s) * 3); }
+.stagger-show .stagger-item:nth-child(5) { animation-delay: calc(var(--stagger-gap, 0.1s) * 4); }
+.stagger-show .stagger-item:nth-child(6) { animation-delay: calc(var(--stagger-gap, 0.1s) * 5); }
+.stagger-show .stagger-item:nth-child(7) { animation-delay: calc(var(--stagger-gap, 0.1s) * 6); }
+.stagger-show .stagger-item:nth-child(8) { animation-delay: calc(var(--stagger-gap, 0.1s) * 7); }
+.stagger-show .stagger-item:nth-child(9) { animation-delay: calc(var(--stagger-gap, 0.1s) * 8); }
+.stagger-show .stagger-item:nth-child(10) { animation-delay: calc(var(--stagger-gap, 0.1s) * 9); }
+.stagger-show .stagger-item:nth-child(11) { animation-delay: calc(var(--stagger-gap, 0.1s) * 10); }
+.stagger-show .stagger-item:nth-child(12) { animation-delay: calc(var(--stagger-gap, 0.1s) * 11); }
+
+/* Word-by-word headline rise through per-word masks. */
+@keyframes word-rise {
+  from { transform: translateY(112%); }
+  to { transform: none; }
+}
+.word-reveal-word {
+  animation: word-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform;
+}
+
+/* Panel swap (finder steps, showcase cards): soft rise on mount. */
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.panel-in { animation: panel-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Page transition fade. */
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+.page-in { animation: page-in 0.2s ease-out both; }
+
+/* Reading progress rule: scroll-driven where supported. */
+@keyframes progress-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.scroll-progress { transform: scaleX(0); transform-origin: right; }
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: progress-grow linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrance, .panel-in, .page-in { animation: none; }
+  .stagger-show .stagger-item, .reveal-in { animation: none; }
+  .word-reveal-word { animation: none; }
+  .scroll-progress { display: none; }
 }

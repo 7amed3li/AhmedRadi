@@ -1,47 +1,30 @@
-"use client";
-
-import React, { useEffect, useState } from "react";
+import React from "react";
+import { cacheLife } from "next/cache";
+import AvailabilityTicker from "@/components/AvailabilityTicker";
+import { isOfficeOpen } from "@/lib/officeHours";
 
 /**
- * Live availability from the office's own declared hours in the config
- * (Saturday to Thursday, 09:00 to 21:00, Asia/Riyadh). Computed on the
- * client after mount so the server render never disagrees with the
- * visitor's clock. Closed hours still route to WhatsApp, since
- * messages are answered asynchronously anyway.
+ * Live availability from the office's own declared hours in the
+ * config (Saturday to Thursday, 09:00 to 21:00, Asia/Riyadh).
+ * The status text renders on the server, cached for minutes, so
+ * it is part of the first paint; a tiny client ticker then keeps
+ * it honest to the visitor's clock. Closed hours still route to
+ * WhatsApp, since messages are answered asynchronously anyway.
  */
-function isOfficeOpen(now: Date): boolean {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Asia/Riyadh",
-    weekday: "short",
-    hour: "numeric",
-    hourCycle: "h23",
-  }).formatToParts(now);
-  const weekday = parts.find((p) => p.type === "weekday")?.value ?? "";
-  const hour = parseInt(parts.find((p) => p.type === "hour")?.value ?? "0", 10);
-  if (weekday === "Fri") return false;
-  return hour >= 9 && hour < 21;
+async function officeOpenCached(): Promise<boolean> {
+  "use cache";
+  cacheLife("minutes");
+  return isOfficeOpen(new Date());
 }
 
-export default function AvailabilityStatus({
+export default async function AvailabilityStatus({
   className = "",
   dark = false,
 }: {
   className?: string;
   dark?: boolean;
 }) {
-  const [open, setOpen] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    const tick = () => setOpen(isOfficeOpen(new Date()));
-    tick();
-    const id = setInterval(tick, 60000);
-    return () => clearInterval(id);
-  }, []);
-
-  if (open === null) {
-    return <span className={`inline-flex h-5 ${className}`} aria-hidden="true" />;
-  }
-
+  const open = await officeOpenCached();
   return (
     <span
       className={`inline-flex items-center gap-2 text-[12.5px] font-bold ${
@@ -50,12 +33,17 @@ export default function AvailabilityStatus({
       role="status"
     >
       <span className="relative flex w-2.5 h-2.5 shrink-0">
-        {open && (
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-60" />
-        )}
+        <span
+          data-availability-ping
+          className="animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-60"
+          style={{ display: open ? undefined : "none" }}
+        />
         <span className="relative inline-flex rounded-full w-2.5 h-2.5 bg-current" />
       </span>
-      {open ? "المكتب متاح الآن" : "المكتب مغلق الآن، اترك رسالتك عبر واتساب"}
+      <span data-availability-text>
+        {open ? "المكتب متاح الآن" : "المكتب مغلق الآن، اترك رسالتك عبر واتساب"}
+      </span>
+      <AvailabilityTicker />
     </span>
   );
 }

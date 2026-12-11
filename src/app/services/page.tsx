@@ -105,14 +105,14 @@ export default function ServicesIndexPage() {
             alt={photos.compoundAerial.alt}
             fill
             priority
-            sizes="100vw"
+            sizes="(max-width: 768px) 100vw, 1200px"
             className="object-cover kenburns"
           />
           <div className="absolute inset-0 bg-ink-950/72" />
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10">
           <nav aria-label="مسار التنقل" className="flex items-center gap-2 text-[13px] text-slate-300 mb-8">
-            <Link href="/" className="hover:text-white transition-colors">الرئيسية</Link>
+            <Link prefetch={false} href="/" className="hover:text-white transition-colors">الرئيسية</Link>
             <span>/</span>
             <span className="font-semibold">دليل الخدمات</span>
           </nav>
@@ -171,7 +171,7 @@ export default function ServicesIndexPage() {
                 <div className="relative overflow-hidden bg-ink-950 mb-6">
                   {catPhoto && (
                     <>
-                      <ParallaxImg src={catPhoto.src} alt={catPhoto.alt} sizes="100vw" className="absolute inset-0" />
+                      <ParallaxImg src={catPhoto.src} alt={catPhoto.alt} sizes="(max-width: 768px) 100vw, 1200px" className="absolute inset-0" />
                       <div className="absolute inset-0 bg-ink-950/68" />
                     </>
                   )}

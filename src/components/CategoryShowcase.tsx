@@ -4,10 +4,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { arNum } from "@/lib/utils";
 import Link from "next/link";
 import { ParallaxImg } from "@/components/Parallax";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { buildWhatsAppLink } from "@/config/officeConfig";
 import { photos, type SitePhoto } from "@/data/photos";
-import { EASE } from "@/components/anim";
 import {
   ArrowLeftIcon,
   WhatsAppIcon,
@@ -104,9 +102,9 @@ function CardBody({ card, dark }: { card: ShowcaseCard; dark?: boolean }) {
         </span>
       </div>
 
-      <h4 className={`font-extrabold leading-snug mt-3 ${dark ? "text-white text-xl xl:text-2xl" : "text-ink-900 text-lg"}`}>
+      <h3 className={`font-extrabold leading-snug mt-3 ${dark ? "text-white text-xl xl:text-2xl" : "text-ink-900 text-lg"}`}>
         {card.title}
-      </h4>
+      </h3>
 
       <p className={`text-sm leading-[1.9] mt-2 ${dark ? "text-slate-200" : "text-slate-600"}`}>
         {card.description}
@@ -127,7 +125,7 @@ function CardBody({ card, dark }: { card: ShowcaseCard; dark?: boolean }) {
       </div>
 
       <div className="mt-5 flex flex-wrap items-center gap-2.5">
-        <Link
+        <Link prefetch={false}
           href={`/services/${card.slug}`}
           className={`inline-flex items-center gap-2 px-5 py-3 text-xs font-bold transition-colors group ${
             dark
@@ -157,7 +155,6 @@ function CardBody({ card, dark }: { card: ShowcaseCard; dark?: boolean }) {
 }
 
 export default function CategoryShowcase() {
-  const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
   // The first plate is part of the server-rendered page and must ship
@@ -181,23 +178,20 @@ export default function CategoryShowcase() {
         <span className="text-[13px] font-bold text-brass-700 block">
           استعراض الخدمات التفاعلي
         </span>
-        <h3 className="text-2xl sm:text-3xl font-extrabold text-ink-900 mt-1.5">
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-ink-900 mt-1.5">
           أبرز الخدمات الهندسية والمساحية في منصة بلدي
-        </h3>
+        </h2>
       </div>
 
       {/* Desktop: expanding photo panels */}
-      <div className="hidden lg:flex gap-2 h-[560px] xl:h-[600px]" role="list">
+      <div className="hidden lg:flex gap-2 h-[560px] xl:h-[600px]">
         {cards.map((card, i) => {
           const isActive = active === i;
           return (
-            <motion.article
+            <article
               key={card.id}
-              role="listitem"
-              className="relative overflow-hidden bg-ink-950 min-w-0 border border-ink-900"
-              style={{ flexBasis: 0 }}
-              animate={{ flexGrow: isActive ? 3.6 : 1 }}
-              transition={{ duration: reduce ? 0.15 : 0.8, ease: EASE }}
+              className="relative overflow-hidden bg-ink-950 min-w-0 border border-ink-900 transition-[flex-grow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+              style={{ flexBasis: 0, flexGrow: isActive ? 3.6 : 1 }}
               onMouseEnter={() => setActive(i)}
             >
               <ParallaxImg
@@ -232,23 +226,16 @@ export default function CategoryShowcase() {
               )}
 
               {/* Expanded content plate */}
-              <AnimatePresence>
-                {isActive && (
-                  <motion.div
+              {isActive && (
+                  <div
                     key="plate"
-                    initial={
-                      hydrated ? { opacity: 0, y: reduce ? 0 : 26 } : false
-                    }
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: reduce ? 0.12 : 0.55, delay: reduce ? 0 : 0.22, ease: EASE }}
-                    className="absolute inset-x-0 bottom-0 z-10 bg-ink-950/[0.88] backdrop-blur-[3px] p-6 xl:p-7 text-right"
+                    className="panel-in absolute inset-x-0 bottom-0 z-10 bg-ink-950/[0.88] backdrop-blur-[3px] p-6 xl:p-7 text-right"
+                    style={{ animationDelay: hydrated ? "0.22s" : "0s" }}
                   >
                     <CardBody card={card} dark />
-                  </motion.div>
+                  </div>
                 )}
-              </AnimatePresence>
-            </motion.article>
+            </article>
           );
         })}
       </div>

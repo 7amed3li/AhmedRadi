@@ -179,7 +179,7 @@ export default function ServiceShowcase() {
           </div>
 
           <div className="pt-4 flex flex-wrap items-center gap-3">
-            <Link
+            <Link prefetch={false}
               href={`/services/${activeTab.slug}`}
               className="inline-flex items-center gap-2 px-6 py-3 text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors group"
             >

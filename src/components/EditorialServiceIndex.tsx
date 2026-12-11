@@ -1,11 +1,9 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
 import { arNum } from "@/lib/utils";
 import Link from "next/link";
 import { ParallaxImg } from "@/components/Parallax";
-import { getAllServices } from "@/data/servicesData";
 import { buildWhatsAppLink } from "@/config/officeConfig";
+import { getAllServices } from "@/data/servicesData";
 import { serviceLeadPhoto, categoryPhoto } from "@/data/photos";
 import { ArrowLeftIcon, WhatsAppIcon, CheckIcon, PlusIcon, MinusIcon } from "@/components/Icons";
 
@@ -16,39 +14,24 @@ import { ArrowLeftIcon, WhatsAppIcon, CheckIcon, PlusIcon, MinusIcon } from "@/c
  */
 export default function EditorialServiceIndex() {
   const services = getAllServices();
-  const [expandedSlug, setExpandedSlug] = useState<string | null>(services[0].slug);
-
-  const toggle = (slug: string) => {
-    setExpandedSlug(expandedSlug === slug ? null : slug);
-  };
 
   return (
     <div id="services-index" className="border-t-2 border-ink-900">
       {services.map((service, idx) => {
-        const isExpanded = expandedSlug === service.slug;
         const numberStr = arNum((idx + 1).toString().padStart(2, "0"));
         const whatsappUrl = buildWhatsAppLink(service.whatsappMessage);
         const photo = serviceLeadPhoto[service.slug] || categoryPhoto[service.category];
 
         return (
-          <div
+          <details
             key={service.slug}
-            className={`border-b border-line transition-colors duration-300 ${
-              isExpanded ? "bg-white" : "hover:bg-white/70"
-            }`}
+            name="services-index"
+            open={idx === 0}
+            className="group/row border-b border-line transition-colors duration-300 open:bg-white hover:bg-white/70"
           >
             {/* Row header */}
-            <button
-              type="button"
-              onClick={() => toggle(service.slug)}
-              className="group w-full py-5 sm:py-7 px-1 sm:px-2 flex items-center gap-4 sm:gap-7 text-right focus:outline-none"
-              aria-expanded={isExpanded}
-            >
-              <span
-                className={`display-num text-2xl sm:text-4xl shrink-0 w-10 sm:w-16 transition-colors duration-300 ${
-                  isExpanded ? "text-brass-600" : "text-slate-300 group-hover:text-brass-500"
-                }`}
-              >
+            <summary className="group w-full cursor-pointer list-none py-5 sm:py-7 px-1 sm:px-2 flex items-center gap-4 sm:gap-7 text-right focus:outline-none [&::-webkit-details-marker]:hidden">
+              <span className="display-num text-2xl sm:text-4xl shrink-0 w-10 sm:w-16 transition-colors duration-300 text-slate-400 group-hover:text-brass-600 group-open/row:text-brass-600">
                 {numberStr}
               </span>
 
@@ -78,24 +61,15 @@ export default function EditorialServiceIndex() {
                 </span>
               )}
 
-              <span
-                className={`w-9 h-9 sm:w-11 sm:h-11 border flex items-center justify-center shrink-0 transition-all duration-300 ${
-                  isExpanded
-                    ? "bg-ink-900 text-brass-400 border-ink-900"
-                    : "bg-white border-line text-slate-600 group-hover:border-brass-500"
-                }`}
-              >
-                {isExpanded ? <MinusIcon size={16} /> : <PlusIcon size={16} />}
+              <span className="w-9 h-9 sm:w-11 sm:h-11 border flex items-center justify-center shrink-0 transition-all duration-300 bg-white border-line text-slate-600 group-hover:border-brass-500 group-open/row:bg-ink-900 group-open/row:text-brass-400 group-open/row:border-ink-900">
+                <span className="group-open/row:hidden"><PlusIcon size={16} /></span>
+                <span className="hidden group-open/row:block"><MinusIcon size={16} /></span>
               </span>
-            </button>
+            </summary>
 
             {/* Expanded dossier */}
-            <div
-              className={`grid transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-              }`}
-            >
-              <div className="overflow-hidden">
+            <div className="panel-in">
+              <div>
                 <div className="px-4 sm:px-6 pb-8 pt-5 grid grid-cols-1 lg:grid-cols-12 gap-8 border-t border-line">
 
                   <div className="lg:col-span-7 space-y-4 text-right">
@@ -125,7 +99,7 @@ export default function EditorialServiceIndex() {
 
                   <div className="lg:col-span-5 bg-paper p-6 border border-line space-y-4 text-right">
                     <div>
-                      <span className="text-[11px] font-bold text-slate-400 block mb-1">المستندات الأولية المقترحة:</span>
+                      <span className="text-[11px] font-bold text-slate-600 block mb-1">المستندات الأولية المقترحة:</span>
                       <ul className="space-y-1.5 text-[13px] text-slate-600">
                         {service.preliminaryDocs.slice(0, 3).map((doc, dIdx) => (
                           <li key={dIdx} className="flex items-start gap-2">
@@ -137,7 +111,7 @@ export default function EditorialServiceIndex() {
                     </div>
 
                     <div className="pt-3 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      <Link
+                      <Link prefetch={false}
                         href={`/services/${service.slug}`}
                         className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors text-center group"
                       >
@@ -160,7 +134,7 @@ export default function EditorialServiceIndex() {
                 </div>
               </div>
             </div>
-          </div>
+          </details>
         );
       })}
     </div>

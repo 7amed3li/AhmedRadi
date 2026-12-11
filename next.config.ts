@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [60, 68, 75],
   },
   async headers() {
     return [

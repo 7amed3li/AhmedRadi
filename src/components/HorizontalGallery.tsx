@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import { arNum } from "@/lib/utils";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ParallaxImg } from "@/components/Parallax";
 import type { SitePhoto } from "@/data/photos";
 
@@ -25,35 +24,48 @@ export interface GalleryItem {
 export default function HorizontalGallery({ items }: { items: GalleryItem[] }) {
   const outerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const [maxShift, setMaxShift] = useState(0);
-
-  const { scrollYProgress } = useScroll({
-    target: outerRef,
-    offset: ["start start", "end end"],
-  });
-  const x = useTransform(scrollYProgress, [0, 1], [0, maxShift]);
-  const progressScale = useTransform(scrollYProgress, [0, 1], [0.06, 1]);
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const measure = () => {
-      const track = trackRef.current;
-      if (!track) return;
+    const outer = outerRef.current;
+    const track = trackRef.current;
+    const bar = barRef.current;
+    if (!outer || !track) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (bar) bar.style.transform = "scaleX(1)";
+      return;
+    }
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const rect = outer.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      if (total <= 0) return;
+      const p = Math.min(1, Math.max(0, -rect.top / total));
       const overflow = track.scrollWidth - window.innerWidth;
-      setMaxShift(Math.max(0, overflow + window.innerWidth * 0.06));
+      const maxShift = Math.max(0, overflow + window.innerWidth * 0.06);
+      track.style.transform = `translateX(${(p * maxShift).toFixed(1)}px)`;
+      if (bar) bar.style.transform = `scaleX(${(0.06 + p * 0.94).toFixed(3)})`;
     };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
   return (
     <div ref={outerRef} className="relative hidden lg:block" style={{ height: "320vh" }}>
       <div className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden">
-        <motion.div
+        <div
           ref={trackRef}
-          className="flex items-center gap-6 px-[6vw] w-max"
-          style={{ x: reduce ? 0 : x }}
+          className="flex items-center gap-6 px-[6vw] w-max will-change-transform"
         >
           {items.map((item, i) => (
             <figure
@@ -76,13 +88,14 @@ export default function HorizontalGallery({ items }: { items: GalleryItem[] }) {
               </figcaption>
             </figure>
           ))}
-        </motion.div>
+        </div>
 
         {/* Travel progress */}
         <div className="relative h-[2px] bg-line mx-[6vw] mt-10" aria-hidden="true">
-          <motion.div
+          <div
+            ref={barRef}
             className="absolute inset-y-0 right-0 w-full bg-brass-600 origin-right"
-            style={{ scaleX: reduce ? 1 : progressScale }}
+            style={{ transform: "scaleX(0.06)" }}
           />
         </div>
       </div>

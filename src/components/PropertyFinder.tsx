@@ -3,9 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { arNum } from "@/lib/utils";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { buildWhatsAppLink } from "@/config/officeConfig";
-import { getServiceBySlug } from "@/data/servicesData";
 import { photos, type SitePhoto } from "@/data/photos";
 import { ParallaxImg } from "@/components/Parallax";
 import { ArrowLeftIcon, WhatsAppIcon, CheckIcon, BuildingIcon, RulerIcon, FileTextIcon, ShieldCheckIcon } from "@/components/Icons";
@@ -93,9 +91,21 @@ export const propertyCases: PropertyCase[] = [
  * «المسار الفني» document for that state. No checkboxes, no fake
  * steps; a real back control returns to the question.
  */
-export default function PropertyFinder() {
+export interface FinderService {
+  slug: string;
+  whatsappMessage: string;
+  preliminaryDocs: string[];
+  firstStepTitle: string;
+  firstStepDescription: string;
+}
+
+export default function PropertyFinder({
+  services,
+}: {
+  services: FinderService[];
+}) {
   const cases = propertyCases;
-  const reduce = useReducedMotion();
+  const reduce = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [showResult, setShowResult] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -107,7 +117,7 @@ export default function PropertyFinder() {
   }, []);
 
   const selectedCase = cases.find((c) => c.id === selectedId) ?? null;
-  const matchedService = selectedCase ? getServiceBySlug(selectedCase.slug) : undefined;
+  const matchedService = selectedCase ? services.find((x) => x.slug === selectedCase.slug) : undefined;
 
   const pick = (c: PropertyCase) => {
     setSelectedId(c.id);
@@ -121,12 +131,6 @@ export default function PropertyFinder() {
     setSelectedId(null);
   };
 
-  const fade = {
-    initial: { opacity: 0, y: reduce ? 0 : 16 },
-    animate: { opacity: 1, y: 0 },
-    exit: { opacity: 0, y: reduce ? 0 : -12 },
-    transition: { duration: reduce ? 0.12 : 0.3, ease: "easeOut" as const },
-  };
 
   return (
     <div className="relative bg-white border border-line-strong border-t-4 border-t-brass-500 p-5 sm:p-8 lg:p-12 space-y-6 sm:space-y-8">
@@ -142,9 +146,8 @@ export default function PropertyFinder() {
         </p>
       </div>
 
-      <AnimatePresence mode="wait" initial={false}>
         {!showResult || !selectedCase ? (
-          <motion.div key="question" {...fade}>
+          <div key="question" className="panel-in">
             <p className="text-[13px] font-bold text-ink-900 mb-4">اختر حالة عقارك</p>
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
               {cases.map((c) => {
@@ -180,16 +183,16 @@ export default function PropertyFinder() {
                 );
               })}
             </div>
-          </motion.div>
+          </div>
         ) : (
-          <motion.div key="result" {...fade}>
+          <div key="result" className="panel-in">
             <div className="relative bg-paper border border-line-strong text-right">
               {/* The chosen state's photograph heads the document */}
               <div className="relative h-36 sm:h-48 overflow-hidden border-b border-line-strong">
                 <ParallaxImg
                   src={selectedCase.photo.src}
                   alt={selectedCase.photo.alt}
-                  sizes="100vw"
+                  sizes="(max-width: 768px) 100vw, 1200px"
                   className="absolute inset-0"
                 />
                 <span className="absolute bottom-3 right-4 sm:right-6 bg-paper/95 text-ink-900 text-[12px] font-bold px-3 py-1.5">
@@ -208,7 +211,7 @@ export default function PropertyFinder() {
                       {selectedCase.recommendedService}
                     </h4>
                   </div>
-                  <Link
+                  <Link prefetch={false}
                     href={`/services/${selectedCase.slug}`}
                     className="tap inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors w-full sm:w-auto shrink-0 group"
                   >
@@ -238,7 +241,7 @@ export default function PropertyFinder() {
                       <p className="text-[12px] text-slate-400 mt-3">
                         إجمالي المستندات الأولية: {arNum(matchedService.preliminaryDocs.length)}
                       </p>
-                      <Link
+                      <Link prefetch={false}
                         href={`/#checklist?service=${selectedCase.slug}`}
                         className="tap inline-flex items-center gap-1.5 mt-2 text-[12px] font-bold text-ink-900 hover:text-brass-700 transition-colors group"
                       >
@@ -247,16 +250,16 @@ export default function PropertyFinder() {
                       </Link>
                     </div>
 
-                    {matchedService.processSteps[0] && (
+                    {matchedService.firstStepTitle && (
                       <div className="border border-line bg-white p-4">
                         <span className="text-[12px] font-bold text-brass-700 block mb-2.5">
                           أول خطوة في المعاملة
                         </span>
                         <p className="text-[13.5px] font-bold text-ink-900 leading-relaxed">
-                          {matchedService.processSteps[0].title}
+                          {matchedService.firstStepTitle}
                         </p>
                         <p className="text-[13px] text-slate-600 leading-[1.9] mt-1.5">
-                          {matchedService.processSteps[0].description}
+                          {matchedService.firstStepDescription}
                         </p>
                       </div>
                     )}
@@ -294,9 +297,8 @@ export default function PropertyFinder() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </div>
   );
 }

@@ -3,7 +3,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { arNum } from "@/lib/utils";
 import Link from "next/link";
-import { getAllServices, getServiceBySlug } from "@/data/servicesData";
 import { buildWhatsAppLink } from "@/config/officeConfig";
 import { propertyCases } from "@/components/PropertyFinder";
 import { CheckIcon, PrinterIcon, WhatsAppIcon, ArrowLeftIcon } from "@/components/Icons";
@@ -15,13 +14,23 @@ import { CheckIcon, PrinterIcon, WhatsAppIcon, ArrowLeftIcon } from "@/component
  * the office over WhatsApp. Every line comes from servicesData; the
  * tool adds no text of its own beyond functional labels.
  */
-export default function ChecklistGenerator() {
-  const services = getAllServices();
+export interface ChecklistService {
+  slug: string;
+  title: string;
+  whatsappMessage: string;
+  preliminaryDocs: string[];
+}
+
+export default function ChecklistGenerator({
+  services,
+}: {
+  services: ChecklistService[];
+}) {
   const [slug, setSlug] = useState(services[0].slug);
   const [caseId, setCaseId] = useState("");
   const [checked, setChecked] = useState<Record<number, boolean>>({});
 
-  const service = getServiceBySlug(slug) ?? services[0];
+  const service = services.find((x) => x.slug === slug) ?? services[0];
   const docs = service.preliminaryDocs;
   const doneCount = docs.filter((_, i) => checked[i]).length;
 
@@ -163,7 +172,7 @@ export default function ChecklistGenerator() {
             <WhatsAppIcon size={16} />
             <span>أرسل القائمة إلى المكتب واتساب</span>
           </a>
-          <Link
+          <Link prefetch={false}
             href={`/services/${service.slug}`}
             className="tap inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs sm:text-sm font-bold text-ink-900 hover:text-brass-700 transition-colors group"
           >

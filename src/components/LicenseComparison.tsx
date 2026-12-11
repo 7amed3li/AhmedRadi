@@ -76,7 +76,7 @@ export default function LicenseComparison() {
               <th className="px-5 py-4 bg-paper" aria-hidden="true" />
               {services.map((svc) => (
                 <td key={svc.slug} className="px-5 py-4 border-r border-line">
-                  <Link
+                  <Link prefetch={false}
                     href={`/services/${svc.slug}`}
                     className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-ink-900 hover:text-brass-700 transition-colors group"
                   >
@@ -119,7 +119,7 @@ export default function LicenseComparison() {
                   {svc.officialSource?.name ?? "الجهات البلدية والمنصات الرسمية"}
                 </p>
               </div>
-              <Link
+              <Link prefetch={false}
                 href={`/services/${svc.slug}`}
                 className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-ink-900 group"
               >

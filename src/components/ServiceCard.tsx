@@ -2,7 +2,7 @@ import React from "react";
 import { arNum } from "@/lib/utils";
 import Link from "next/link";
 import { ParallaxImg } from "@/components/Parallax";
-import { ServiceItem } from "@/data/servicesData";
+import type { ServiceItem } from "@/data/servicesData";
 import { buildWhatsAppLink } from "@/config/officeConfig";
 import { categoryPhoto, serviceLeadPhoto } from "@/data/photos";
 import { ArrowLeftIcon, WhatsAppIcon, CheckIcon } from "@/components/Icons";
@@ -19,10 +19,9 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
   return (
     <article className="group bg-white border border-line-strong flex flex-col justify-between h-full overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_44px_-24px_rgba(10,17,32,0.45)]">
       <div>
-        <Link
+        <Link prefetch={false}
           href={`/services/${service.slug}`}
           className="block relative aspect-[3/2] overflow-hidden bg-ink-950 focus:outline-none"
-          aria-label={service.title}
         >
           <ParallaxImg
             src={photo.src}
@@ -43,7 +42,7 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
 
         <div className="px-5 pt-5">
           <h3 className="text-lg font-extrabold text-ink-900 mb-2 leading-snug">
-            <Link href={`/services/${service.slug}`} className="focus:outline-none hover:text-brass-700 transition-colors">
+            <Link prefetch={false} href={`/services/${service.slug}`} className="focus:outline-none hover:text-brass-700 transition-colors">
               {service.title}
             </Link>
           </h3>
@@ -65,7 +64,7 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
 
       <div className="px-5 pb-5">
         <div className="pt-3.5 flex items-center gap-2 border-t border-line">
-          <Link
+          <Link prefetch={false}
             href={`/services/${service.slug}`}
             className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 text-xs font-bold text-white bg-ink-900 hover:bg-ink-800 transition-colors group/btn"
           >
