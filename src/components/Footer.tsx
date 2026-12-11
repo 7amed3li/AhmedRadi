@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from "react";
 import { arNum } from "@/lib/utils";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { officeConfig, buildWhatsAppLink } from "@/config/officeConfig";
 import { getAllServices } from "@/data/servicesData";
@@ -37,12 +36,6 @@ const platforms = [
 export default function Footer() {
   const [currentYear, setCurrentYear] = useState(2026);
   const services = getAllServices();
-  const pathname = usePathname();
-  /* Developer credit: one branded link, homepage only, name as the
-     anchor, nofollow and UTM-tagged (per the credit-page research:
-     sitewide keyword-rich footer links are a spam pattern, and an
-     anonymous anchor builds no branded search). */
-  const showDeveloperCredit = pathname === "/";
 
   useEffect(() => {
     setCurrentYear(new Date().getFullYear());
@@ -221,19 +214,18 @@ export default function Footer() {
             <p>
               جميع الحقوق محفوظة © {arNum(currentYear)} مكتب {officeConfig.engineerName} للاستشارات الهندسية.
             </p>
-            <div className="flex items-center gap-4">
-              {showDeveloperCredit && (
-                <span>
-                  طُوِّر هذا الموقع بواسطة{" "}
-                  <Link
-                    href="/hamed-mohamed?utm_source=ahmedradi&utm_medium=footer-credit&utm_campaign=developer-credit"
-                    rel="nofollow"
-                    className="tap hover:text-slate-200 transition-colors"
-                  >
-                    حامد محمد
-                  </Link>
-                </span>
-              )}
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+              <span>
+                صمم هذا الموقع وطوّره{" "}
+                <a
+                  href="https://www.hamedmohamed.dev/ar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tap font-medium underline underline-offset-4 hover:text-slate-200 transition-colors"
+                >
+                  حامد محمد
+                </a>
+              </span>
               <Link href="/services" className="tap hover:text-slate-200 transition-colors">
                 دليل الخدمات
               </Link>
