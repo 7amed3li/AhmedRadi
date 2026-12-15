@@ -955,7 +955,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           print stylesheet lifts it onto a clean A4 page) */}
       <div className="print-summary" dir="rtl">
         <p style={{ fontSize: "11px", color: "#666", marginBottom: "4px" }}>{officeConfig.brandName}</p>
-        <h1 style={{ fontSize: "22px", fontWeight: 900, marginBottom: "6px" }}>{service.title}</h1>
+        <p style={{ fontSize: "22px", fontWeight: 900, marginBottom: "6px" }}>{service.title}</p>
         <p style={{ fontSize: "12.5px", lineHeight: 1.9, marginBottom: "16px" }}>{service.shortDescription}</p>
 
         <h2 style={{ fontSize: "15px", fontWeight: 800, margin: "14px 0 8px" }}>المستندات الأولية المطلوبة</h2>
