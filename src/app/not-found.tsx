@@ -1,6 +1,14 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeftIcon } from "@/components/Icons";
+
+export const metadata: Metadata = {
+  title: "الصفحة المطلوبة غير موجودة",
+  description:
+    "عذراً، قد يكون الرابط الذي طلبته قد تغير أو تم نقله. يمكنك العودة للصفحة الرئيسية أو تصفح دليل الخدمات الهندسية.",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (
