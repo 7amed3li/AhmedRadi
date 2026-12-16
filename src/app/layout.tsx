@@ -10,6 +10,7 @@ import Footer from "@/components/Footer";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import PageMain from "@/components/PageMain";
 import { officeConfig, SITE_URL } from "@/config/officeConfig";
+import { Analytics } from "@vercel/analytics/next";
 
 /* Type system (pairing C, chosen from rendered specimens):
    Noto Naskh Arabic variable (400–700) carries display and body;
@@ -228,6 +229,7 @@ export default function RootLayout({
         <PageMain>{children}</PageMain>
         <MobileStickyBar />
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
