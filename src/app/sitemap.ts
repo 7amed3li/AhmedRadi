@@ -38,11 +38,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // requirements, 10-day stage, fee calculator, 3-year validity).
   const fifthUpdateDate = "2026-12-11";
   const fifthUpdatedSlugs = new Set(["deed-update", "cadastral-report"]);
+  // 2026-12-17: home contact path rebuilt and four pages retitled
+  // (occupancy, land-surveying, residential-to-commercial, renew meta).
+  const sixthUpdateDate = "2026-12-17";
+  const sixthUpdatedSlugs = new Set([
+    "occupancy-certificate",
+    "land-surveying",
+    "residential-to-commercial",
+    "renew-building-license",
+  ]);
   const services = getAllServices();
 
   const serviceUrls = services.map((service) => ({
     url: `${baseUrl}/services/${service.slug}`,
-    lastModified: fifthUpdatedSlugs.has(service.slug)
+    lastModified: sixthUpdatedSlugs.has(service.slug)
+      ? sixthUpdateDate
+      : fifthUpdatedSlugs.has(service.slug)
       ? fifthUpdateDate
       : fourthUpdatedSlugs.has(service.slug)
       ? fourthUpdateDate
@@ -60,7 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: `${baseUrl}/`,
-      lastModified: rebuildDate,
+      lastModified: sixthUpdateDate,
       changeFrequency: "weekly" as const,
       priority: 1.0,
     },

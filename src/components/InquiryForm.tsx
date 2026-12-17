@@ -38,7 +38,8 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
       setErrorMsg("يرجى إدخال الاسم للتواصل.");
       return;
     }
-    if (!formData.phone.trim() || formData.phone.length < 9) {
+    const phoneLatin = formData.phone.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).replace(/[\s-]/g, "");
+    if (!/^(\+?9665\d{8}|05\d{8})$/.test(phoneLatin)) {
       setErrorMsg("يرجى إدخال رقم هاتف صحيح للتواصل (مثال: ٠٥xxxxxxxx).");
       return;
     }
@@ -48,7 +49,7 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
     const waText = [
       "طلب استفسار جديد:",
       `- الاسم: ${formData.fullName}`,
-      `- الهاتف: ${formData.phone}`,
+      `- الهاتف: ${phoneLatin}`,
       `- الخدمة: ${serviceName}`,
       `- المدينة: ${formData.city || "غير محدد"}`,
       `- الحي: ${formData.district || "غير محدد"}`,
@@ -75,7 +76,7 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
           طلب مراجعة معاملة هندسية
         </h3>
         <p className="text-sm text-slate-500 mt-2">
-          أدخل بيانات العقار وسيقوم المهندس أحمد راضي بالرد وتوضيح المتطلبات الفنية.
+          الاسم ورقم الجوال يكفيان للإرسال، وباقي الحقول اختيارية وتساعدنا نرد أسرع. الجمعة إجازة، والرد السبت إلى الخميس ٩ صباحاً إلى ٩ مساءً.
         </p>
       </div>
 
@@ -88,7 +89,7 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
             <h4 className="text-lg font-bold text-ink-900">بقيت خطوة واحدة لإرسال طلبك</h4>
           </div>
           <p className="text-sm text-slate-600 leading-[1.9] mt-3">
-            شكراً لتواصلك يا أستاذ {formData.fullName}. أكمل الإرسال داخل واتساب حتى يصل طلبك، وأرفق صورة الصك والموقع. الرد خلال ساعات العمل: السبت إلى الخميس ٩ صباحاً إلى ٩ مساءً.
+            شكراً لتواصلك {formData.fullName}. أكمل الإرسال داخل واتساب حتى يصل طلبك، وأرفق صورة الصك والموقع. الرد خلال ساعات العمل: السبت إلى الخميس ٩ صباحاً إلى ٩ مساءً.
           </p>
           <div className="pt-4 flex flex-wrap items-center gap-4">
             {forwardUrl && (
@@ -124,6 +125,7 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
               id="fullName"
               required
               placeholder="الاسم الثلاثي"
+              autoComplete="name"
               value={formData.fullName}
               onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
               className={inputClass}
@@ -139,7 +141,9 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
               id="phone"
               required
               dir="ltr"
-              placeholder="٠٥xxxxxxxx"
+              placeholder="05xxxxxxxx"
+              autoComplete="tel"
+              inputMode="tel"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
               className={`${inputClass} text-right`}

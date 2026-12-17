@@ -692,6 +692,11 @@ export default function HomePage() {
               title: svc.title,
             }))}
           />
+          <p className="text-sm text-slate-600 mt-4 text-right">
+            لو لم يظهر النموذج، تواصل مباشرة عبر واتساب أو الاتصال على{" "}
+            <a href="tel:+966546059533" className="font-bold underline">+966 54 605 9533</a>
+            {" "}السبت إلى الخميس ٩ صباحاً إلى ٩ مساءً، والجمعة إجازة.
+          </p>
         </Reveal>
       </section>
 

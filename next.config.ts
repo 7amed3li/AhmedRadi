@@ -20,6 +20,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/contact", destination: "/#contact-form", permanent: true },
       { source: "/about", destination: "/", permanent: true },
+      { source: "/services/building-permit", destination: "/services/building-license", permanent: true },
     ];
   },
   async headers() {
