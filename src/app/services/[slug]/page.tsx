@@ -181,7 +181,12 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     "أحمد راضي للاستشارات الهندسية",
   ];
 
-  const fullTitle = `${service.title} في السعودية | ${officeConfig.brandName}`;
+  const seoTitles: Record<string, string> = {
+    "occupancy-certificate": "شهادة إشغال وإتمام بناء: الرسوم والمتطلبات | مكتب أحمد راضي",
+    "land-surveying": "رفع مساحي وقرار مساحي: المتطلبات والمدة | مكتب أحمد راضي",
+    "residential-to-commercial": "تحويل سكني إلى تجاري: الشروط والمتطلبات | مكتب أحمد راضي",
+  };
+  const fullTitle = seoTitles[slug] || `${service.title} في السعودية | ${officeConfig.brandName}`;
 
   return {
     title: {

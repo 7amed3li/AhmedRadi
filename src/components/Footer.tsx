@@ -174,6 +174,10 @@ export default async function Footer() {
                 </span>
               </a>
 
+              <a href="tel:+966546059533" className="tap block text-[13px] text-slate-300 hover:text-white transition-colors">
+                اتصال هاتفي: <span dir="ltr">+966 54 605 9533</span>
+              </a>
+
               {officeConfig.location.city && (
                 <div className="flex items-center gap-2 text-slate-400 p-1 text-[13px]">
                   <MapPinIcon size={15} className="shrink-0" />
@@ -229,7 +233,7 @@ export default async function Footer() {
                 دليل الخدمات
               </Link>
               <a href="/#contact-form" className="tap hover:text-slate-200 transition-colors">
-                سياسة الاستخدام والاستشارة
+                طلب استشارة
               </a>
             </div>
           </div>

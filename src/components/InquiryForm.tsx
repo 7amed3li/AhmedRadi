@@ -18,11 +18,16 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
     fullName: "",
     phone: "",
     city: "",
+    district: "",
+    deedType: "",
+    area: "",
+    purpose: "",
     serviceSlug: defaultServiceSlug,
     notes: "",
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [forwardUrl, setForwardUrl] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -40,18 +45,28 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
 
     const selectedService = services.find((s) => s.slug === formData.serviceSlug);
     const serviceName = selectedService ? selectedService.title : "استشارة هندسية عامة";
-    const waText = `طلب استفسار جديد:\n- الاسم: ${formData.fullName}\n- الهاتف: ${formData.phone}\n- المدينة: ${formData.city || "غير محدد"}\n- الخدمة: ${serviceName}\n${formData.notes ? `- تفاصيل: ${formData.notes}` : ""}`;
+    const waText = [
+      "طلب استفسار جديد:",
+      `- الاسم: ${formData.fullName}`,
+      `- الهاتف: ${formData.phone}`,
+      `- الخدمة: ${serviceName}`,
+      `- المدينة: ${formData.city || "غير محدد"}`,
+      `- الحي: ${formData.district || "غير محدد"}`,
+      `- نوع الصك: ${formData.deedType || "غير محدد"}`,
+      `- مساحة الأرض: ${formData.area || "غير محدد"}`,
+      `- الغرض من المعاملة: ${formData.purpose || "غير محدد"}`,
+      formData.notes ? `- تفاصيل: ${formData.notes}` : "",
+      "سأرفق صورة الصك والموقع في هذه المحادثة.",
+    ].filter(Boolean).join("\n");
 
+    const url = buildWhatsAppLink(waText);
+    setForwardUrl(url);
     setSubmitted(true);
-
-    const forwardUrl = buildWhatsAppLink(waText);
-    setTimeout(() => {
-      window.open(forwardUrl, "_blank");
-    }, 1200);
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
-    <div id="contact-form" className="bg-white border border-line-strong p-6 sm:p-10">
+    <div className="bg-white border border-line-strong p-6 sm:p-10">
       <div className="mb-8 text-right border-b-2 border-ink-900 pb-5">
         <span className="font-data text-[13px] font-semibold text-brass-700 block mb-1.5">
           استفسار مباشر
@@ -70,12 +85,18 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
             <div className="w-11 h-11 shrink-0 bg-ink-900 flex items-center justify-center text-brass-400">
               <CheckCircleIcon size={22} />
             </div>
-            <h4 className="text-lg font-bold text-ink-900">تم استلام استفسارك بنجاح</h4>
+            <h4 className="text-lg font-bold text-ink-900">بقيت خطوة واحدة لإرسال طلبك</h4>
           </div>
           <p className="text-sm text-slate-600 leading-[1.9] mt-3">
-            شكراً لتواصلك يا أستاذ {formData.fullName}. جاري فتح محادثة واتساب لتأكيد الاستفسار وإرفاق صورة الصك.
+            شكراً لتواصلك يا أستاذ {formData.fullName}. أكمل الإرسال داخل واتساب حتى يصل طلبك، وأرفق صورة الصك والموقع. الرد خلال ساعات العمل: السبت إلى الخميس ٩ صباحاً إلى ٩ مساءً.
           </p>
-          <div className="pt-3">
+          <div className="pt-4 flex flex-wrap items-center gap-4">
+            {forwardUrl && (
+              <a href={forwardUrl} target="_blank" rel="noopener noreferrer" className="font-data inline-flex items-center gap-2 px-5 py-3 font-bold text-sm bg-ink-900 text-white hover:bg-ink-800 transition-colors">
+                <WhatsAppIcon size={16} />
+                فتح واتساب وإكمال الإرسال
+              </a>
+            )}
             <button
               type="button"
               onClick={() => setSubmitted(false)}
@@ -139,6 +160,30 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
             />
           </div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label htmlFor="district" className="block text-[13px] font-bold text-slate-700 mb-2">الحي</label>
+              <input type="text" id="district" placeholder="اسم الحي" value={formData.district} onChange={(e) => setFormData({ ...formData, district: e.target.value })} className={inputClass} />
+            </div>
+            <div>
+              <label htmlFor="deedType" className="block text-[13px] font-bold text-slate-700 mb-2">نوع الصك</label>
+              <select id="deedType" value={formData.deedType} onChange={(e) => setFormData({ ...formData, deedType: e.target.value })} className={inputClass}>
+                <option value="">اختر نوع الصك</option>
+                <option value="صك إلكتروني">صك إلكتروني</option>
+                <option value="صك ورقي">صك ورقي</option>
+                <option value="لا يوجد صك بعد">لا يوجد صك بعد</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="area" className="block text-[13px] font-bold text-slate-700 mb-2">مساحة الأرض</label>
+              <input type="text" id="area" placeholder="مثال: ٥٠٠ متر مربع" value={formData.area} onChange={(e) => setFormData({ ...formData, area: e.target.value })} className={inputClass} />
+            </div>
+            <div>
+              <label htmlFor="purpose" className="block text-[13px] font-bold text-slate-700 mb-2">الغرض من المعاملة</label>
+              <input type="text" id="purpose" placeholder="مثال: إصدار رخصة أو تحديث صك" value={formData.purpose} onChange={(e) => setFormData({ ...formData, purpose: e.target.value })} className={inputClass} />
+            </div>
+          </div>
+
           <div>
             <label htmlFor="serviceSlug" className="block text-[13px] font-bold text-slate-700 mb-2">
               نوع الخدمة المطلوبة
@@ -173,7 +218,7 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
           </div>
 
           <p className="text-[13px] text-slate-400">
-            تُستخدم هذه البيانات للتواصل معك بخصوص طلبك فقط دون أي مشاركة مع أطراف أخرى.
+            تُستخدم هذه البيانات للتواصل معك بخصوص طلبك فقط دون أي مشاركة مع أطراف أخرى. أرفق صورة الصك والموقع داخل واتساب، والرد السبت إلى الخميس ٩ صباحاً إلى ٩ مساءً.
           </p>
 
           <button

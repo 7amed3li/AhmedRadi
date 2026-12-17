@@ -17,7 +17,7 @@ export default function AvailabilityTicker() {
         .forEach((el) => {
           el.textContent = open
             ? "المكتب متاح الآن"
-            : "المكتب مغلق الآن، اترك رسالتك عبر واتساب";
+            : "المكتب مغلق الآن، اترك رسالتك عبر واتساب مع صورة الصك والموقع، والرد السبت إلى الخميس ٩ صباحاً إلى ٩ مساءً";
         });
       document
         .querySelectorAll<HTMLElement>("[data-availability-ping]")

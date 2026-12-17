@@ -41,7 +41,7 @@ export default async function AvailabilityStatus({
         <span className="relative inline-flex rounded-full w-2.5 h-2.5 bg-current" />
       </span>
       <span data-availability-text>
-        {open ? "المكتب متاح الآن" : "المكتب مغلق الآن، اترك رسالتك عبر واتساب"}
+        {open ? "المكتب متاح الآن" : "المكتب مغلق الآن، اترك رسالتك عبر واتساب مع صورة الصك والموقع، والرد السبت إلى الخميس ٩ صباحاً إلى ٩ مساءً"}
       </span>
       <AvailabilityTicker />
     </span>

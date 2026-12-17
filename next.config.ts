@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     qualities: [60, 68, 75],
   },
+  async redirects() {
+    return [
+      { source: "/contact", destination: "/#contact-form", permanent: true },
+      { source: "/about", destination: "/", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

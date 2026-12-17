@@ -682,7 +682,7 @@ export default function HomePage() {
       </section>
 
       {/* ============ 13. INQUIRY FORM ============ */}
-      <section className="py-12 sm:py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-line">
+      <section id="contact-form" className="py-12 sm:py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-line scroll-mt-28">
         <Reveal>
           <LazySection
             name="inquiry"
