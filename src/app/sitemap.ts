@@ -20,50 +20,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // classes, ratios, setbacks, parking, fee truth, duration honesty).
   // Those pages carry the newer dates; the rest keep 2026-12-03.
   const rebuildDate = "2026-12-03";
-  const guideUpdateDate = "2026-12-05";
-  const guideUpdatedSlugs = new Set([
-    "occupancy-certificate",
-    "land-fencing-license",
-  ]);
-  const secondUpdateDate = "2026-12-06";
-  const secondUpdatedSlugs = new Set(["building-license", "renew-building-license"]);
-  const thirdUpdateDate = "2026-12-07";
-  const thirdUpdatedSlugs = new Set(["modify-building-license"]);
-  const fourthUpdateDate = "2026-12-10";
-  const fourthUpdatedSlugs = new Set(["residential-to-commercial"]);
-  // 2026-12-11: the deed-update page gained the verified Ministry of
-  // Justice facts (service name, 3 request types, 6 steps, 4
-  // requirements, 3 working days, fee honesty). Same day, the
-  // cadastral-report page gained the verified Balady facts (3
-  // requirements, 10-day stage, fee calculator, 3-year validity).
-  const fifthUpdateDate = "2026-12-11";
-  const fifthUpdatedSlugs = new Set(["deed-update", "cadastral-report"]);
-  // 2026-12-17: home contact path rebuilt and four pages retitled
-  // (occupancy, land-surveying, residential-to-commercial, renew meta).
-  const sixthUpdateDate = "2026-12-17";
-  const sixthUpdatedSlugs = new Set([
-    "occupancy-certificate",
-    "land-surveying",
-    "residential-to-commercial",
-    "renew-building-license",
-  ]);
+  const seventhUpdateDate = "2026-12-18";
   const services = getAllServices();
 
   const serviceUrls = services.map((service) => ({
     url: `${baseUrl}/services/${service.slug}`,
-    lastModified: sixthUpdatedSlugs.has(service.slug)
-      ? sixthUpdateDate
-      : fifthUpdatedSlugs.has(service.slug)
-      ? fifthUpdateDate
-      : fourthUpdatedSlugs.has(service.slug)
-      ? fourthUpdateDate
-      : thirdUpdatedSlugs.has(service.slug)
-      ? thirdUpdateDate
-      : secondUpdatedSlugs.has(service.slug)
-        ? secondUpdateDate
-        : guideUpdatedSlugs.has(service.slug)
-          ? guideUpdateDate
-          : rebuildDate,
+    lastModified: seventhUpdateDate,
     changeFrequency: "weekly" as const,
     priority: 0.85,
   }));
@@ -71,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: `${baseUrl}/`,
-      lastModified: sixthUpdateDate,
+      lastModified: seventhUpdateDate,
       changeFrequency: "weekly" as const,
       priority: 1.0,
     },

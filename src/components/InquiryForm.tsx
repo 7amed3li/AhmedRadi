@@ -110,7 +110,7 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
       ) : (
         <form onSubmit={handleSubmit} className="space-y-5 text-right">
           {errorMsg && (
-            <div className="flex items-center gap-2.5 p-3.5 bg-red-50 text-red-700 text-[13px] border border-red-200">
+            <div role="alert" className="flex items-center gap-2.5 p-3.5 bg-red-50 text-red-700 text-[13px] border border-red-200">
               <AlertCircleIcon size={16} className="shrink-0" />
               <span>{errorMsg}</span>
             </div>
@@ -126,6 +126,7 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
               required
               placeholder="الاسم الثلاثي"
               autoComplete="name"
+              aria-invalid={errorMsg.includes("الاسم") || undefined}
               value={formData.fullName}
               onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
               className={inputClass}
@@ -144,6 +145,7 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
               placeholder="05xxxxxxxx"
               autoComplete="tel"
               inputMode="tel"
+              aria-invalid={errorMsg.includes("رقم هاتف") || undefined}
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
               className={`${inputClass} text-right`}
@@ -232,6 +234,9 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
             <WhatsAppIcon size={17} />
             إرسال ومتابعة عبر واتساب
           </button>
+          <p className="text-[12px] text-slate-500 leading-[1.8]">
+            بياناتك تصلنا داخل محادثة واتساب فقط، ولا تحفظ في هذا الموقع.
+          </p>
         </form>
       )}
     </div>

@@ -107,7 +107,7 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.webmanifest",
   openGraph: {
-    title: `${officeConfig.brandName} | مكتب هندسي معتمد في جميع أنحاء المملكة العربية السعودية`,
+    title: "رخص البناء والرفع المساحي في السعودية | مكتب أحمد راضي",
     description:
       "من صك العقار إلى المخططات والرخصة بخطوات هندسية واضحة وموثوقة بإشراف المهندس أحمد راضي.",
     url: baseUrl,
@@ -125,7 +125,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${officeConfig.brandName} | استشارات هندسية ومساحية معتمدة`,
+    title: "رخص البناء والرفع المساحي في السعودية | مكتب أحمد راضي",
     description:
       "خدمات رخص البناء والتقارير المساحية وشهادات الإشغال وفق كود البناء السعودي.",
     images: [`${baseUrl}/og-image.jpg`],
@@ -174,16 +174,9 @@ export default function RootLayout({
         "logo": `${baseUrl}/logo-clean.webp`,
         "image": `${baseUrl}/logo-clean.webp`,
         "telephone": officeConfig.phone.international,
-        "priceRange": "$$",
         "address": {
           "@type": "PostalAddress",
-          "addressCountry": "SA",
-          "addressRegion": "الرياض ومناطق المملكة"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "24.7136",
-          "longitude": "46.6753"
+          "addressCountry": "SA"
         },
         "areaServed": {
           "@type": "Country",
@@ -211,13 +204,13 @@ export default function RootLayout({
         "publisher": {
           "@id": `${baseUrl}/#office`
         },
-        "inLanguage": "ar"
+        "inLanguage": "ar-SA"
       }
     ]
   };
 
   return (
-    <html lang="ar" dir="rtl" className={`scroll-smooth ${naskh.variable} ${plex.variable} ${ruqaa.variable}`}>
+    <html lang="ar-SA" dir="rtl" className={`scroll-smooth ${naskh.variable} ${plex.variable} ${ruqaa.variable}`}>
       <head>
         <script
           type="application/ld+json"
