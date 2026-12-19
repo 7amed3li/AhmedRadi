@@ -19,8 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Balady change-of-use facts (licence name, Code scope, occupancy
   // classes, ratios, setbacks, parking, fee truth, duration honesty).
   // Those pages carry the newer dates; the rest keep 2026-12-03.
-  const rebuildDate = "2026-12-03";
-  const seventhUpdateDate = "2026-12-18";
+  // 2026-12-19: every page changed (structured WhatsApp prefill
+  // fields and neutral availability default render site-wide);
+  // /services lost the معتمد title ending, /hamed-mohamed gained
+  // its own share card, five service descriptions were rewritten.
+  const rebuildDate = "2026-12-19";
+  const seventhUpdateDate = "2026-12-19";
   const services = getAllServices();
 
   const serviceUrls = services.map((service) => ({
@@ -47,7 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       // The developer's page: created 2026-12-03, last content change
       // 2026-12-06 (two stale language counts fixed).
       url: `${baseUrl}/hamed-mohamed`,
-      lastModified: "2026-12-06",
+      lastModified: "2026-12-19",
       changeFrequency: "monthly" as const,
       priority: 0.7,
     },

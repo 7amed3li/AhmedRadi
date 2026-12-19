@@ -110,7 +110,7 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
       ) : (
         <form onSubmit={handleSubmit} className="space-y-5 text-right">
           {errorMsg && (
-            <div role="alert" className="flex items-center gap-2.5 p-3.5 bg-red-50 text-red-700 text-[13px] border border-red-200">
+            <div id="inquiry-form-error" role="alert" className="flex items-center gap-2.5 p-3.5 bg-red-50 text-red-700 text-[13px] border border-red-200">
               <AlertCircleIcon size={16} className="shrink-0" />
               <span>{errorMsg}</span>
             </div>
@@ -127,6 +127,7 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
               placeholder="الاسم الثلاثي"
               autoComplete="name"
               aria-invalid={errorMsg.includes("الاسم") || undefined}
+              aria-describedby={errorMsg.includes("الاسم") ? "inquiry-form-error" : undefined}
               value={formData.fullName}
               onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
               className={inputClass}
@@ -146,6 +147,7 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
               autoComplete="tel"
               inputMode="tel"
               aria-invalid={errorMsg.includes("رقم هاتف") || undefined}
+              aria-describedby={errorMsg.includes("رقم هاتف") ? "inquiry-form-error" : undefined}
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
               className={`${inputClass} text-right`}

@@ -41,10 +41,10 @@ const cards: ShowcaseCard[] = [
     id: "surveying",
     category: "المساحة والتقارير",
     title: "إصدار تقرير مساحي معتمد ورفع طبوغرافي دقيق",
-    description: "رفع إحداثيات ومناسيب الأرض بأحدث أجهزة RTK ومحطات الرصد وتوثيق الحدود بدقة متناهية بالمليمتر.",
+    description: "رفع إحداثيات ومناسيب الأرض بأحدث أجهزة RTK ومحطات الرصد وتوثيق الحدود بدقة مساحية عالية.",
     firstStep: "صك إلكتروني وتفويض المكتب الهندسي عبر منصة بلدي.",
     slug: "cadastral-report",
-    badge: "دقة RTK ±٢ مم",
+    badge: "رفع بأجهزة RTK",
     photo: photos.compoundAerial,
   },
   {
@@ -64,7 +64,7 @@ const cards: ShowcaseCard[] = [
     description: "معاينة المبنى المنفذ ميدانياً ومطابقة الواجهات والارتدادات وتدقيق شهادات العزل الحراري لاعتماد شهادة الإشغال.",
     firstStep: "رخصة البناء السارية وشهادة تركيب العزل المعتمدة.",
     slug: "occupancy-certificate",
-    badge: "إطلاق الكهرباء فوراً",
+    badge: "تجهيز ملف إطلاق التيار",
     photo: photos.villaDusk,
   },
   {

@@ -126,9 +126,19 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || officeConfig.siteUrl
 /**
  * دالة مساعدة لبناء رابط واتساب مباشر برسالة مخصصة
  */
+/** Structured triage fields appended to every prefilled WhatsApp
+ *  message so the first reply can judge coverage and scope without
+ *  four manual questions. Skipped when the message already carries
+ *  them (the inquiry form builds its own structured summary). */
+const WHATSAPP_TRIAGE_FIELDS =
+  "\n\nالمدينة والحي:\nنوع الصك:\nمساحة الأرض:\nالغرض من الخدمة:";
+
 export function buildWhatsAppLink(customMessage?: string): string {
   const base = `https://wa.me/${officeConfig.whatsapp.number}`;
-  const message = customMessage || officeConfig.whatsapp.defaultMessage;
+  const raw = customMessage || officeConfig.whatsapp.defaultMessage;
+  const message = raw.includes("نوع الصك:")
+    ? raw
+    : `${raw}${WHATSAPP_TRIAGE_FIELDS}`;
   return `${base}?text=${encodeURIComponent(message)}`;
 }
 

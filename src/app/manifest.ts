@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "مكتب أحمد راضي للاستشارات الهندسية والمساحية",
     short_name: "أحمد راضي",
-    description: "مكتب هندسي معتمد في جميع أنحاء المملكة العربية السعودية - رخص البناء والتقارير المساحية وكود البناء السعودي",
+    description: "مكتب أحمد راضي للاستشارات الهندسية في السعودية: رخص البناء والتقارير المساحية وكود البناء السعودي",
     start_url: "/",
     display: "standalone",
     background_color: "#0B1528",

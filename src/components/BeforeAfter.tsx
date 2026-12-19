@@ -33,7 +33,7 @@ export default function BeforeAfter({ photo }: { photo: SitePhoto }) {
         >
           <Image
             src={photo.src}
-            alt=""
+            alt={`${photo.alt}، بمعالجة لونية زرقاء`}
             fill
             sizes="(max-width: 1024px) 100vw, 66vw"
             className="object-cover [filter:saturate(0.3)_hue-rotate(185deg)_brightness(0.95)_contrast(1.07)]"
