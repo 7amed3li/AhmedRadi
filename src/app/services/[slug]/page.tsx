@@ -1027,7 +1027,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   className="tap inline-flex items-center gap-3 text-white hover:text-brass-300 transition-colors"
                 >
                   <WhatsAppIcon size={26} className="shrink-0" />
-                  <span className="tnum text-2xl sm:text-3xl font-bold">
+                  <span className="tnum text-2xl sm:text-3xl font-bold" dir="ltr">
                     {officeConfig.phone.display}
                   </span>
                 </a>
