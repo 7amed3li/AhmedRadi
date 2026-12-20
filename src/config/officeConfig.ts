@@ -77,7 +77,7 @@ export const officeConfig: OfficeConfig = {
   // رقم التواصل الوحيد للمكتب (واتساب فقط). أكد المهندس أحمد في
   // 2026-12-03 أن الرقم السابق خارج الخدمة، فحُذف من الموقع بالكامل.
   phone: {
-    display: "٠٥٤ ٦٥٢ ٥٠٩١",
+    display: "+966 54 652 5091",
     raw: "0546525091",
     international: "+966546525091",
     isConfirmed: true,

@@ -188,7 +188,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     "renew-building-license": "تجديد رخصة بناء منتهية: الرسوم والمدة | مكتب أحمد راضي",
     "modify-building-license": "تعديل رخصة بناء: الرسوم والمتطلبات والمدة | مكتب أحمد راضي",
     "occupancy-certificate": "شهادة إشغال وإتمام بناء: الرسوم والمتطلبات | مكتب أحمد راضي",
-    "residential-to-commercial": "تحويل سكني إلى تجاري: الشروط والمتطلبات | مكتب أحمد راضي",
+    "residential-to-commercial": "تحويل إلى سكني تجاري: الشروط والمتطلبات | مكتب أحمد راضي",
     "correct-building-status": "تصحيح وضع مبنى قائم: المتطلبات والغرامة | مكتب أحمد راضي",
     "cadastral-report": "قرار مساحي وتقرير مساحي: المتطلبات والمدة | مكتب أحمد راضي",
     "deed-update": "تحديث الصك الورقي: المتطلبات والمدة | مكتب أحمد راضي",
@@ -890,7 +890,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     className="font-data tap w-full flex items-center justify-center gap-2 py-3 px-4 text-xs font-bold bg-white text-ink-900 hover:bg-mist border border-line-strong transition-colors"
                   >
                     <WhatsAppIcon size={15} />
-                    <span className="tnum">{officeConfig.phone.display}</span>
+                    <span className="tnum" dir="ltr">{officeConfig.phone.display}</span>
                   </a>
 
                   <PrintButton label="اطبع ملخص الخدمة" />
@@ -998,7 +998,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
         <div style={{ borderTop: "1.5px solid #0a1120", marginTop: "20px", paddingTop: "10px", fontSize: "12px", lineHeight: 2 }}>
           <p>
-            واتساب: <span>{officeConfig.phone.display}</span>
+            واتساب: <span dir="ltr">{officeConfig.phone.display}</span>
             {officeConfig.workingHours?.showHoursOnSite &&
               ` | أوقات العمل: ${officeConfig.workingHours.days}، ${officeConfig.workingHours.hours}`}
           </p>

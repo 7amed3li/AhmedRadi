@@ -11,6 +11,7 @@ import MobileStickyBar from "@/components/MobileStickyBar";
 import PageMain from "@/components/PageMain";
 import { officeConfig, SITE_URL } from "@/config/officeConfig";
 import { Analytics } from "@vercel/analytics/next";
+import ContactClickTracking from "@/components/ContactClickTracking";
 
 /* Type system (pairing C, chosen from rendered specimens):
    Noto Naskh Arabic variable (400–700) carries display and body;
@@ -94,7 +95,7 @@ export const metadata: Metadata = {
   },
   metadataBase: new URL(baseUrl),
   alternates: {
-    canonical: baseUrl,
+    canonical: `${baseUrl}/`,
   },
   icons: {
     icon: [
@@ -223,6 +224,7 @@ export default function RootLayout({
         <MobileStickyBar />
         <Footer />
         <Analytics />
+        <ContactClickTracking />
       </body>
     </html>
   );

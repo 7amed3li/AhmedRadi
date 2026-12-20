@@ -207,7 +207,7 @@ export default function HomePage() {
           <div className="flex-1 flex flex-col justify-end pb-8 pt-10 sm:pb-12 sm:pt-14 max-w-4xl">
             <h1 className="text-[2.75rem] sm:text-6xl lg:text-[5.4rem] font-black text-white leading-[1.3]">
               <Entrance delay={0.15} className="block">
-                <span className="block">من صك العقار إلى المخططات والرخصة،</span>
+                <span className="block">من صك العقار إلى المخططات والرخصة، </span>
               </Entrance>
               <Entrance delay={0.25} className="block">
                 <span className="block">بخطوات هندسية واضحة وموثوقة</span>
