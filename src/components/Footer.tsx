@@ -170,12 +170,12 @@ export default async function Footer() {
                   تواصل واتساب
                 </span>
                 <span dir="ltr" className="display-num block text-[1.7rem] text-white group-hover:text-brass-300 transition-colors">
-                  +966 54 605 9533
+                  +966 54 652 5091
                 </span>
               </a>
 
-              <a href="tel:+966546059533" className="tap block text-[13px] text-slate-300 hover:text-white transition-colors">
-                اتصال هاتفي: <span dir="ltr">+966 54 605 9533</span>
+              <a href="tel:+966546525091" className="tap block text-[13px] text-slate-300 hover:text-white transition-colors">
+                اتصال هاتفي: <span dir="ltr">+966 54 652 5091</span>
               </a>
 
               {officeConfig.location.city && (

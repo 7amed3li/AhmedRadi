@@ -53,7 +53,7 @@ export default function NotFound() {
             dir="ltr"
             className="inline-flex items-center gap-2 px-6 py-3 bg-white border border-line-strong text-slate-800 text-xs font-bold hover:bg-mist transition-colors"
           >
-            <span>+966 54 605 9533</span>
+            <span>+966 54 652 5091</span>
           </a>
         </div>
       </div>

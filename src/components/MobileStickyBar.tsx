@@ -33,7 +33,7 @@ export default function MobileStickyBar() {
         </a>
 
         <a
-          href="tel:+966546059533"
+          href="tel:+966546525091"
           className="font-data tap flex items-center justify-center gap-2 py-3 px-3 bg-white/[0.06] text-white border border-white/25 font-bold text-xs focus:outline-none"
         >
           <span>اتصال</span>

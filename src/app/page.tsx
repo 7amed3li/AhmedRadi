@@ -695,7 +695,7 @@ export default function HomePage() {
           />
           <p className="text-sm text-slate-600 mt-4 text-right">
             لو لم يظهر النموذج، تواصل مباشرة عبر واتساب أو الاتصال على{" "}
-            <a href="tel:+966546059533" className="font-bold underline">+966 54 605 9533</a>
+            <a href="tel:+966546525091" className="font-bold underline">+966 54 652 5091</a>
             {" "}السبت إلى الخميس ٩ صباحاً إلى ٩ مساءً، والجمعة إجازة.
           </p>
         </Reveal>

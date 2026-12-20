@@ -25,7 +25,7 @@ export interface OfficeConfig {
     isConfirmed: boolean; // هل تم التحقق من استقبال المكالمات والرسائل؟
   };
   whatsapp: {
-    number: string; // صيغة دولية بدون علامة + (مثال: 966546059533)
+    number: string; // صيغة دولية بدون علامة + (مثال: 966546525091)
     defaultMessage: string;
     isConfirmed: boolean;
   };
@@ -77,14 +77,14 @@ export const officeConfig: OfficeConfig = {
   // رقم التواصل الوحيد للمكتب (واتساب فقط). أكد المهندس أحمد في
   // 2026-12-03 أن الرقم السابق خارج الخدمة، فحُذف من الموقع بالكامل.
   phone: {
-    display: "٠٥٤ ٦٠٥ ٩٥٣٣",
-    raw: "0546059533",
-    international: "+966546059533",
+    display: "٠٥٤ ٦٥٢ ٥٠٩١",
+    raw: "0546525091",
+    international: "+966546525091",
     isConfirmed: true,
   },
 
   whatsapp: {
-    number: "966546059533",
+    number: "966546525091",
     defaultMessage: "السلام عليكم، أود الاستفسار عن الخدمات الهندسية والمساحية في مكتبكم الموقر.",
     isConfirmed: true,
   },
