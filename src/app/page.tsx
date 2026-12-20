@@ -184,6 +184,7 @@ export default function HomePage() {
             alt={photos.heroRiyadh.alt}
             fill
             priority
+            fetchPriority="high"
             quality={60}
             sizes="(max-width: 768px) 100vw, 1200px"
             className="object-cover kenburns"

@@ -171,7 +171,7 @@ export const servicesData: Record<string, ServiceItem> = {
     relatedServiceSlugs: ["cadastral-report", "land-fencing-license", "occupancy-certificate"],
     whatsappMessage: "السلام عليكم مهندس أحمد، أود الاستفسار عن متطلبات وخطوات إصدار رخصة بناء لأرضي.",
     metaTitle: "إصدار رخصة بناء | مكتب أحمد راضي للاستشارات الهندسية",
-    metaDescription: "رخصة بناء: رسمها مساحة البناء × سعر المتر حسب تصنيف الأمانة، السكني من ٠٫٦٠ إلى ٣٫٠٠ ريال للمتر، إضافة إلى ٢٠ ريالاً للكشف، والمدة المعلنة ١٠ أيام عمل والصلاحية ٣ سنوات. إعداد المخططات ومتابعة الإصدار عبر منصة بلدي."
+    metaDescription: "رخصة بناء: رسمها مساحة البناء في سعر المتر بتصنيف الأمانة، للسكني ٠٫٦٠ إلى ٣٫٠٠ ريال للمتر، و٢٠ ريالاً للكشف، ومدتها المعلنة ١٠ أيام وصلاحيتها ٣ سنوات عبر بلدي."
   },
 
   "land-fencing-license": {
@@ -431,7 +431,7 @@ export const servicesData: Record<string, ServiceItem> = {
     relatedServiceSlugs: ["building-license", "renew-building-license", "occupancy-certificate"],
     whatsappMessage: "السلام عليكم مهندس أحمد، أود الاستفسار عن إمكانية تعديل رخصة بناء لمشروعي.",
     metaTitle: "تعديل رخص البناء | مكتب أحمد راضي للاستشارات الهندسية",
-    metaDescription: "تعديل رخصة بناء عبر خدمة إضافة وتعديل مكونات بناء في بلدي: لا رسم ثابت، تحسبه حاسبة الرسوم حسب نوع التعديل والمساحة المتأثرة، والمدة المعلنة ١٠ أيام، إلكترونياً فقط."
+    metaDescription: "تعديل رخصة بناء عبر خدمة إضافة وتعديل مكونات بناء في بلدي: لا رسم ثابت، تحسبه حاسبة الرسوم حسب نوع التعديل والمساحة، والمدة المعلنة ١٠ أيام، إلكترونياً فقط."
   },
 
   "occupancy-certificate": {
@@ -527,7 +527,7 @@ export const servicesData: Record<string, ServiceItem> = {
     relatedServiceSlugs: ["building-license", "modify-building-license", "correct-building-status"],
     whatsappMessage: "السلام عليكم مهندس أحمد، اكتمل بناء عقاري وأرغب في إصدار شهادة إتمام بناء / إشغال.",
     metaTitle: "إصدار شهادة إتمام بناء أو إشغال | مكتب أحمد راضي للاستشارات الهندسية",
-    metaDescription: "شهادة إتمام البناء (الإشغال): الرسوم ٢٠٠ ريال للسكني و٣٠٠ للسكني التجاري و٤٠٠ للتجاري إضافة إلى ٢٠ ريالاً للكشف، والمدة المعلنة ١٠ أيام. فحص ومطابقة المباني وإصدار الشهادة لإيصال التيار الكهربائي عبر منصة بلدي."
+    metaDescription: "شهادة إتمام البناء (الإشغال): الرسوم ٢٠٠ للسكني و٣٠٠ للسكني التجاري و٤٠٠ ريال للتجاري و٢٠ ريالاً للكشف، والمدة المعلنة ١٠ أيام، لإيصال التيار الكهربائي في بلدي."
   },
 
   "residential-to-commercial": {
@@ -618,7 +618,7 @@ export const servicesData: Record<string, ServiceItem> = {
     relatedServiceSlugs: ["modify-building-license", "civil-defense-services", "occupancy-certificate"],
     whatsappMessage: "السلام عليكم مهندس أحمد، أرغب في الاستفسار عن إمكانية تحويل رخصة عقار من سكني إلى سكني تجاري.",
     metaTitle: "تحويل رخصة من سكني إلى سكني تجاري | مكتب أحمد راضي للاستشارات الهندسية",
-    metaDescription: "تحويل رخصة بناء من سكني إلى سكني تجاري عبر رخصة تغيير الاستخدام: لا رسم ثابت، تحسبه حاسبة بلدي، والمواقف موقف لكل ٤٥ متراً من المحلات، ونسب البناء ٦٥٪ و٧٥٪، إلكترونياً عبر بلدي."
+    metaDescription: "تحويل رخصة بناء من سكني إلى سكني تجاري عبر تغيير الاستخدام: لا رسم ثابت، تحسبه حاسبة بلدي، والمواقف موقف لكل ٤٥ متراً، ونسب البناء ٦٥٪ و٧٥٪ عبر بلدي."
   },
 
   "correct-building-status": {
@@ -709,7 +709,7 @@ export const servicesData: Record<string, ServiceItem> = {
   "cadastral-report": {
     id: "cadastral-report",
     slug: "cadastral-report",
-    title: "إصدار تقرير مساحي",
+    title: "إصدار قرار مساحي وتقرير مساحي",
     category: "surveying",
     categoryName: "التقارير والرفع والركائز المساحية",
     shortDescription: "الرفع المساحي الميداني الدقيق وإصدار التقرير المساحي الإلكتروني المعتمد عبر منصة بلدي لكافة المعاملات.",
@@ -791,7 +791,7 @@ export const servicesData: Record<string, ServiceItem> = {
     },
     relatedServiceSlugs: ["land-surveying", "survey-benchmarks", "building-license"],
     whatsappMessage: "السلام عليكم مهندس أحمد، أود الاستفسار عن إصدار تقرير مساحي معتمد عبر بلدي للأرض الخاصة بي.",
-    metaTitle: "إصدار تقرير مساحي معتمد عبر بلدي | مكتب أحمد راضي للاستشارات الهندسية",
+    metaTitle: "قرار مساحي وتقرير مساحي عبر بلدي | مكتب أحمد راضي للاستشارات الهندسية",
     metaDescription: "قرار مساحي وتقرير مساحي عبر بلدي: ٣ متطلبات منها مكتب مصنف مساحياً وصك محدث، ومدة معلنة ١٠ أيام، ورسوم من حاسبة الرسوم، وصلاحية القرار ٣ سنوات."
   },
 
@@ -971,7 +971,7 @@ export const servicesData: Record<string, ServiceItem> = {
     relatedServiceSlugs: ["building-license", "residential-to-commercial", "occupancy-certificate"],
     whatsappMessage: "السلام عليكم مهندس أحمد، أود الاستفسار عن الاستشارات ومراجعة متطلبات الدفاع المدني والسلامة لمنشأتي.",
     metaTitle: "خدمات واستشارات الدفاع المدني | مكتب أحمد راضي للاستشارات الهندسية",
-    metaDescription: "ترخيص سلامة من الدفاع المدني عبر منصة سلامة: ١٠ مستندات رسمية، ورسوم ٨٦٫٢٥ ريالاً للمسار الفوري و١٧٢٫٥ لغير الفوري شاملة الضريبة، ومدة الترخيص تطابق رخصة البلدية."
+    metaDescription: "ترخيص سلامة من الدفاع المدني عبر منصة سلامة: ١٠ مستندات، ورسوم ٨٦٫٢٥ ريالاً للمسار الفوري و١٧٢٫٥ لغير الفوري شاملة الضريبة، ومدة الترخيص تطابق رخصة البلدية."
   },
 
   "land-surveying": {
@@ -1064,7 +1064,7 @@ export const servicesData: Record<string, ServiceItem> = {
     relatedServiceSlugs: ["cadastral-report", "survey-benchmarks", "building-license"],
     whatsappMessage: "السلام عليكم مهندس أحمد، أود الاستفسار عن خدمات الرفع المساحي وتحديد المناسيب لموقعي.",
     metaTitle: "خدمات الرفع المساحي بمختلف أنواعها | مكتب أحمد راضي للاستشارات الهندسية",
-    metaDescription: "رفع مساحي طبوغرافي ومناسيب وفرز أراضٍ، والرفع الميداني بالأجهزة المساحية لتوثيق حدود الأرض ومناسيبها: متطلبات رسمية ومدة من يوم إلى ١٠ أيام ورسوم من حاسبة الرسوم."
+    metaDescription: "رفع مساحي طبوغرافي ومناسيب وفرز أراضٍ بالأجهزة المساحية لتوثيق حدود الأرض ومناسيبها: متطلبات رسمية ومدة من يوم إلى ١٠ أيام ورسوم من حاسبة الرسوم."
   },
 
   "survey-benchmarks": {

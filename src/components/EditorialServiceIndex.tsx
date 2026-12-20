@@ -126,7 +126,7 @@ export default function EditorialServiceIndex() {
                         className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-bold bg-white text-emerald-800 border border-emerald-700/30 hover:bg-emerald-50 transition-colors text-center"
                       >
                         <WhatsAppIcon size={15} />
-                        <span>واتساب فوري</span>
+                        <span>واتساب مباشر</span>
                       </a>
                     </div>
                   </div>

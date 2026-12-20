@@ -147,7 +147,7 @@ function CardBody({ card, dark }: { card: ShowcaseCard; dark?: boolean }) {
           }`}
         >
           <WhatsAppIcon size={15} />
-          <span>استفسار واتساب فوري</span>
+          <span>استفسار واتساب مباشر</span>
         </a>
       </div>
     </>

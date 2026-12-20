@@ -73,6 +73,7 @@ const serviceSeoKeywords: Record<string, string[]> = {
     "لائحة تسوير الأراضي وزارة البلديات",
   ],
   "cadastral-report": [
+    "قرار مساحي",
     "إصدار تقرير مساحي",
     "تقرير مساحي بلدي إلكتروني",
     "تقرير مساحي لفرز أرض",
@@ -183,16 +184,16 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
 
   const seoTitles: Record<string, string> = {
     "building-license": "إصدار رخصة بناء: الرسوم والمتطلبات والمدة | مكتب أحمد راضي",
-    "land-fencing-license": "رخصة تسوير أرض فضاء: الرسم والغرامة والمتطلبات | مكتب أحمد راضي",
+    "land-fencing-license": "رخصة تسوير أرض فضاء: الرسم والغرامة | مكتب أحمد راضي",
     "renew-building-license": "تجديد رخصة بناء منتهية: الرسوم والمدة | مكتب أحمد راضي",
     "modify-building-license": "تعديل رخصة بناء: الرسوم والمتطلبات والمدة | مكتب أحمد راضي",
     "occupancy-certificate": "شهادة إشغال وإتمام بناء: الرسوم والمتطلبات | مكتب أحمد راضي",
     "residential-to-commercial": "تحويل سكني إلى تجاري: الشروط والمتطلبات | مكتب أحمد راضي",
-    "correct-building-status": "تصحيح وضع مبنى قائم: المتطلبات والمدة والغرامة | مكتب أحمد راضي",
-    "cadastral-report": "إصدار تقرير مساحي عبر بلدي: المتطلبات والمدة | مكتب أحمد راضي",
+    "correct-building-status": "تصحيح وضع مبنى قائم: المتطلبات والغرامة | مكتب أحمد راضي",
+    "cadastral-report": "قرار مساحي وتقرير مساحي: المتطلبات والمدة | مكتب أحمد راضي",
     "deed-update": "تحديث الصك الورقي: المتطلبات والمدة | مكتب أحمد راضي",
-    "civil-defense-services": "ترخيص سلامة الدفاع المدني: المستندات والرسوم | مكتب أحمد راضي",
-    "land-surveying": "رفع مساحي طبوغرافي ومناسيب: المتطلبات والمدة | مكتب أحمد راضي",
+    "civil-defense-services": "ترخيص سلامة الدفاع المدني: رسوم المسارين | مكتب أحمد راضي",
+    "land-surveying": "رفع مساحي طبوغرافي ومناسيب: الرسوم والمدة | مكتب أحمد راضي",
     "survey-benchmarks": "تثبيت الركائز المساحية: المتطلبات والمدة | مكتب أحمد راضي",
   };
   const fullTitle = seoTitles[slug] || `${service.title} في السعودية | ${officeConfig.brandName}`;
