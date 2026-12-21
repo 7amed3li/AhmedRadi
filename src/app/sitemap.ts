@@ -26,8 +26,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // fields and neutral availability default render site-wide);
   // /services lost the معتمد title ending, /hamed-mohamed gained
   // its own share card, five service descriptions were rewritten.
-  const rebuildDate = "2026-12-20";
-  const seventhUpdateDate = "2026-12-20";
+  // 2026-12-21: fee separation line on six services, service form
+  // preselect link and Saudi-time hours on service pages, share image
+  // on /hamed-mohamed, form and click measurement split by target.
+  const rebuildDate = "2026-12-21";
+  const seventhUpdateDate = "2026-12-21";
   const services = getAllServices();
 
   const serviceUrls = services.map((service) => ({
@@ -54,7 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       // The developer's page: created 2026-12-03, last content change
       // 2026-12-06 (two stale language counts fixed).
       url: `${baseUrl}/hamed-mohamed`,
-      lastModified: "2026-12-20",
+      lastModified: "2026-12-21",
       changeFrequency: "monthly" as const,
       priority: 0.7,
     },

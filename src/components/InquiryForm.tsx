@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { track } from "@vercel/analytics";
 import { officeConfig, buildWhatsAppLink } from "@/config/officeConfig";
 import { WhatsAppIcon, CheckCircleIcon, AlertCircleIcon } from "@/components/Icons";
 
@@ -26,6 +27,15 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
     notes: "",
   });
 
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("service");
+    if (slug && services.some((s) => s.slug === slug)) {
+      setFormData((prev) => ({ ...prev, serviceSlug: slug }));
+    }
+    // services is a stable server-passed list
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const [submitted, setSubmitted] = useState(false);
   const [forwardUrl, setForwardUrl] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
@@ -39,8 +49,8 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
       return;
     }
     const phoneLatin = formData.phone.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).replace(/[\s-]/g, "");
-    if (!/^(\+?9665\d{8}|05\d{8})$/.test(phoneLatin)) {
-      setErrorMsg("يرجى إدخال رقم هاتف صحيح للتواصل (مثال: ٠٥xxxxxxxx).");
+    if (!/^(\+?9665\d{8}|009665\d{8}|05\d{8})$/.test(phoneLatin)) {
+      setErrorMsg("يرجى إدخال رقم هاتف صحيح للتواصل (مثال: 05xxxxxxxx).");
       return;
     }
 
@@ -60,6 +70,7 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
       "سأرفق صورة الصك والموقع في هذه المحادثة.",
     ].filter(Boolean).join("\n");
 
+    track("inquiry_form_submit", { service: formData.serviceSlug || "general" });
     const url = buildWhatsAppLink(waText);
     setForwardUrl(url);
     setSubmitted(true);
@@ -184,7 +195,7 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
             </div>
             <div>
               <label htmlFor="area" className="block text-[13px] font-bold text-slate-700 mb-2">مساحة الأرض</label>
-              <input type="text" id="area" placeholder="مثال: ٥٠٠ متر مربع" value={formData.area} onChange={(e) => setFormData({ ...formData, area: e.target.value })} className={inputClass} />
+              <input type="text" inputMode="numeric" id="area" placeholder="مثال: ٥٠٠ متر مربع" value={formData.area} onChange={(e) => setFormData({ ...formData, area: e.target.value })} className={inputClass} />
             </div>
             <div>
               <label htmlFor="purpose" className="block text-[13px] font-bold text-slate-700 mb-2">الغرض من المعاملة</label>

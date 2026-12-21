@@ -893,6 +893,17 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     <span className="tnum" dir="ltr">{officeConfig.phone.display}</span>
                   </a>
 
+                  <a
+                    href={`/?service=${service.slug}#contact-form`}
+                    className="font-data tap w-full flex items-center justify-center gap-2 py-3 px-4 text-xs font-bold bg-white text-ink-900 hover:bg-mist border border-line-strong transition-colors"
+                  >
+                    <span>نموذج طلب عن {service.title}</span>
+                  </a>
+
+                  <p className="text-[12px] text-slate-500 leading-[1.8]">
+                    ساعات العمل السبت إلى الخميس ٩ صباحاً إلى ٩ مساءً بتوقيت السعودية، والجمعة إجازة.
+                  </p>
+
                   <PrintButton label="اطبع ملخص الخدمة" />
                 </div>
               </div>

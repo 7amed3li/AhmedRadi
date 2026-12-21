@@ -46,9 +46,11 @@ export const metadata: Metadata = {
     siteName: "حامد محمد",
     locale: "ar_SA",
     type: "website",
+    images: [{ url: `${SITE_URL.replace(/\/+$/, "")}/og-image.jpg`, width: 1200, height: 630, alt: "حامد محمد، مصمم ومبرمج مواقع" }],
   },
   twitter: {
     card: "summary_large_image",
+    images: [`${SITE_URL.replace(/\/+$/, "")}/og-image.jpg`],
     title: "حامد محمد | مصمم ومبرمج مواقع للمكاتب الهندسية والشركات",
     description:
       "أنا حامد محمد، مصمم ومبرمج مواقع. صممت وبرمجت هذا الموقع لمكتب هندسي في السعودية. أبني مواقع عربية للمكاتب الهندسية والشركات بملكية كاملة وتواصل واتساب مباشر.",

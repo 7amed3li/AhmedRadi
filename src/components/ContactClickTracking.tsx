@@ -14,9 +14,15 @@ export default function ContactClickTracking() {
       if (!link) return;
       const href = link.getAttribute("href") || "";
       if (href.startsWith("https://wa.me/")) {
-        track("whatsapp_click", { page: window.location.pathname });
+        track("whatsapp_click", {
+          page: window.location.pathname,
+          target: href.startsWith("https://wa.me/966546525091") ? "office" : "other",
+        });
       } else if (href.startsWith("tel:")) {
-        track("call_click", { page: window.location.pathname });
+        track("call_click", {
+          page: window.location.pathname,
+          target: href.startsWith("tel:+966546525091") ? "office" : "other",
+        });
       }
     };
     document.addEventListener("click", onClick, { capture: true });
