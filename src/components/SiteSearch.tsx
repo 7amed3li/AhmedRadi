@@ -133,6 +133,9 @@ export default function SiteSearch() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="بحث في الموقع"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-controls="site-search-dialog"
         className="tap inline-flex items-center gap-2 px-3.5 h-11 text-xs font-bold text-slate-600 hover:text-ink-900 bg-white ring-1 ring-line hover:ring-line-strong transition-colors"
       >
         <SearchIcon size={15} />
@@ -145,6 +148,7 @@ export default function SiteSearch() {
           onClick={() => setOpen(false)}
         >
           <div
+            id="site-search-dialog"
             role="dialog"
             aria-modal="true"
             aria-label="بحث في الموقع"

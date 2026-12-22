@@ -6,6 +6,7 @@ import Image from "next/image";
 import { officeConfig, buildWhatsAppLink } from "@/config/officeConfig";
 import { WhatsAppIcon, MenuIcon, CloseIcon, ArrowLeftIcon } from "@/components/Icons";
 import SiteSearch from "@/components/SiteSearch";
+import ContactFormLink from "@/components/ContactFormLink";
 
 const navLinkClass =
   "relative py-1.5 text-slate-600 transition-colors hover:text-ink-900 after:absolute after:bottom-0 after:right-0 after:h-[2px] after:w-0 after:bg-brass-600 after:transition-all after:duration-300 hover:after:w-full focus:outline-none";
@@ -75,13 +76,10 @@ export default function Navbar() {
           {/* Search + Prominent Action Button */}
           <div className="hidden sm:flex items-center gap-3">
             <SiteSearch />
-            <a
-              href="/#contact-form"
-              className="font-data tap inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors group"
-            >
+            <ContactFormLink className="font-data tap inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors group">
               <span>اطلب استشارة</span>
               <ArrowLeftIcon size={13} className="transition-transform group-hover:-translate-x-1" />
-            </a>
+            </ContactFormLink>
           </div>
 
           {/* Mobile Toggle Button */}
@@ -94,6 +92,8 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="tap h-11 w-11 inline-flex items-center justify-center text-slate-700 hover:text-slate-900 hover:bg-mist transition-colors focus:outline-none"
               aria-label={mobileMenuOpen ? "إغلاق القائمة" : "فتح القائمة"}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
             >
               {mobileMenuOpen ? <CloseIcon size={22} /> : <MenuIcon size={22} />}
             </button>
@@ -104,7 +104,7 @@ export default function Navbar() {
 
       {/* Mobile Dropdown Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-line bg-paper px-4 pt-2 pb-6 animate-slide-in">
+        <div id="mobile-nav-drawer" className="lg:hidden border-t border-line bg-paper px-4 pt-2 pb-6 animate-slide-in">
           <nav className="flex flex-col text-sm font-bold text-slate-700 text-right divide-y divide-line">
             <Link prefetch={false} href="/" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-ink-900 transition-colors">
               الرئيسية
@@ -130,13 +130,12 @@ export default function Navbar() {
           </nav>
 
           <div className="pt-4 flex flex-col gap-2">
-            <Link prefetch={false}
-              href="/#contact-form"
+            <ContactFormLink
               onClick={() => setMobileMenuOpen(false)}
               className="font-data w-full py-3 text-center text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors"
             >
               اطلب استشارة المعاملة
-            </Link>
+            </ContactFormLink>
             <a
               href={buildWhatsAppLink()}
               target="_blank"

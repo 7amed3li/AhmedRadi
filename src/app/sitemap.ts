@@ -29,8 +29,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 2026-12-21: fee separation line on six services, service form
   // preselect link and Saudi-time hours on service pages, share image
   // on /hamed-mohamed, form and click measurement split by target.
-  const rebuildDate = "2026-12-21";
-  const seventhUpdateDate = "2026-12-21";
+  // 2026-12-22: form links preselect the current service site-wide,
+  // share image unified on services index and service pages, footer
+  // hours deduplicated with Saudi time, building-license fee
+  // separation line, nested service 404, search and menu aria state.
+  const rebuildDate = "2026-12-22";
+  const seventhUpdateDate = "2026-12-22";
   const services = getAllServices();
 
   const serviceUrls = services.map((service) => ({
@@ -57,7 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       // The developer's page: created 2026-12-03, last content change
       // 2026-12-06 (two stale language counts fixed).
       url: `${baseUrl}/hamed-mohamed`,
-      lastModified: "2026-12-21",
+      lastModified: "2026-12-22",
       changeFrequency: "monthly" as const,
       priority: 0.7,
     },

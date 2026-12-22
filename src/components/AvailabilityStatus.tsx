@@ -34,7 +34,7 @@ export default function AvailabilityStatus({
         <span className="relative inline-flex rounded-full w-2.5 h-2.5 bg-current" />
       </span>
       <span data-availability-text>
-        ساعات العمل السبت إلى الخميس ٩ صباحاً إلى ٩ مساءً، والجمعة إجازة
+        ساعات العمل السبت إلى الخميس ٩ صباحاً إلى ٩ مساءً بتوقيت السعودية، والجمعة إجازة
       </span>
       <AvailabilityTicker />
     </span>

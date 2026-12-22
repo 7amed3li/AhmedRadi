@@ -172,7 +172,7 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
             <input
               type="text"
               id="city"
-              placeholder="مثال: الرياض"
+              placeholder="مثال: اسم المدينة"
               value={formData.city}
               onChange={(e) => setFormData({ ...formData, city: e.target.value })}
               className={inputClass}

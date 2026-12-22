@@ -216,9 +216,9 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
       type: "article",
       images: [
         {
-          url: `${baseUrl}/logo-clean.webp`,
-          width: 800,
-          height: 800,
+          url: `${baseUrl}/og-image.jpg`,
+          width: 1200,
+          height: 630,
           alt: fullTitle,
         },
       ],
@@ -227,7 +227,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
       card: "summary_large_image",
       title: fullTitle,
       description: service.metaDescription,
-      images: [`${baseUrl}/logo-clean.webp`],
+      images: [`${baseUrl}/og-image.jpg`],
     },
     robots: {
       index: true,

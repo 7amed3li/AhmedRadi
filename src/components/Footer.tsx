@@ -10,6 +10,7 @@ import { NajdiBand } from "@/components/Pattern";
 import { ParallaxImg } from "@/components/Parallax";
 import OfficeSeal from "@/components/OfficeSeal";
 import AvailabilityStatus from "@/components/AvailabilityStatus";
+import ContactFormLink from "@/components/ContactFormLink";
 
 /* The signature above the wordmark is set in Aref Ruqaa (the
    --font-ruqaa face loaded in the root layout) so the engineer's
@@ -107,7 +108,6 @@ export default async function Footer() {
                 <ClockIcon size={15} className="shrink-0 mt-1" />
                 <div>
                   <p className="text-white font-semibold">ساعات التواصل والاستفسار:</p>
-                  <p>{officeConfig.workingHours.days} ({officeConfig.workingHours.hours})</p>
                   <AvailabilityStatus dark className="mt-2" />
                 </div>
               </div>
@@ -232,9 +232,9 @@ export default async function Footer() {
               <Link prefetch={false} href="/services" className="tap hover:text-slate-200 transition-colors">
                 دليل الخدمات
               </Link>
-              <a href="/#contact-form" className="tap hover:text-slate-200 transition-colors">
+              <ContactFormLink className="tap hover:text-slate-200 transition-colors">
                 طلب استشارة
-              </a>
+              </ContactFormLink>
             </div>
           </div>
         </div>

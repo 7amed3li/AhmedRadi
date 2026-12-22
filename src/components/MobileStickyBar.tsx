@@ -1,10 +1,10 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { buildWhatsAppLink } from "@/config/officeConfig";
 import { WhatsAppIcon, FileTextIcon } from "@/components/Icons";
+import ContactFormLink from "@/components/ContactFormLink";
 
 /**
  * Mobile quick-contact bar. The office number is WhatsApp only, so the
@@ -39,13 +39,10 @@ export default function MobileStickyBar() {
           <span>اتصال</span>
         </a>
 
-        <Link prefetch={false}
-          href="/#contact-form"
-          className="font-data tap flex items-center justify-center gap-2 py-3 px-3 bg-white/[0.06] text-white border border-white/25 font-bold text-xs focus:outline-none"
-        >
+        <ContactFormLink className="font-data tap flex items-center justify-center gap-2 py-3 px-3 bg-white/[0.06] text-white border border-white/25 font-bold text-xs focus:outline-none">
           <FileTextIcon size={16} className="shrink-0" />
           <span>طلب استشارة</span>
-        </Link>
+        </ContactFormLink>
       </div>
     </aside>
   );

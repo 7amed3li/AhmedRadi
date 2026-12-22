@@ -48,9 +48,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${baseUrl}/logo-clean.webp`,
-        width: 800,
-        height: 800,
+        url: `${baseUrl}/og-image.jpg`,
+        width: 1200,
+        height: 630,
         alt: officeConfig.brandName,
       },
     ],
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "دليل الخدمات الهندسية والمساحية في السعودية | مكتب أحمد راضي",
     description: "الدليل الشامل لكافة خدمات رخص البناء والتسوير والتقارير المساحية وشهادات الإشغال.",
-    images: [`${baseUrl}/logo-clean.webp`],
+    images: [`${baseUrl}/og-image.jpg`],
   },
   robots: {
     index: true,

@@ -694,9 +694,11 @@ export default function HomePage() {
             }))}
           />
           <p className="text-sm text-slate-600 mt-4 text-right">
-            لو لم يظهر النموذج، تواصل مباشرة عبر واتساب أو الاتصال على{" "}
+            لو لم يظهر النموذج، تواصل مباشرة عبر{" "}
+            <a href={buildWhatsAppLink()} target="_blank" rel="noopener noreferrer" className="font-bold underline">واتساب</a>
+            {" "}أو الاتصال على{" "}
             <a href="tel:+966546525091" className="font-bold underline">+966 54 652 5091</a>
-            {" "}السبت إلى الخميس ٩ صباحاً إلى ٩ مساءً، والجمعة إجازة.
+            {" "}السبت إلى الخميس ٩ صباحاً إلى ٩ مساءً بتوقيت السعودية، والجمعة إجازة.
           </p>
         </Reveal>
       </section>
