@@ -173,6 +173,7 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
               type="text"
               id="city"
               placeholder="مثال: اسم المدينة"
+              autoComplete="address-level2"
               value={formData.city}
               onChange={(e) => setFormData({ ...formData, city: e.target.value })}
               className={inputClass}
@@ -182,7 +183,7 @@ export default function InquiryForm({ services, defaultServiceSlug = "" }: Inqui
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label htmlFor="district" className="block text-[13px] font-bold text-slate-700 mb-2">الحي</label>
-              <input type="text" id="district" placeholder="اسم الحي" value={formData.district} onChange={(e) => setFormData({ ...formData, district: e.target.value })} className={inputClass} />
+              <input type="text" id="district" autoComplete="address-level3" placeholder="اسم الحي" value={formData.district} onChange={(e) => setFormData({ ...formData, district: e.target.value })} className={inputClass} />
             </div>
             <div>
               <label htmlFor="deedType" className="block text-[13px] font-bold text-slate-700 mb-2">نوع الصك</label>

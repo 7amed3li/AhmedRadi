@@ -107,7 +107,7 @@ export default async function Footer() {
               <div className="flex items-start gap-2 text-[13px] text-slate-400 pt-4 border-t border-white/10">
                 <ClockIcon size={15} className="shrink-0 mt-1" />
                 <div>
-                  <p className="text-white font-semibold">ساعات التواصل والاستفسار:</p>
+                  <p className="text-white font-semibold">التواصل والاستفسار:</p>
                   <AvailabilityStatus dark className="mt-2" />
                 </div>
               </div>
