@@ -68,13 +68,17 @@ export default function Navbar() {
             <Link prefetch={false} href="/#faq" className={navLinkClass}>
               الأسئلة الشائعة
             </Link>
-            <Link prefetch={false} href="/hamed-mohamed" className={navLinkClass}>
-              المبرمج والمصمم
-            </Link>
           </nav>
 
           {/* Search + Prominent Action Button */}
           <div className="hidden sm:flex items-center gap-3">
+            <a
+              href={`tel:${officeConfig.phone.international}`}
+              dir="ltr"
+              className="font-data text-[13px] font-bold text-ink-900 hover:text-brass-700 transition-colors whitespace-nowrap"
+            >
+              {officeConfig.phone.display}
+            </a>
             <SiteSearch />
             <ContactFormLink className="font-data tap inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors group">
               <span>اطلب استشارة</span>
@@ -123,9 +127,6 @@ export default function Navbar() {
             </Link>
             <Link prefetch={false} href="/#faq" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-ink-900 transition-colors">
               الأسئلة الشائعة
-            </Link>
-            <Link prefetch={false} href="/hamed-mohamed" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-ink-900 transition-colors">
-              المبرمج والمصمم
             </Link>
           </nav>
 

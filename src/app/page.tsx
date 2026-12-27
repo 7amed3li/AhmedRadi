@@ -14,6 +14,7 @@ import HeroVideo from "@/components/HeroVideo";
 import OfficeSeal from "@/components/OfficeSeal";
 import AvailabilityStatus from "@/components/AvailabilityStatus";
 import DropCapText from "@/components/DropCap";
+import { WhiteLandNotice } from "@/components/DeadlineNotices";
 import { PullQuote } from "@/components/MarginNote";
 import { serviceCategories } from "@/data/servicesData";
 import { photos } from "@/data/photos";
@@ -240,6 +241,14 @@ export default function HomePage() {
                   <span>تواصل عبر واتساب</span>
                 </a>
 
+                <a
+                  href={`tel:${officeConfig.phone.international}`}
+                  dir="ltr"
+                  className="font-data inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm font-bold bg-white/10 text-white hover:bg-white/20 border border-white/30 backdrop-blur-sm transition-colors"
+                >
+                  <span>{officeConfig.phone.display}</span>
+                </a>
+
               </div>
               <div className="pt-5">
                 <AvailabilityStatus dark />
@@ -265,6 +274,12 @@ export default function HomePage() {
             </dl>
           </Entrance>
         </div>
+      </section>
+
+      {/* Dated white-land deadline notice, directly under the hero.
+          Remove or update after 31 Dec 2026. */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+        <WhiteLandNotice />
       </section>
 
       {/* ============ 2. STAT BAND: manifesto + scale ============ */}

@@ -37,17 +37,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const seventhUpdateDate = "2026-12-23";
   const services = getAllServices();
 
+  // 2026-12-27: dated deadline notices added to the home page, the
+  // fencing page and the deed-update page; only those three carry the
+  // new date. The home URL is written without a trailing slash so it
+  // matches the rendered canonical exactly.
+  const deadlineNoticeDate = "2026-12-27";
+  const deadlineNoticeSlugs = new Set(["land-fencing-license", "deed-update"]);
   const serviceUrls = services.map((service) => ({
     url: `${baseUrl}/services/${service.slug}`,
-    lastModified: seventhUpdateDate,
+    lastModified: deadlineNoticeSlugs.has(service.slug)
+      ? deadlineNoticeDate
+      : seventhUpdateDate,
     changeFrequency: "weekly" as const,
     priority: 0.85,
   }));
 
   return [
     {
-      url: `${baseUrl}/`,
-      lastModified: seventhUpdateDate,
+      url: baseUrl,
+      lastModified: deadlineNoticeDate,
       changeFrequency: "weekly" as const,
       priority: 1.0,
     },

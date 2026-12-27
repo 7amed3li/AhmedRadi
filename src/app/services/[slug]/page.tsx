@@ -14,6 +14,7 @@ import ProcessTimeline from "@/components/ProcessTimeline";
 import { Reveal, Entrance, WordReveal } from "@/components/anim";
 import { ParallaxImg } from "@/components/Parallax";
 import DropCapText from "@/components/DropCap";
+import { CadastralRegistrationNotice, WhiteLandNotice } from "@/components/DeadlineNotices";
 import MarginNote, { PullQuote } from "@/components/MarginNote";
 import BeforeAfter from "@/components/BeforeAfter";
 import PrintButton from "@/components/PrintButton";
@@ -515,7 +516,17 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         <WhatsAppIcon size={16} />
         <span>استفسار واتساب عن المعاملة</span>
       </a>
-
+      <a
+        href={`tel:${officeConfig.phone.international}`}
+        dir="ltr"
+        className={`font-data inline-flex items-center gap-2 px-6 py-3 text-[13px] font-bold transition-colors ${
+          dark
+            ? "bg-white/10 text-white hover:bg-white/20 border border-white/30"
+            : "bg-white text-ink-900 border border-line-strong hover:bg-mist"
+        }`}
+      >
+        <span>{officeConfig.phone.display}</span>
+      </a>
     </div>
   );
 
@@ -698,6 +709,16 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       )}
 
       <ServiceNav items={navItems} />
+
+      {(service.slug === "deed-update" || service.slug === "land-fencing-license") && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+          {service.slug === "deed-update" ? (
+            <CadastralRegistrationNotice />
+          ) : (
+            <WhiteLandNotice />
+          )}
+        </div>
+      )}
 
       {/* Document body */}
       <section className="py-9 lg:py-12">
