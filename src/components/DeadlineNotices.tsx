@@ -1,6 +1,7 @@
 import React from "react";
+import Link from "next/link";
 import { officeConfig, buildWhatsAppLink } from "@/config/officeConfig";
-import { WhatsAppIcon } from "@/components/Icons";
+import { WhatsAppIcon, ArrowLeftIcon } from "@/components/Icons";
 
 /**
  * Dated official-deadline notices (27 Dec 2026 cycle).
@@ -78,6 +79,45 @@ export function CadastralRegistrationNotice() {
         أو يحتاج تحديثا، فابدأ مراجعته مبكرا حتى لا يتعطل تسجيل عقارك.
       </p>
     </NoticeShell>
+  );
+}
+
+/**
+ * Short homepage summary of the cadastral registration start.
+ * The full dated notice with the announced areas and plot counts
+ * lives on /services/deed-update; this block only routes the
+ * homepage visitor there. Registration itself stays on the
+ * official platform, the office helps with the deed and surveying
+ * steps that come before it.
+ */
+export function CadastralRegistrationHomeNotice() {
+  return (
+    <section
+      aria-label="بدأ التسجيل العيني للعقار في المناطق المعلنة"
+      className="border-2 border-brass-600 bg-white px-5 py-6 sm:px-7 text-right"
+    >
+      <p className="text-[12px] font-bold text-brass-700">
+        تنبيه مؤرخ: 27 ديسمبر 2026، بحسب الهيئة العامة للعقار
+      </p>
+      <h2 className="text-xl sm:text-2xl font-extrabold text-ink-900 leading-[1.5] mt-2">
+        بدأ التسجيل العيني للعقار في المناطق المعلنة
+      </h2>
+      <p className="text-[15px] text-slate-700 leading-[1.95] mt-3">
+        بدأ التسجيل العيني للعقار في 27 ديسمبر 2026 في المناطق المعلنة،
+        ويشترط للتسجيل صك مستوف للمتطلبات. التسجيل نفسه يتم عبر منصة
+        السجل العقاري، ويساعدك المكتب في مراجعة الصك وخطوات تحديثه
+        والرفع المساحي عند الحاجة قبل التقديم.
+      </p>
+      <div className="pt-5">
+        <Link
+          href="/services/deed-update"
+          className="font-data inline-flex items-center gap-2 px-6 py-3 text-[13px] font-bold bg-ink-900 text-white hover:bg-ink-800 transition-colors"
+        >
+          <span>خطوات تحديث الصك قبل التسجيل العيني</span>
+          <ArrowLeftIcon size={14} className="shrink-0" />
+        </Link>
+      </div>
+    </section>
   );
 }
 

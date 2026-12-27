@@ -14,7 +14,10 @@ import HeroVideo from "@/components/HeroVideo";
 import OfficeSeal from "@/components/OfficeSeal";
 import AvailabilityStatus from "@/components/AvailabilityStatus";
 import DropCapText from "@/components/DropCap";
-import { WhiteLandNotice } from "@/components/DeadlineNotices";
+import {
+  WhiteLandNotice,
+  CadastralRegistrationHomeNotice,
+} from "@/components/DeadlineNotices";
 import { PullQuote } from "@/components/MarginNote";
 import { serviceCategories } from "@/data/servicesData";
 import { photos } from "@/data/photos";
@@ -276,10 +279,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Dated white-land deadline notice, directly under the hero.
-          Remove or update after 31 Dec 2026. */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      {/* Dated deadline notices, directly under the hero.
+          White-land notice: remove or update after 31 Dec 2026. */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-4">
         <WhiteLandNotice />
+        <CadastralRegistrationHomeNotice />
       </section>
 
       {/* ============ 2. STAT BAND: manifesto + scale ============ */}

@@ -12,10 +12,37 @@ import ContactFormLink from "@/components/ContactFormLink";
  * and the inquiry form (secondary). No tap-to-call anywhere on the site.
  * Hidden on /hamed-mohamed: that page is the developer's own, and every
  * contact action on it belongs to him, not to the office.
+ *
+ * On a service page the WhatsApp prefill names that service, so the
+ * first message already says what the visitor was reading. Titles
+ * mirror servicesData; the full data file stays out of this client
+ * component because the bar ships in the layout on every page.
  */
+const SERVICE_TITLES: Record<string, string> = {
+  "building-license": "إصدار رخصة بناء",
+  "land-fencing-license": "إصدار رخصة تسوير أرض فضاء",
+  "renew-building-license": "تجديد رخص البناء",
+  "modify-building-license": "تعديل رخص البناء",
+  "occupancy-certificate": "إصدار شهادة إتمام بناء أو شهادة إشغال",
+  "residential-to-commercial": "تحويل رخصة من سكني إلى سكني تجاري",
+  "correct-building-status": "تصحيح وضع المباني القائمة",
+  "cadastral-report": "إصدار قرار مساحي وتقرير مساحي",
+  "deed-update": "تحديث الصكوك الورقية",
+  "civil-defense-services": "ترخيص سلامة الدفاع المدني",
+  "land-surveying": "خدمات الرفع المساحي بمختلف أنواعها",
+  "survey-benchmarks": "الركائز المساحية",
+};
+
 export default function MobileStickyBar() {
   const pathname = usePathname();
   if (pathname === "/hamed-mohamed") return null;
+  const serviceSlug = pathname?.match(/^\/services\/([^/]+)\/?$/)?.[1];
+  const serviceTitle = serviceSlug ? SERVICE_TITLES[serviceSlug] : undefined;
+  const whatsappLink = serviceTitle
+    ? buildWhatsAppLink(
+        `السلام عليكم مهندس أحمد، أود الاستفسار عن خدمة «${serviceTitle}».`
+      )
+    : buildWhatsAppLink();
   return (
     <aside
       aria-label="شريط التواصل السريع"
@@ -23,7 +50,7 @@ export default function MobileStickyBar() {
     >
       <div className="max-w-md mx-auto grid grid-cols-3 gap-2.5">
         <a
-          href={buildWhatsAppLink()}
+          href={whatsappLink}
           target="_blank"
           rel="noopener noreferrer"
           className="font-data tap flex items-center justify-center gap-2 py-3 px-3 bg-paper text-ink-950 font-bold text-xs focus:outline-none"
